@@ -94,10 +94,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
             </p>
           </div>
           <FilterTopbar categories={categories} />
-          <div className="mx-auto w-full max-w-[1300px] flex flex-col lg:flex-row gap-6 p-2 pt-8 evenetsssmaincontainer">     
+          <div className="mx-auto w-full max-w-[1300px] flex flex-col lg:flex-row gap-6 p-2 pt-8 evenetsssmaincontainer">
             <div className="hidden lg:block leftsidesectionevents shrink-0">
               <EventFiltersSidebar categories={categories} languages={LANGUAGES_DATA} />
             </div>
+
             <div className="flex-1 rightsidesectionevents">
               <div className="flex justify-around sm:justify-between items-center mb-4 gap-2">
                 <PageRange

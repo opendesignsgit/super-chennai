@@ -58,6 +58,8 @@ import '@/assets/Css/faq.css'
 import '@/assets/Css/BlogList.css'
 
 import '@/assets/Css/neighbourhood2_0.css'
+import '@/assets/Css/neighbourhood.css'
+
 import '@/assets/Css/Properties/BudgetSlider.css'
 import '@/assets/Css/Properties/FiltersSidebar.css'
 import '@/assets/Css/Properties/FiltersTopbar.css'
