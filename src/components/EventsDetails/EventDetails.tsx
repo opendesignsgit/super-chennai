@@ -1,14 +1,12 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 
-
-
-
-
 'use client'
 
 import Image from 'next/image'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './style.css'
+import AutoShrinkText from '../Text/AutoShrinkText'
+import { RichText } from '@payloadcms/richtext-lexical/react'
 
 interface EventDetailsProps {
   data: any
@@ -19,8 +17,10 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
   const [showDatesModal, setShowDatesModal] = useState(false)
   if (!data) return null
 
-  console.log("event detail data",data)
+  // console.log('event detail data', data)
   const main = data.event || data
+
+  const content = data.content || main.content
   const {
     title,
     description,
@@ -32,13 +32,14 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
     address,
     details = {},
     eventsCategory = [],
-    content,
+    // content,
     linkbutton,
   } = main
 
-  console.log('FULL PAYLOAD EVENT:', data)
-  console.log('MAIN EVENT:', main)
-  console.log('EVENT DETAILS:', details)
+  // console.log('FULL PAYLOAD EVENT:', data)
+  // console.log('MAIN EVENT:', main)
+  // console.log('EVENT DETAILS:', details)
+  // console.log('FULL CONTENT JSON:', JSON.stringify(content, null, 2))
 
   // Image URL
   const getImageUrl = (media: any) => {
@@ -53,19 +54,17 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
   const imageUrl = getImageUrl(image)
   const locationLabel = details?.location?.label || null
   const ageLimit = details?.ageLimit || null
-  const languages = Array.isArray(details?.language)? details.language.join(', ')  : details?.language || null
+  const languages = Array.isArray(details?.language)
+    ? details.language.join(', ')
+    : details?.language || null
   const genre = details?.genre || null
   const duration = details?.duration || null
   const eventTime = details?.eventTime || null
   const isFree = details?.isFree ? 'Free Entry' : null
-  const familyFriendly = details?.familyFriendly  ? 'Family Friendly'   : null
+  const familyFriendly = details?.familyFriendly ? 'Family Friendly' : null
   const categories = Array.isArray(eventsCategory)
     ? eventsCategory
-        .map((category: any) =>
-          typeof category === 'object'
-            ? category?.title?.trim()
-            : category,
-        )
+        .map((category: any) => (typeof category === 'object' ? category?.title?.trim() : category))
         .filter(Boolean)
         .join(', ')
     : ''
@@ -91,8 +90,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
   }
   const sortedDates = Array.isArray(eventDates)
     ? [...eventDates].sort(
-        (a: any, b: any) =>
-          new Date(a.date).getTime() - new Date(b.date).getTime(),
+        (a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime(),
       )
     : []
   const getRichText = (node: any): string => {
@@ -112,19 +110,11 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
 
   const renderContent = (node: any, index: number) => {
     if (node.type === 'paragraph') {
-      return (
-        <p key={index}>
-          {getRichText(node)}
-        </p>
-      )
+      return <p key={index}>{getRichText(node)}</p>
     }
 
     if (node.type === 'heading') {
-      return (
-        <h4 key={index}>
-          {getRichText(node)}
-        </h4>
-      )
+      return <h4 key={index}>{getRichText(node)}</h4>
     }
 
     if (node.type === 'list') {
@@ -132,9 +122,7 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
 
       return (
         <ListTag key={index}>
-          {node.children?.map((item: any, i: number) => (
-            <li key={i}>{getRichText(item)}</li>
-          ))}
+          {node.children?.map((item: any, i: number) => <li key={i}>{getRichText(item)}</li>)}
         </ListTag>
       )
     }
@@ -142,13 +130,23 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
     return null
   }
 
+  useEffect(() => {
+    // Current path-la '/events-in-chennai/' irukka nu check pannrom
+    if (window.location.pathname.includes('/events-in-chennai/')) {
+      const heroElements = document.querySelectorAll('.post-hero-wrapper')
+      heroElements.forEach((el) => {
+        ;(el as HTMLElement).style.display = 'none'
+      })
+    }
+  }, [])
+
   return (
     <>
       {/* EVENT BANNER */}
 
       <section className="accaodomationBannerSection">
         <div>
-          <Image
+          <img
             src={imageUrl}
             alt={title || 'Event'}
             width={1600}
@@ -159,13 +157,23 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
 
         <div className="accodoamationBannerContainer">
           <div className="accodoamationBannerText z-10">
-            <h1>{title || 'Super Chennai Events'}</h1>
+            <h1>
+              <AutoShrinkText
+                text={title}
+                baseSize={80}
+                minSize={44}
+                maxChars={2}
+                className="accodoamationBannerText text-3xl sm:text-5xl drop-shadow-md"
+              />
+            </h1>
+
             <div className="breadCrum z-10">
-              <a href="/">Home</a> -{' '}
-              <a href="/chennai-events">Events</a>
+              <a href="/">Home</a> - <a href="/chennai-events">Events</a>
             </div>
           </div>
         </div>
+
+        <div className="absolute inset-0 bg-gradient-to-b from-[#6a1b5a]/90 via-[#4a1440]/85 to-[#3a1033]/95"></div>
       </section>
 
       {/* EVENT CONTENT */}
@@ -182,17 +190,15 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
                 </p>
               )}
               <div className="EventBanImg mb-6">
-                <Image
+                <img
                   src={imageUrl}
                   alt={title || 'Event Image'}
-                  width={900}
-                  height={550}
                   className="w-full rounded-lg shadow-md object-cover"
                 />
               </div>
               <div className="flex flex-wrap gap-2 mb-6">
                 {categories && (
-                  <span className="bg-pink-100 text-pink-700 px-3 py-1 rounded-md text-sm">
+                  <span className="bg-pink-100 text-pink-700 px-3 py-1 rounded-md text-sm font-medium">
                     {categories}
                   </span>
                 )}
@@ -206,33 +212,17 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
                     {familyFriendly}
                   </span>
                 )}
-
               </div>
-              <div className="EventContBox mb-10">
-                <h3 className="text-lg font-semibold mb-2">
-                  About The Event
-                </h3>
-                <div className="text-gray-700 text-sm">
-                  {contentChildren.map(renderContent)}
-                </div>
-
-                {description && (
-                  <p className="mt-3">{description}</p>
-                )}
-
+              <div className="EventContBox mb-10 poppinsfamilyyy">
+                <h3 className="text-lg font mb-2">About The Event</h3>
+                <div className="text-gray-700 text-sm">{contentChildren.map(renderContent)}</div>
               </div>
             </div>
 
-            <div className="EventRight w-full lg:w-[320px] bg-white rounded-lg shadow p-5 h-max">
-
-              <h4 className="text-lg font-semibold mb-3">
-                Event Details
-              </h4>
+            <div className="EventRight w-full lg:w-[320px] bg-white rounded-lg shadow p-5 h-max poppinsfamilyyy">
+              <h4 className="text-lg font-semibold mb-3">Event Details</h4>
 
               <div className="space-y-3">
-
-              
-
                 {sortedDates.length > 0 && (
                   <>
                     <InfoRow
@@ -251,73 +241,43 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
                   </>
                 )}
 
-              
                 {eventTime && (
-                  <InfoRow
-                    icon="/images/events/time.png"
-                    label={formatTime(eventTime)}
-                  />
+                  <InfoRow icon="/images/events/time.png" label={formatTime(eventTime)} />
                 )}
 
-            
-
                 {duration && (
-                  <InfoRow
-                    icon="/images/events/duration.png"
-                    label={`Duration: ${duration}`}
-                  />
+                  <InfoRow icon="/images/events/duration.png" label={`Duration: ${duration}`} />
                 )}
 
                 {ageLimit && (
-                  <InfoRow
-                    icon="/images/events/age_limit.png"
-                    label={`Age Limit: ${ageLimit}`}
-                  />
+                  <InfoRow icon="/images/events/age_limit.png" label={`Age Limit: ${ageLimit}`} />
                 )}
 
                 {/* LANGUAGE */}
 
                 {languages && (
-                  <InfoRow
-                    icon="/images/events/language.png"
-                    label={`Languages: ${languages}`}
-                  />
+                  <InfoRow icon="/images/events/language.png" label={`Languages: ${languages}`} />
                 )}
 
                 {/* GENRE */}
 
-                {genre && (
-                  <InfoRow
-                    icon="/images/events/genre.png"
-                    label={genre}
-                  />
-                )}
+                {genre && <InfoRow icon="/images/events/genre.png" label={genre} />}
 
                 {/* LOCATION */}
 
                 {locationLabel && (
-                  <InfoRow
-                    icon="/images/events/location.png"
-                    label={locationLabel}
-                  />
+                  <InfoRow icon="/images/events/location.png" label={locationLabel} />
                 )}
 
                 {/* ADDRESS */}
 
-                {address && (
-                  <InfoRow
-                    icon="/images/events/location.png"
-                    label={address}
-                  />
-                )}
-
+                {address && <InfoRow icon="/images/events/location.png" label={address} />}
               </div>
 
               {/* EXTERNAL BOOKING LINK */}
 
               {link && (
                 <div className="flex justify-center mt-6">
-
                   <a
                     href={link}
                     target="_blank"
@@ -326,12 +286,9 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
                   >
                     {linkbutton?.trim() || 'View More'}
                   </a>
-
                 </div>
               )}
-
             </div>
-
           </div>
         </div>
       </section>
@@ -340,24 +297,15 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
 
       {showDatesModal && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-[999]">
-
           <div className="bg-white p-5 rounded-lg shadow-lg w-[90%] max-w-md">
-
-            <h3 className="text-lg font-semibold mb-3">
-              Event Dates
-            </h3>
+            <h3 className="text-lg font-semibold mb-3">Event Dates</h3>
 
             <div className="max-h-[300px] overflow-y-auto space-y-2">
-
               {sortedDates.map((date: any, index: number) => (
-                <p
-                  key={index}
-                  className="text-gray-700 text-sm border-b pb-2"
-                >
+                <p key={index} className="text-gray-700 text-sm border-b pb-2">
                   {formatDate(date.date)}
                 </p>
               ))}
-
             </div>
 
             <button
@@ -366,42 +314,23 @@ const EventDetails: React.FC<EventDetailsProps> = ({ data }) => {
             >
               Close
             </button>
-
           </div>
         </div>
       )}
-
     </>
   )
 }
 
-function InfoRow({
-  icon,
-  label,
-}: {
-  icon: string
-  label: string
-}) {
+function InfoRow({ icon, label }: { icon: string; label: string }) {
   if (!label) return null
 
   return (
     <div className="flex items-center gap-3 border-b border-gray-100 pb-2">
-      <Image
-        src={icon}
-        alt=""
-        width={20}
-        height={20}
-        className="object-contain"
-      />
+      <Image src={icon} alt="" width={20} height={20} className="object-contain" />
 
-      <p className="text-gray-700 text-sm">
-        {label}
-      </p>
-
+      <p className="text-gray-700 text-sm">{label}</p>
     </div>
   )
 }
 
 export default EventDetails
-
-

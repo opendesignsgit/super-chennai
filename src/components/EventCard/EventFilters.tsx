@@ -1,5 +1,3 @@
-
-
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -117,221 +115,223 @@ export const EventFiltersSidebar = ({ categories = [], languages = [] }: Props) 
   const visibleLanguages = showAllLanguages ? languages : languages.slice(0, 3)
 
   return (
-    <aside
-      className="sidebarEvent-scrollbar w-full lg:w-[280px] bg-[#ffffff99] lg:bg-white rounded-2xl p-4 overflow-y-auto max-h-full lg:max-h-[85vh]"
-      style={{
-        scrollbarWidth: 'thin',
-        scrollbarColor: '#af1c6683 #f3f4f6',
-      }}
-    >
-      {/* HEADER */}
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-xl font-semibold text-gray-800">Filters</h3>
-        <button
-          onClick={clearAllFilters}
-          className="text-sm font-medium text-pink-600 hover:text-pink-700 cursor-pointer"
-        >
-          Clear All
-        </button>
-      </div>
-
-      {/* CATEGORIES */}
-      <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
-        <div className="flex justify-between items-center mb-3">
+    <div className="sticky top-50">
+      <aside
+        className="sidebarEvent-scrollbar w-full lg:w-[280px] bg-[#ffffff99] lg:bg-white rounded-2xl p-4 overflow-y-auto max-h-full lg:max-h-[85vh]"
+        style={{
+          scrollbarWidth: 'thin',
+          scrollbarColor: '#af1c6683 #f3f4f6',
+        }}
+      >
+        {/* HEADER */}
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-xl font-semibold text-gray-800">Filters</h3>
           <button
-            onClick={() => toggleSection('categories')}
-            className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
+            onClick={clearAllFilters}
+            className="text-sm font-medium text-pink-600 hover:text-pink-700 cursor-pointer"
           >
-            <span className="font-bold categoryname">Categories</span>
-            {openSections.categories ? (
-              <ChevronUp className="w-4 h-4 text-gray-500" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-gray-500" />
-            )}
-          </button>
-          <button
-            onClick={clearCategories}
-            className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
-          >
-            Clear
+            Clear All
           </button>
         </div>
 
-        {openSections.categories && (
-          <>
-            {visibleCategories.map((cat) => {
-              const id = String(cat.id)
-              return (
+        {/* CATEGORIES */}
+        <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
+          <div className="flex justify-between items-center mb-3">
+            <button
+              onClick={() => toggleSection('categories')}
+              className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
+            >
+              <span className="font-bold categoryname">Categories</span>
+              {openSections.categories ? (
+                <ChevronUp className="w-4 h-4 text-gray-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-gray-500" />
+              )}
+            </button>
+            <button
+              onClick={clearCategories}
+              className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+
+          {openSections.categories && (
+            <>
+              {visibleCategories.map((cat) => {
+                const id = String(cat.id)
+                return (
+                  <label
+                    key={cat.id}
+                    className="flex items-center gap-2 text-sm text-gray-700 mb-2 cursor-pointer select-none"
+                  >
+                    <input
+                      type="checkbox"
+                      className="accent-pink-600 cursor-pointer"
+                      checked={selectedCategories.includes(id)}
+                      onChange={() => handleCategoryChange(id)}
+                    />
+                    {cat.title}
+                  </label>
+                )
+              })}
+              {categories.length > 3 && (
+                <button
+                  onClick={() => setShowAllCategories(!showAllCategories)}
+                  className="text-sm text-pink-600 font-medium mt-1 cursor-pointer"
+                >
+                  {showAllCategories ? 'Show Less' : 'Show More'}
+                </button>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* LANGUAGES */}
+        <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
+          <div className="flex justify-between items-center mb-3">
+            <button
+              onClick={() => toggleSection('languages')}
+              className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
+            >
+              <span className="font-bold categoryname">Languages</span>
+              {openSections.languages ? (
+                <ChevronUp className="w-4 h-4 text-gray-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-gray-500" />
+              )}
+            </button>
+            <button
+              onClick={clearLanguages}
+              className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+
+          {openSections.languages && (
+            <>
+              {visibleLanguages.map((lang) => (
                 <label
-                  key={cat.id}
+                  key={lang.value}
                   className="flex items-center gap-2 text-sm text-gray-700 mb-2 cursor-pointer select-none"
                 >
                   <input
                     type="checkbox"
                     className="accent-pink-600 cursor-pointer"
-                    checked={selectedCategories.includes(id)}
-                    onChange={() => handleCategoryChange(id)}
+                    checked={selectedLanguages.includes(lang.value)}
+                    onChange={() => handleLanguageChange(lang.value)}
                   />
-                  {cat.title}
+                  {lang.label}
                 </label>
-              )
-            })}
-            {categories.length > 3 && (
-              <button
-                onClick={() => setShowAllCategories(!showAllCategories)}
-                className="text-sm text-pink-600 font-medium mt-1 cursor-pointer"
-              >
-                {showAllCategories ? 'Show Less' : 'Show More'}
-              </button>
-            )}
-          </>
-        )}
-      </div>
-
-      {/* LANGUAGES */}
-      <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
-        <div className="flex justify-between items-center mb-3">
-          <button
-            onClick={() => toggleSection('languages')}
-            className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
-          >
-            <span className="font-bold categoryname">Languages</span>
-            {openSections.languages ? (
-              <ChevronUp className="w-4 h-4 text-gray-500" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-gray-500" />
-            )}
-          </button>
-          <button
-            onClick={clearLanguages}
-            className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
-          >
-            Clear
-          </button>
+              ))}
+              {languages.length > 3 && (
+                <button
+                  onClick={() => setShowAllLanguages(!showAllLanguages)}
+                  className="text-sm text-pink-600 font-medium mt-1 cursor-pointer"
+                >
+                  {showAllLanguages ? 'Show Less' : 'Show More'}
+                </button>
+              )}
+            </>
+          )}
         </div>
 
-        {openSections.languages && (
-          <>
-            {visibleLanguages.map((lang) => (
-              <label
-                key={lang.value}
-                className="flex items-center gap-2 text-sm text-gray-700 mb-2 cursor-pointer select-none"
-              >
+        {/* MORE FILTERS */}
+        <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
+          <div className="flex justify-between items-center mb-3">
+            <button
+              onClick={() => toggleSection('moreFilters')}
+              className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
+            >
+              <span className="font-bold categoryname">More Filters</span>
+              {openSections.moreFilters ? (
+                <ChevronUp className="w-4 h-4 text-gray-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-gray-500" />
+              )}
+            </button>
+            <button
+              onClick={clearMoreFilters}
+              className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+
+          {openSections.moreFilters && (
+            <>
+              <label className="flex items-center gap-2 text-sm text-gray-700 mb-2 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   className="accent-pink-600 cursor-pointer"
-                  checked={selectedLanguages.includes(lang.value)}
-                  onChange={() => handleLanguageChange(lang.value)}
+                  checked={free}
+                  onChange={(e) => {
+                    const checked = e.target.checked
+                    setFree(checked)
+                    updateParams({ free: checked })
+                  }}
                 />
-                {lang.label}
+                Free Entry
               </label>
-            ))}
-            {languages.length > 3 && (
-              <button
-                onClick={() => setShowAllLanguages(!showAllLanguages)}
-                className="text-sm text-pink-600 font-medium mt-1 cursor-pointer"
-              >
-                {showAllLanguages ? 'Show Less' : 'Show More'}
-              </button>
-            )}
-          </>
-        )}
-      </div>
 
-      {/* MORE FILTERS */}
-      <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
-        <div className="flex justify-between items-center mb-3">
-          <button
-            onClick={() => toggleSection('moreFilters')}
-            className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
-          >
-            <span className="font-bold categoryname">More Filters</span>
-            {openSections.moreFilters ? (
-              <ChevronUp className="w-4 h-4 text-gray-500" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-gray-500" />
-            )}
-          </button>
-          <button
-            onClick={clearMoreFilters}
-            className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
-          >
-            Clear
-          </button>
+              <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  className="accent-pink-600 cursor-pointer"
+                  checked={family}
+                  onChange={(e) => {
+                    const checked = e.target.checked
+                    setFamily(checked)
+                    updateParams({ family: checked })
+                  }}
+                />
+                Family Friendly
+              </label>
+            </>
+          )}
         </div>
 
-        {openSections.moreFilters && (
-          <>
-            <label className="flex items-center gap-2 text-sm text-gray-700 mb-2 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                className="accent-pink-600 cursor-pointer"
-                checked={free}
-                onChange={(e) => {
-                  const checked = e.target.checked
-                  setFree(checked)
-                  updateParams({ free: checked })
-                }}
-              />
-              Free Entry
-            </label>
-
-            <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                className="accent-pink-600 cursor-pointer"
-                checked={family}
-                onChange={(e) => {
-                  const checked = e.target.checked
-                  setFamily(checked)
-                  updateParams({ family: checked })
-                }}
-              />
-              Family Friendly
-            </label>
-          </>
-        )}
-      </div>
-
-      {/* DATE RANGE */}
-      <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
-        <div className="flex justify-between items-center mb-3">
-          <button
-            onClick={() => toggleSection('date')}
-            className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
-          >
-            <span className="font-bold categoryname">Date Range</span>
-            {openSections.date ? (
-              <ChevronUp className="w-4 h-4 text-gray-500" />
-            ) : (
-              <ChevronDown className="w-4 h-4 text-gray-500" />
-            )}
-          </button>
-          <button
-            onClick={clearDate}
-            className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
-          >
-            Clear
-          </button>
-        </div>
-
-        {openSections.date && (
-          <div className="flex flex-col gap-2">
-            <input
-              type="date"
-              value={startDate}
-              onChange={(e) => updateParams({ startDate: e.target.value })}
-              className="border p-2 w-full rounded-[5px] bg-white border-gray-200 text-sm"
-            />
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => updateParams({ endDate: e.target.value })}
-              className="border p-2 w-full rounded-[5px] bg-white border-gray-200 text-sm"
-            />
+        {/* DATE RANGE */}
+        <div className="bg-[#f5f5f5] rounded-2xl p-4 mb-3 shadow-xs">
+          <div className="flex justify-between items-center mb-3">
+            <button
+              onClick={() => toggleSection('date')}
+              className="flex items-center gap-2 font-medium text-gray-700 cursor-pointer"
+            >
+              <span className="font-bold categoryname">Date Range</span>
+              {openSections.date ? (
+                <ChevronUp className="w-4 h-4 text-gray-500" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-gray-500" />
+              )}
+            </button>
+            <button
+              onClick={clearDate}
+              className="text-sm text-pink-600 hover:text-pink-700 font-medium cursor-pointer"
+            >
+              Clear
+            </button>
           </div>
-        )}
-      </div>
-    </aside>
+
+          {openSections.date && (
+            <div className="flex flex-col gap-2">
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => updateParams({ startDate: e.target.value })}
+                className="border p-2 w-full rounded-[5px] bg-white border-gray-200 text-sm"
+              />
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => updateParams({ endDate: e.target.value })}
+                className="border p-2 w-full rounded-[5px] bg-white border-gray-200 text-sm"
+              />
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
   )
 }

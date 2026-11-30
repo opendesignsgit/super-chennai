@@ -2366,6 +2366,39 @@ export interface Page {
             blockType: 'AIArtChallengeBlock';
           }
         | {
+            heading: string;
+            content: {
+              root: {
+                type: string;
+                children: {
+                  type: string;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arrataiContent';
+          }
+        | {
+            sectionTitle: string;
+            sectionSubtitle: string;
+            galleryItems: {
+              title?: string | null;
+              image: number | Media;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'arrataiGallery';
+          }
+        | {
             placeholderText: string;
             buttonText: string;
             enableFilters?: boolean | null;
@@ -8364,6 +8397,29 @@ export interface PagesSelect<T extends boolean = true> {
                           text?: T;
                           id?: T;
                         };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        arrataiContent?:
+          | T
+          | {
+              heading?: T;
+              content?: T;
+              id?: T;
+              blockName?: T;
+            };
+        arrataiGallery?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionSubtitle?: T;
+              galleryItems?:
+                | T
+                | {
+                    title?: T;
+                    image?: T;
+                    id?: T;
                   };
               id?: T;
               blockName?: T;

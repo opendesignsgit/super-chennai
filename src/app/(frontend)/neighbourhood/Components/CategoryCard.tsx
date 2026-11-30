@@ -21,7 +21,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
   return (
     <div className="group cursor-pointer bg-white rounded-lg overflow-hidden border border-gray-100 shadow-xs">
       <a href={`/neighbourhood/${locationId}/${safeCat}/${safeCat}/${item.slug}`}>
-        <div className="w-full h-72 overflow-hidden">
+        <div className="newigheeeimagez w-full h-72 overflow-hidden">
           <img
             src={imageUrl}
             onError={(e: any) => {
@@ -29,25 +29,25 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
               e.target.src = 'https://www.superchennai.com/images/restaurants-banner.jpg'
             }}
             alt={item.name}
-            className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 ease-in-out hover:scale-110"
           />
         </div>
         <div className="p-3">
-          <h3 className="font-semibold text-gray-900 leading-tight mb-2">{item.name}</h3>
-          <p className="text-gray-500 mb-2 text-[14px] line-clamp-2">
-            {item.description
-              ? `${item.description.slice(0, 70)}...`
-              : 'No description available'}
+          <h3 className="!font-semibold text-gray-900 leading-tight mb-2 neighbourtwoheaidngssparagraph">
+            {item.name}
+          </h3>
+          <p className="text-gray-500 mb-1 bodyneighfontsss text-[15px]">
+            {item.description ? `${item.description.slice(0, 70)}...` : 'No description available'}
           </p>
           <div className="flex items-center gap-3 text-gray-500">
             <span className="flex items-center gap-0.5">
               <StarIcon />
-              <span className="font-medium text-gray-700 text-xs">
+              <span className="font-medium text-gray-700 text-[14px]">
                 {item?.googleData?.googleRating || 'N/A'}
               </span>
             </span>
-            <span className="flex items-center gap-0.5 text-xs">
-              <MapPinIcon className="w-3.5 h-3.5" />
+            <span className="flex items-center gap-0.5 text-[15px]">
+              <MapPinIcon className="w-4 h-4" />
               {item?.locations?.city || 'Unknown'}
             </span>
           </div>

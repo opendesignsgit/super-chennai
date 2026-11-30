@@ -32,7 +32,7 @@ export default function LocationCard({ loc }: LocationCardProps) {
           loading="lazy"
         />
 
-        <span className="absolute top-2 left-2 text-white !text-[10px] neighbourtwoparagraph font-bold px-2 py-0.5 rounded red">
+        <span className="absolute top-2 left-2 text-white !text-[10px] neighbourtwoparagraph font-bold px-2 py-0.5 rounded red locaalaitytyytysection">
           {loc.locality}
         </span>
       </div>
@@ -40,7 +40,7 @@ export default function LocationCard({ loc }: LocationCardProps) {
       <div className="p-4 cardssspadddingss">
         <div className="flex items-center gap-1 mb-1">
           <span className="text-purple-600 text-sm neighebbbbbbbsss">
-            <img src="/images/icons/rose-location-output-neighbourhood.svg" alt="" />
+            <img src="/images/location-icon.png" alt="" />
           </span>
           <h3 className="!font-bold text-[#000] neighbourtwoheaidngssparagraph">
             {loc.label || loc.locality}
