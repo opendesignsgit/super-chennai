@@ -92,7 +92,7 @@ export default function PropertiesList({
         </div>
 
         <div className="flex items-center gap-2 mt-2 sm:mt-0">
-          <label className="text-xs font-medium text-gray-500">Sort By:</label>
+          <label className="">Sort By:</label>
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value)}
@@ -140,7 +140,6 @@ export default function PropertiesList({
         </div>
       ) : properties.length === 0 ? (
         <div className="bg-white rounded-xl border border-gray-100 p-12 text-center my-6">
-          
           <h3 className="text-lg font-bold text-gray-800 mb-1">No Properties Found</h3>
           <p className="text-xs text-gray-500 mb-4">
             Try adjusting your search or resetting your filters to view more listings.
@@ -164,110 +163,125 @@ export default function PropertiesList({
             const builderName = item.society?.builder || item.society?.name
 
             return (
-              <div
-                key={item.id}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 group flex flex-col justify-between"
-              >
-                {/* Top Image Section */}
-                <div>
-                  <div className="relative h-52 w-full bg-gray-100">
-                    <Image
-                      src={imageUrl}
-                      alt={item.title || 'Property'}
-                      fill
-                      unoptimized={imageUrl.startsWith('/api/')}
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    
-                    {/* Purpose Tag */}
-                    <span className="absolute top-3 left-3 bg-[#a44294] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                      {purposeText}
-                    </span>
+              <>
+                <div
+                  key={item.id}
+                  className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition-all duration-300 group flex flex-col justify-between"
+                >
+                  {/* Top Image Section */}
+                  <div>
+                    <div className="relative h-52 w-full bg-gray-100">
+                      <Image
+                        src={imageUrl}
+                        alt={item.title || 'Property'}
+                        fill
+                        unoptimized={imageUrl.startsWith('/api/')}
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
 
-                    {/* Builder Badge */}
-                    {builderName && (
-                      <span className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium px-2.5 py-1 rounded-md">
-                        By {builderName}
+                      {/* Purpose Tag */}
+                      <span className="absolute top-3 left-3 bg-[#a44294] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        {purposeText}
                       </span>
-                    )}
 
-                    {/* Possession Status */}
-                    {item.society?.possessionStatus && (
-                      <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-gray-800 text-[10px] font-bold px-2 py-0.5 rounded capitalize shadow-sm">
-                        {item.society.possessionStatus}
-                      </span>
-                    )}
-                  </div>
+                      {/* Builder Badge */}
+                      {builderName && (
+                        <span className="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium px-2.5 py-1 rounded-md">
+                          By {builderName}
+                        </span>
+                      )}
 
-                  {/* Card Main Body */}
-                  <div className="p-4">
-                    {/* Price & Per Sqft */}
-                    <div className="flex justify-between items-baseline mb-1">
-                      <div className="text-xl font-black text-gray-900">
-                        {formatPrice(item.price)}
-                      </div>
-                      {item.pricePerSqft && (
-                        <span className="text-[11px] text-gray-400 font-medium">
-                          ₹{item.pricePerSqft}/sq.ft
+                      {/* Possession Status */}
+                      {item.society?.possessionStatus && (
+                        <span className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-gray-800 text-[10px] font-bold px-2 py-0.5 rounded capitalize shadow-sm">
+                          {item.society.possessionStatus}
                         </span>
                       )}
                     </div>
 
-                    {/* Title & Location */}
-                    <h3 className="font-bold text-gray-800 text-sm line-clamp-1 mb-1 group-hover:text-[#a44294] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-gray-500 flex items-center gap-1 mb-3">
-                      <span className="text-red-500">📍</span> {locationName}
-                    </p>
-
-                    {/* Quick Specs Box */}
-                    <div className="grid grid-cols-3 gap-2 bg-gray-50 p-2.5 rounded-xl text-center mb-3 border border-gray-100">
-                      <div>
-                        <span className="block text-gray-400 text-[10px] font-semibold uppercase">BHK</span>
-                        <span className="font-bold text-gray-800 text-xs line-clamp-1">{bhkText}</span>
-                      </div>
-                      <div>
-                        <span className="block text-gray-400 text-[10px] font-semibold uppercase">Area</span>
-                        <span className="font-bold text-gray-800 text-xs line-clamp-1">{areaText} sq.ft</span>
-                      </div>
-                      <div>
-                        <span className="block text-gray-400 text-[10px] font-semibold uppercase">Furnishing</span>
-                        <span className="font-bold text-gray-800 text-xs capitalize line-clamp-1">
-                          {item.furnishing || 'N/A'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Feature Chips */}
-                    {item.features && item.features.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-2">
-                        {item.features.slice(0, 3).map((feat: any) => (
-                          <span
-                            key={feat.id || feat.feature}
-                            className="bg-purple-50 text-[#a44294] text-[10px] font-medium px-2 py-0.5 rounded-md border border-purple-100"
-                          >
-                            ✓ {feat.feature}
+                    {/* Card Main Body */}
+                    <div className="p-4">
+                      {/* Price & Per Sqft */}
+                      <div className="flex justify-between items-baseline mb-1">
+                        <div className="text-xl font-black text-gray-900">
+                          {formatPrice(item.price)}
+                        </div>
+                        {item.pricePerSqft && (
+                          <span className="text-[11px] text-gray-400 font-medium">
+                            ₹{item.pricePerSqft}/sq.ft
                           </span>
-                        ))}
+                        )}
                       </div>
-                    )}
-                  </div>
-                </div>
 
-                {/* Card Footer */}
-                <div className="px-4 pb-4 border-t border-gray-100 pt-3 flex items-center justify-between text-xs">
-                  <div className="text-gray-500">
-                    Posted by: <span className="font-bold text-gray-700 capitalize">{item.listedBy || 'Owner'}</span>
+                      {/* Title & Location */}
+                      <h3 className="font-bold text-gray-800 text-sm line-clamp-1 mb-1 group-hover:text-[#a44294] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-gray-500 flex items-center gap-1 mb-3">
+                        <span className="text-red-500">📍</span> {locationName}
+                      </p>
+
+                      {/* Quick Specs Box */}
+                      <div className="grid grid-cols-3 gap-2 bg-gray-50 p-2.5 rounded-xl text-center mb-3 border border-gray-100">
+                        <div>
+                          <span className="block text-gray-400 text-[10px] font-semibold uppercase">
+                            BHK
+                          </span>
+                          <span className="font-bold text-gray-800 text-xs line-clamp-1">
+                            {bhkText}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-gray-400 text-[10px] font-semibold uppercase">
+                            Area
+                          </span>
+                          <span className="font-bold text-gray-800 text-xs line-clamp-1">
+                            {areaText} sq.ft
+                          </span>
+                        </div>
+                        <div>
+                          <span className="block text-gray-400 text-[10px] font-semibold uppercase">
+                            Furnishing
+                          </span>
+                          <span className="font-bold text-gray-800 text-xs capitalize line-clamp-1">
+                            {item.furnishing || 'N/A'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Feature Chips */}
+                      {item.features && item.features.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 mb-2">
+                          {item.features.slice(0, 3).map((feat: any) => (
+                            <span
+                              key={feat.id || feat.feature}
+                              className="bg-purple-50 text-[#a44294] text-[10px] font-medium px-2 py-0.5 rounded-md border border-purple-100"
+                            >
+                              ✓ {feat.feature}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <Link
-                    href={`/properties/${item.slug || item.id}`}
-                    className="bg-[#a44294] hover:bg-[#8b357d] text-white font-semibold text-xs px-3.5 py-1.5 rounded-lg transition-colors shadow-sm"
-                  >
-                    View Details →
-                  </Link>
+
+                  {/* Card Footer */}
+                  <div className="px-4 pb-4 border-t border-gray-100 pt-3 flex items-center justify-between text-xs">
+                    <div className="text-gray-500">
+                      Posted by:{' '}
+                      <span className="font-bold text-gray-700 capitalize">
+                        {item.listedBy || 'Owner'}
+                      </span>
+                    </div>
+                    <Link
+                      href={`/properties/${item.slug || item.id}`}
+                      className="bg-[#a44294] hover:bg-[#8b357d] text-white font-semibold text-xs px-3.5 py-1.5 rounded-lg transition-colors shadow-sm"
+                    >
+                      View Details →
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </>
             )
           })}
         </div>

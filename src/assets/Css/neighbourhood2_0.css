@@ -295,7 +295,7 @@
 }
 
 .neighebbbbbbbsss {
-  width: 18px !important; 
+  width: 18px !important;
 }
 
 .neighbourtwoparagraph {
@@ -473,6 +473,7 @@
 .sliderrrrightssectionbuttonneww {
   left: -20px;
 }
+
 .zindexxmoreee {
   z-index: 1000;
 }
@@ -512,6 +513,7 @@
   padding-right: 10px;
   padding-top: 20px;
   padding-bottom: 20px;
+
 }
 
 .neighmainlocationscardleft {
@@ -534,12 +536,24 @@
   display: flex !important;
 }
 
+.heightoftheleftsidesection {
+  height: 775px;
+  overflow-y: scroll;
+  padding-bottom: 10px;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #ad559e #f1f1f1;
+}
+
+
+
 @media (max-width: 1600px) and (min-width: 1300px) {
   .neightwonewwmain {
     top: 54%;
     padding-left: 7%;
     padding-right: 7%;
   }
+
   .neighbourtwoheaidngssparagraph {
     font-size: 16px;
   }
@@ -574,16 +588,17 @@
   }
 }
 
-@media (max-width: 1600px) and (min-width: 1301px) {
-}
+@media (max-width: 1600px) and (min-width: 1301px) {}
 
 @media (max-width: 1300px) and (min-width: 1100px) {
   .neighbourtwoheaidngssparagraph {
     font-size: 14px;
   }
+
   .neighebbbbbbbsss {
     width: 23px;
   }
+
   .neighbourhoodbrudcrum {
     margin-top: 0px;
   }
@@ -632,6 +647,7 @@
   .neighbiurnewcards {
     display: flex;
   }
+
   .simglecardneighrbourchood {
     width: 46%;
   }
@@ -639,9 +655,11 @@
   .neighbourhoodcontiner .container {
     max-width: 700px;
   }
+
   .cardssneightwosec {
     margin-top: 10px;
   }
+
   .formorefiltersss {
     position: absolute;
     bottom: 290px;
@@ -664,12 +682,15 @@
   .neighmainlocationscardleft {
     left: -20px;
   }
+
   .neighmainlocationscardright {
     right: -20px;
   }
+
   .flexdirectioncolumn {
     flex-direction: column;
   }
+
   .flexstartsection {
     align-items: flex-start;
   }
@@ -677,9 +698,11 @@
   .detailsecondneightbourhoodsecond {
     width: 100%;
   }
+
   .detailsecondneightbourhood iframe {
     height: 500px;
   }
+
   .detailsecondneightbourhood {
     width: 100%;
   }
@@ -687,6 +710,7 @@
   .sneighflex113 {
     width: 100%;
   }
+
   .neighflex113 {
     width: 100%;
   }
@@ -704,13 +728,13 @@
   }
 }
 
-@media (max-width: 768px) and (min-width: 600px) {
-}
+@media (max-width: 768px) and (min-width: 600px) {}
 
 @media (max-width: 600px) {
   .flexdirectioncolumn {
     flex-direction: column;
   }
+
   .flexstartsection {
     align-items: flex-start;
   }
@@ -718,25 +742,32 @@
   .detailsecondneightbourhood {
     width: 100%;
   }
+
   .detailsecondneightbourhood iframe {
     height: 300px;
   }
+
   .detailsecondneightbourhoodsecond {
     width: 100%;
   }
+
   .catgeoriesdesktop {
     display: none;
   }
+
   .sneighflex113 {
     width: 100%;
     flex-direction: column;
   }
+
   .neighflex111 {
     width: 100%;
   }
+
   .neighflex113 {
     width: 100%;
   }
+
   .neighflex112 {
     width: 100%;
     padding-top: 25px;
@@ -752,6 +783,7 @@
     min-width: max-content;
     max-width: max-content;
   }
+
   .flexxxnewwsectiondics {
     flex-direction: column;
     align-items: flex-start;
@@ -840,11 +872,13 @@
     margin-top: -30px;
     padding-bottom: 20px;
   }
+
   .detailpagelastwebsitebutton {
     flex-wrap: nowrap;
     overflow-x: scroll;
     scrollbar-width: none;
   }
+
   .detailpagelastwebsitebutton button {
     flex-shrink: 0;
   }

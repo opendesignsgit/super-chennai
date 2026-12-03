@@ -255,9 +255,12 @@ export const NearbyLocalitiesSection: React.FC<NearbyLocalitiesSectionProps> = (
           </Link>
         </div>
 
-        <Slider {...sliderSettings}>
+        <Slider {...sliderSettings} className="neighmainlocationscard">
           {filteredLocations.map((item, index) => (
-            <div key={`carousel-loc-${item.id || item.locality}-${index}`} className="px-2">
+            <div
+              // className="neighmainlocationscard"
+              key={`carousel-loc-${item.id || item.locality}-${index}`}
+            >
               <div className="bg-white rounded-2xl border border-slate-100 p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col h-full">
                 <div className="relative aspect-[4/2.5] rounded-[5px] overflow-hidden mb-4">
                   <img

@@ -440,7 +440,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ locationId
       className="cursor-pointer absolute right-4 top-1/2 -translate-y-1/2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 font-bold shadow hover:bg-gray-100 z-20 opacity-100 transition-opacity sliderrrleftssectionbutton"
       type="button"
     >
-      <ChevronRight className="w-5 h-5 text-black" strokeWidth={3} />
+      <ChevronRight className="w-5 h-5 text-[#fff]" strokeWidth={3} />
     </button>
   )
 
@@ -450,7 +450,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ locationId
       className="cursor-pointer absolute left-4 top-1/2 -translate-y-1/2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 font-bold shadow hover:bg-gray-100 z-20 opacity-100 transition-opacity sliderrrrightssectionbutton"
       type="button"
     >
-      <ChevronLeft className="w-5 h-5 text-black" strokeWidth={3} />
+      <ChevronLeft className="w-5 h-5 text-[#fff]" strokeWidth={3} />
     </button>
   )
 
@@ -460,7 +460,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ locationId
       className="cursor-pointer absolute right-4 top-1/2 -translate-y-1/2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 font-bold shadow hover:bg-gray-100 z-20 opacity-100 transition-opacity sliderrrleftssectionbutton sliderrrleftssectionbuttonneww"
       type="button"
     >
-      <ChevronRight className="w-5 h-5 text-black" strokeWidth={3} />
+      <ChevronRight className="w-5 h-5 text-[#fff]" strokeWidth={3} />
     </button>
   )
 
@@ -470,7 +470,7 @@ export const CategoriesSection: React.FC<CategoriesSectionProps> = ({ locationId
       className="cursor-pointer absolute left-4 top-1/2 -translate-y-1/2 bg-white rounded-full w-8 h-8 flex items-center justify-center text-gray-800 font-bold shadow hover:bg-gray-100 z-20 opacity-100 transition-opacity sliderrrrightssectionbutton sliderrrrightssectionbuttonneww"
       type="button"
     >
-      <ChevronLeft className="w-5 h-5 text-black" strokeWidth={3} />
+      <ChevronLeft className="w-5 h-5 text-[#fff]" strokeWidth={3} />
     </button>
   )
 
