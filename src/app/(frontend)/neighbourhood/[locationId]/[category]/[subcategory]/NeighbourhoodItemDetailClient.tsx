@@ -135,7 +135,7 @@ export default function NeighbourhoodItemDetailClient({
     return result
   }, [allNeighbourhoodData, slug, category, subcategory, item])
 
-const itemTitle = item.name || item.title || 'Neighbourhood Detail'
+  const itemTitle = item.name || item.title || 'Neighbourhood Detail'
   const galleryImages = useMemo(
     () => parseGalleryImages(item?.gallery, itemTitle),
     [item?.gallery, itemTitle],
@@ -168,14 +168,19 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
             'https://www.superchennai.com/images/restaurants-banner.jpg',
           )}
           alt={itemTitle}
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none opacity-40"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
-        <div className="absolute inset-0 pointer-events-none" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: '#000000ab',
+          }}
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full pb-0">
-          <nav className="text-gray-400 text-xs mb-5">
-            <div className="flex flex-wrap gap-2 items-center">
+        <div className="relative z-10 container max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full pb-0 paddddzeroneigh">
+          <nav className="text-gray-400 neighbourtwoparagraph items-center gap-1 neighbourhoodbrudcrum">
+            <div className="flex flex-wrap mb-5 gap-2 items-center">
               <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
@@ -203,11 +208,15 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
                 </span>
               </div>
             )}
-            <h1 className="text-3xl text-[#fff] sm:text-4xl font-semibold leading-tight mb-4 capitalize">
+            <h1 className="text-3xl text-[#fff] sm:text-4xl font-semibold leading-tight mb-4">
               {itemTitle}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-3 mb-10">
+            <p className="text-gray-300 text-sm max-w-3xl mb-7 neighbourtwoheaidngssparagraph">
+              {item.description}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 mb-10 detailpagelastwebsitebutton">
               {item.googlePlaceId && (
                 <a
                   href={item.googlePlaceId}
@@ -336,8 +345,10 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
           {/* LEFT COLUMN (7/12) */}
           <div className="lg:col-span-7 bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-8">
             <div>
-              <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">About {itemTitle}</h2>
-              <p className="mb-4 text-gray-800 text-sm leading-relaxed">
+              <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
+                About {itemTitle}
+              </h2>
+              <p className="mb-4  text-[#000]  neighbourtwoparagraph">
                 {item.description || 'No description available for this place.'}
               </p>
             </div>
@@ -345,7 +356,9 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
             <hr className="border-gray-100" />
 
             <div>
-              <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">Highlights</h2>
+              <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
+                Highlights
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
                 {item?.quickAccessHighlights && item.quickAccessHighlights.length > 0
                   ? item.quickAccessHighlights.map((hl: any) => (
@@ -387,7 +400,7 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
 
             {item?.subCategories && item.subCategories.length > 0 && (
               <div>
-                <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">
+                <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
                   Related Categories
                 </h2>
                 <div className="flex flex-wrap gap-2.5">
@@ -399,7 +412,7 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
                       key={s.id || s.slug}
                       className="inline-flex items-center bg-[#F5F3FF] text-[#a44294] px-4 py-2.5 rounded-full text-xs font-medium hover:bg-[#a44294] hover:text-white transition-colors"
                     >
-                      <span>{s.title}</span>
+                      <span className="neighbourtwoparagraph">{s.title}</span>
                     </Link>
                   ))}
                 </div>
@@ -409,9 +422,11 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
             <hr className="border-gray-100" />
 
             <div>
-              <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">Timings</h2>
+              <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
+                Timings
+              </h2>
 
-              <div className="flex flex-col gap-3 mt-3">
+              <div className="flex flex-row gap-3 mt-3 flex-wrap !sm:flex-col">
                 {item?.businessHours && item.businessHours.length > 0 ? (
                   item.businessHours.map((hours: any, index: number) => {
                     const formattedTime = formatBusinessHours(hours)
@@ -419,14 +434,16 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
                     return (
                       <div
                         key={hours.id || index}
-                        className="inline-flex items-center space-x-4 bg-[#F5F3FF] text-[#a44294] px-4 py-2.5 rounded-full text-xs font-medium w-max"
+                        className="inline-flex items-center space-x-4 bg-[#F5F3FF] text-[#a44294] px-4 py-2.5 rounded-full text-xs font-medium w-max shrink-0"
                       >
                         <div className="flex items-center space-x-1.5">
                           <Clock size={15} />
-                          <span className="text-gray-900">{hours?.day || 'Operating Hours'}</span>
+                          <span className="text-[#000] neighbourtwoparagraph">
+                            {hours?.day || 'Operating Hours'}
+                          </span>
                         </div>
                         <span className="text-gray-300">|</span>
-                        <span className="font-bold text-gray-900">
+                        <span className="font-bold neighbourtwoparagraph text-[#000]">
                           {formattedTime}{' '}
                           {hours?.isClosed && (
                             <span className="text-red-500 font-semibold ml-1">(Closed)</span>
@@ -448,7 +465,9 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
           {/* RIGHT COLUMN (5/12) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-              <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">Location</h2>
+              <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
+                Location
+              </h2>
               <div className="relative w-full h-[240px] bg-[#E8ECEF] rounded-xl overflow-hidden border border-gray-200">
                 <iframe
                   src={`https://www.google.com/maps?q=${
@@ -466,7 +485,9 @@ const itemTitle = item.name || item.title || 'Neighbourhood Detail'
 
             {item?.amenities && item.amenities.length > 0 && (
               <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                <h2 className="text-[#a44294] font-semibold mb-3 text-[18px]">Amenities</h2>
+                <h2 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
+                  Amenities
+                </h2>
 
                 <div className="space-y-5">
                   {item.amenities.map((amenity: any) => (

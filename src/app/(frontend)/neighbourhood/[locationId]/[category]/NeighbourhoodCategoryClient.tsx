@@ -110,7 +110,7 @@ export default function NeighbourhoodCategoryClient({
   return (
     <div id="poppinsssFamily" className="w-full">
       {/* 1. HERO BANNER */}
-      <section className="relative min-h-[500px] bg-gray-900 overflow-hidden flex flex-col justify-center">
+      <section className="relative min-h-[600px] bg-gray-900 overflow-hidden flex flex-col justify-center">
         <div className="absolute inset-0 w-full h-full pointer-events-none">
           <img
             src={getMediaUrl(
@@ -123,8 +123,8 @@ export default function NeighbourhoodCategoryClient({
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 pt-8 pb-10 w-full flex flex-col justify-center">
-          <nav className="text-gray-400 text-xs mb-5">
-            <div className="flex flex-wrap gap-2 items-center">
+          <nav className="text-gray-400 neighbourtwoparagraph items-center gap-1 neighbourhoodbrudcrum">
+            <div className="flex flex-wrap mb-5 gap-2 items-center">
               <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
@@ -148,7 +148,7 @@ export default function NeighbourhoodCategoryClient({
             <h1 className="text-3xl text-white sm:text-4xl font-semibold leading-tight mb-4 capitalize">
               {currentCategoryTitle} in <br /> {currentLocality}
             </h1>
-            <p className="text-gray-300 text-sm max-w-2xl mb-7 leading-relaxed">
+            <p className="text-gray-300 text-sm max-w-2xl sm:max-w-3xl mb-7 leading-relaxed neighbourtwoheaidngssparagraph">
               {filtered[0]?.category?.description ||
                 `Explore top recommended ${currentCategoryTitle.toLowerCase()} spots and local options around ${currentLocality}.`}
             </p>
@@ -171,8 +171,12 @@ export default function NeighbourhoodCategoryClient({
                         )}
                       </span>
                       <div>
-                        <div className="text-gray-200 text-xs font-medium">{stat.name}</div>
-                        <div className="text-white text-sm font-bold">{stat.count}+</div>
+                        <div className="text-[#f9f9f9] text-xs font-medium neighbourtwoparagraph">
+                          {stat.name}
+                        </div>
+                        <div className="text-white text-sm font-bold ml-[3px] neighbourtwoparagraph">
+                          {stat.count}+
+                        </div>
                       </div>
                     </div>
                   )
@@ -186,7 +190,9 @@ export default function NeighbourhoodCategoryClient({
       <div className="max-w-7xl mx-auto px-4 py-8 space-y-10">
         {/* 2. BROWSE BY CATEGORY */}
         <section>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">Browse by Category</h2>
+          <h2 className="text-lg font-bold text-gray-900 mb-4 neighbourtwosecondheading">
+            Browse by Category
+          </h2>
           <div className="flex flex-wrap gap-2">
             {categoriesList.map((cat) => (
               <Link
@@ -208,12 +214,14 @@ export default function NeighbourhoodCategoryClient({
         {filtered.length > 0 && (
           <section>
             <div className="mb-4">
-              <h2 className="text-lg font-bold text-gray-900">Featured Places</h2>
+              <h2 className="text-lg font-bold text-gray-900 neighbourtwosecondheading">
+                Featured Places
+              </h2>
               <p className="text-sm text-gray-500">
                 Handpicked must-visit spots in {currentLocality}
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 neighbourhoodfirstttt">
               {filtered.slice(0, 1).map((item: any) => {
                 const itemDetailPath = getItemDetailUrl({
                   locationId,
@@ -307,10 +315,12 @@ export default function NeighbourhoodCategoryClient({
         <section>
           <div className="flex flex-wrap items-end justify-between mb-6 mt-10 gap-4">
             <div>
-              <h2 className="text-lg font-bold text-gray-900 capitalize">
+              <h2 className="text-lg font-bold text-gray-900 neighbourtwosecondheading">
                 All {currentCategoryTitle} Places
               </h2>
-              <p className="text-sm text-gray-500">Discover your options cleanly plotted</p>
+              <p className="text-sm text-gray-500 neighbourtwoparagraph">
+                Discover your options cleanly plotted
+              </p>
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-600">
               <span className="font-bold text-black">Sort by:</span>
@@ -340,20 +350,22 @@ export default function NeighbourhoodCategoryClient({
               })
 
               return (
-                <div key={item.name || item.id} className="group cursor-pointer">
+                <div
+                  key={item.name || item.id}
+                  className="group cursor-pointer cardsssneightbourhood deatilpagecardhoverrneigh"
+                >
                   <Link href={itemDetailPath}>
-                    <div className="relative w-full h-72 overflow-hidden rounded-xl bg-gray-100">
-                      <Image
+                    <div className="newigheeeimagez w-full h-72 overflow-hidden rounded-xl">
+                      <img
                         src={getMediaUrl(
                           item?.FeaturedImage,
                           'https://www.superchennai.com/images/restaurants-banner.jpg',
                         )}
                         alt={item.name || 'Place image'}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                       />
                     </div>
-                    <div className="mt-3">
+                    <div className="cardsectiondetailss mt-3">
                       <h3 className="font-semibold text-gray-900 leading-tight mb-2 text-base">
                         {item.name}
                       </h3>
@@ -384,7 +396,9 @@ export default function NeighbourhoodCategoryClient({
         <section className="mt-10">
           <div className="flex flex-col md:flex-row bg-[#f5f5f5] rounded-xl overflow-hidden">
             <div className="p-8 md:w-[30%] flex flex-col justify-center">
-              <h2 className="text-lg font-bold text-gray-900 mb-1">Explore on Map</h2>
+              <h2 className="text-lg font-bold text-gray-900 mb-1 neighbourtwosecondheading">
+                Explore on Map
+              </h2>
               <p className="text-sm text-gray-500 font-medium mb-5 w-[90%]">
                 View all localized parameters mapped directly across {currentLocality}
               </p>

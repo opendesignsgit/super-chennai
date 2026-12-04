@@ -342,62 +342,65 @@ export const WhatsNearbySection: React.FC<WhatsNearbySectionProps> = ({ data }) 
             const readableTime = formatTravelTime(place.computedDistance ?? 0)
 
             return (
-              <div key={`nearby-${place.id || idx}`} className="px-2">
-                <div className="bg-white nerabyneighbourhood border border-slate-100 rounded-2xl p-4 flex flex-col items-center text-center shadow-xs h-full relative">
-                  <div className="w-12 h-12 rounded-full bg-[#F8EDF6] border border-[#a44294] flex items-center justify-center overflow-hidden p-2.5">
-                    {categoryIconUrl ? (
-                      <img
-                        src={categoryIconUrl}
-                        alt="icon"
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <MapPin className="w-5 h-5 text-[#a44294]" />
-                    )}
-                  </div>
-
-                  <div className="bg-white border border-[#a44294] px-4 py-0.5 rounded-full shadow-xs mt-3">
-                    <span className="font-semibold text-[#a44294] text-xs whitespace-nowrap">
-                      {readableTime}
-                    </span>
-                  </div>
-
-                  <div className="w-full aspect-[4/2.5] rounded-lg overflow-hidden mb-3 relative bg-slate-100 mt-4">
+              // <div  className="px-2">
+              <div
+                key={`nearby-${place.id || idx}`}
+                className="bg-white nerabyneighbourhood border border-slate-100 rounded-2xl p-2 flex flex-col items-center text-center shadow-xs h-full relative"
+              >
+                <div className="w-12 h-12 rounded-full bg-[#F8EDF6] border border-[#a44294] flex items-center justify-center overflow-hidden p-2.5">
+                  {categoryIconUrl ? (
                     <img
-                      src={imageUrl}
-                      alt={place.name || place.title || 'Spot'}
-                      className="w-full h-full object-cover"
+                      src={categoryIconUrl}
+                      alt="icon"
+                      className="w-full h-full object-contain"
                     />
-                  </div>
-
-                  <h3 className="font-bold text-slate-900 text-base mb-1 tracking-tight min-h-[24px] line-clamp-1">
-                    {place.name || place.title}
-                  </h3>
-                  <p className="text-gray-500 mb-1 bodyneighfontsss text-[15px] min-h-[22px] line-clamp-1">
-                    {categoryObj?.title ||
-                      (typeof place.category === 'string' ? place.category : 'Spot')}
-                  </p>
-
-                  <div className="mt-auto flex items-center justify-center gap-1 text-slate-500 mb-3">
-                    <MapPin className="w-3.5 h-3.5 text-[#a44294]" />
-                    <span className="text-gray-500 mb-0 bodyneighfontsss text-[15px]">
-                      {readableDistance}
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() =>
-                      window.open(
-                        `https://www.google.com/maps/search/?api=1&query=${place.location?.latitude},${place.location?.longitude}`,
-                        '_blank',
-                      )
-                    }
-                    className="mt-3 w-full inline-flex items-center justify-center px-3 py-1.5 border border-[#a44294] text-sm font-semibold rounded-[5px] text-[#a44294] bg-white hover:bg-[#FAF9FF] transition-colors cursor-pointer shadow-xs"
-                  >
-                    View Location
-                  </button>
+                  ) : (
+                    <MapPin className="w-5 h-5 text-[#a44294]" />
+                  )}
                 </div>
+
+                <div className="bg-white border border-[#a44294] px-4 py-0.5 rounded-full shadow-xs mt-3">
+                  <span className="font-semibold text-[#a44294] text-xs whitespace-nowrap">
+                    {readableTime}
+                  </span>
+                </div>
+
+                <div className="w-full aspect-[4/2.5] rounded-lg overflow-hidden mb-3 relative bg-slate-100 mt-4">
+                  <img
+                    src={imageUrl}
+                    alt={place.name || place.title || 'Spot'}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <h3 className="font-bold text-slate-900 text-base mb-1 tracking-tight min-h-[24px] line-clamp-1">
+                  {place.name || place.title}
+                </h3>
+                <p className="text-gray-500 mb-1 bodyneighfontsss text-[15px] min-h-[22px] line-clamp-1">
+                  {categoryObj?.title ||
+                    (typeof place.category === 'string' ? place.category : 'Spot')}
+                </p>
+
+                <div className="mt-auto flex items-center justify-center gap-1 text-slate-500 mb-3">
+                  <MapPin className="w-3.5 h-3.5 text-[#a44294]" />
+                  <span className="text-gray-500 mb-0 bodyneighfontsss text-[15px]">
+                    {readableDistance}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() =>
+                    window.open(
+                      `https://www.google.com/maps/search/?api=1&query=${place.location?.latitude},${place.location?.longitude}`,
+                      '_blank',
+                    )
+                  }
+                  className="mt-3 w-full inline-flex items-center justify-center px-3 py-1.5 border border-[#a44294] text-sm font-semibold rounded-[5px] text-[#a44294] bg-white hover:bg-[#FAF9FF] transition-colors cursor-pointer shadow-xs"
+                >
+                  View Location
+                </button>
               </div>
+              // </div>
             )
           })}
         </Slider>
