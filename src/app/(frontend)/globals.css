@@ -2002,3 +2002,9 @@ html {
 .articlesmainpagesections p {
   font-family: "29LT Bukra Regular";
 }
+
+
+
+.admin-bar {
+  display: none !important;
+}

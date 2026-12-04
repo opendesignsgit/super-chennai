@@ -97,8 +97,8 @@ export default function ChennaiNeighbourhoodMainPage({
   }, [locations])
 
   return (
-    <div id="poppinsssFamily">
-      <div className="neighbourhoodcontiner">
+    <div id="poppinsssFamily" className="poppinsfamilyyyBODY">
+      <div className="neighbourhoodcontiner ">
         {/* Banner Component */}
         <NeighbourhoodBanner
           value={value}

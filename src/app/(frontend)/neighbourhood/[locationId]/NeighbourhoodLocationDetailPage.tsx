@@ -92,7 +92,7 @@ export default function NeighbourhoodLocationDetailPage({
   return (
     <div id="poppinsssFamily">
       {/* 1. HERO BANNER SECTION */}
-      <div className="relative min-h-[500px] flex flex-col justify-center pb-10 px-4 sm:px-8 overflow-hidden bg-[#0a051e]">
+      <div className="relative min-h-[600px] flex flex-col justify-center pb-10 px-8 overflow-hidden bg-[#0a051e] detailpageneighbourdetailsection">
         <div className="absolute inset-0 w-full h-full pointer-events-none">
           <Image
             src={bannerImg}
@@ -109,9 +109,9 @@ export default function NeighbourhoodLocationDetailPage({
             }}
           />
         </div>
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full">
-          <nav className="text-gray-400 text-xs mb-5">
-            <div className="flex gap-2 items-center">
+        <div className="relative z-10 container max-w-7xl mx-auto px-4 sm:px-6 py-12 w-full pb-0 paddddzeroneigh">
+          <nav className="text-gray-400 neighbourtwoparagraph items-center gap-1 neighbourhoodbrudcrum">
+            <div className="flex gap-2 mb-5 sm:flex-wrap ">
               <Link href="/" className="hover:text-white transition-colors">
                 Home
               </Link>
@@ -127,7 +127,7 @@ export default function NeighbourhoodLocationDetailPage({
             <h1 className="text-3xl text-white sm:text-4xl font-semibold leading-tight mb-4">
               {locationData?.locality}
             </h1>
-            <p className="text-gray-300 text-sm max-w-2xl sm:max-w-3xl mb-7 leading-relaxed">
+            <p className="text-gray-300 text-sm max-w-2xl sm:max-w-3xl mb-7 leading-relaxed neighbourtwoheaidngssparagraph">
               {locationData?.about || 'Explore facilities, hotspots, and highlights.'}
             </p>
           </div>
@@ -170,7 +170,7 @@ export default function NeighbourhoodLocationDetailPage({
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
           {/* Embedded Map */}
-          <div className="flex-1 h-[320px] rounded-xl overflow-hidden border border-gray-200 shadow-sm detailsecondneightbourhood">
+          <div className="flex-1 h-[300px] rounded-xl overflow-hidden border border-gray-200 shadow-sm detailsecondneightbourhood">
             <iframe
               title="Location Detail Map Side"
               width="100%"
@@ -230,7 +230,7 @@ export default function NeighbourhoodLocationDetailPage({
       <QuickAccessSection quickAccess={locationData?.quickAccess} />
       {/* 4. WHY CHOOSE US & LIFESTYLE SCORE SECTION */}
       <WhyChooseAndLifestyleSection locationData={locationData} />
-       {/* NEARBY LOCALITIES CAROUSEL */}
+      {/* NEARBY LOCALITIES CAROUSEL */}
       <NearbyLocalitiesSection
         currentLocality={locationData?.locality}
         allLocations={allLocations}
@@ -239,7 +239,7 @@ export default function NeighbourhoodLocationDetailPage({
       <WhatsNearbySection data={neighbourhoodDocs} />
       {/* 6. FAQ SECTION */}
       <FaqSection faqDataProps={faqDataProps} />
-     
+
       {/* 5. PROPERTIES PROMO BANNER */}
       <PropertiesBanner />
     </div>

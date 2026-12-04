@@ -32,14 +32,24 @@ const StarRating = ({ score }: { score: number }) => {
   const roundedScore = Math.min(Math.max(score, 0), 5)
   return (
     <div className="flex items-center gap-1 text-amber-400 text-sm">
-      {[1, 2, 3, 4, 5].map((star) => (
-        <span key={star}>
-          {star <= Math.round(roundedScore) ? '★' : '☆'}
-        </span>
+      {[1, 2, 3, 4, 5].map((s) => (
+        // <span key={star}>{star <= Math.round(roundedScore) ? '★' : '☆'}</span>
+
+        <svg key={s} width="20" height="20" viewBox="0 0 14 14" fill="none">
+          <path
+            d="M7 1l1.5 3.5L12 5l-2.5 2.5.5 3.5L7 9.5 4 11l.5-3.5L2 5l3.5-.5L7 1z"
+            fill={s <= Math.floor(score) ? '#a44294' : s - 0.5 === score ? 'url(#half)' : '#E5E7EB'}
+            stroke="none"
+          />
+          <defs>
+            <linearGradient id="half">
+              <stop offset="50%" stopColor="#a44294" />
+              <stop offset="50%" stopColor="#E5E7EB" />
+            </linearGradient>
+          </defs>
+        </svg>
       ))}
-      <span className="text-xs text-gray-600 font-semibold ml-1">
-        ({roundedScore})
-      </span>
+      {/* <span className="text-xs text-gray-600 font-semibold ml-1">({roundedScore})</span> */}
     </div>
   )
 }
@@ -82,21 +92,16 @@ export function WhyChooseAndLifestyleSection({
                   </li>
                 ))
               ) : (
-                <li className="text-gray-400 text-sm italic">
-                  Highlights coming soon.
-                </li>
+                <li className="text-gray-400 text-sm italic">Highlights coming soon.</li>
               )}
             </ul>
           </div>
           <div className="neighflex112">
-            <img
-              src={imageUrl}
-              alt={location?.image?.alt || locationLabel || 'Location image'}
-            />
+            <img src={imageUrl} alt={location?.image?.alt || locationLabel || 'Location image'} />
           </div>
         </div>
 
-        <div className="flex-1 sneighflex113">
+        <div className="flex-1 neighflex113">
           <div className="flex items-center justify-between mb-1">
             <h3 className="text-[#a44294] !font-semibold mb-3 neighbourtwoparagraph !text-[18px]">
               LIFESTYLE SCORE
@@ -116,9 +121,7 @@ export function WhyChooseAndLifestyleSection({
                 </div>
               ))
             ) : (
-              <div className="text-gray-400 text-sm italic col-span-3">
-                No scores compiled yet.
-              </div>
+              <div className="text-gray-400 text-sm italic col-span-3">No scores compiled yet.</div>
             )}
           </div>
         </div>

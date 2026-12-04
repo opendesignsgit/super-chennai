@@ -64,7 +64,7 @@ export default function NeighbourhoodBanner({
             <div className="flex gap-2">
               <div className="flex-1 flex items-center border border-gray-300 rounded-lg px-3 py-3 gap-2 relative">
                 <span className="text-gray-400 text-base neighebbbbbbbsss">
-                  <img src="/images/icons/location-output-neighbourhood.svg" alt="" />
+                  <img src="/images/location-icon.png" alt="" />
                 </span>
                 <input
                   type="text"
