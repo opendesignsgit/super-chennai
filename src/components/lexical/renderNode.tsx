@@ -122,6 +122,7 @@ import GoluPrizesBlockComponent from '@/collections/GoluContest/blocks/GoluPrize
 import { GoluBrandLogoSection } from '@/collections/GoluContest/blocks/GoluBrandLogoBlock/component'
 import GoluMarqueeTickerBlockComponent from '@/collections/GoluContest/blocks/GoluMarqueeTickerBlock/component'
 import EventClosedNoticeComponent from '@/blocks/InnerPage/SharedBlocks/SummerClipsPhtography/SummerClipsEventsClosed/component'
+import ChezquizzComponent from '@/blocks/HomePage/Chenzquizz/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -329,6 +330,10 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'explore') {
         return <ExploreBlockServer key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'chezquizz') {
+        return <ChezquizzComponent key={idx} {...node.fields} />
       }
 
       if (blockType === 'funChennai') {

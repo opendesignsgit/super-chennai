@@ -76,6 +76,7 @@ import '@/assets/Css/ritch-text.css'
 import '@/assets/Css/singealone.css'
 import '@/assets/Css/GenzVideo.css'
 import '@/assets/Css/app.css'
+import '@/assets/Css/PropertyPage.css'
 
 import { Preloader } from '@/components/Loader/Preloader'
 
