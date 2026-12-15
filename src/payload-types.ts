@@ -530,6 +530,7 @@ export interface Page {
             blockName?: string | null;
             blockType: 'heroSliderBlock';
           }
+        | ChezquizzBlock
         | {
             /**
              * Maximum 100 characters allowed
@@ -2865,6 +2866,26 @@ export interface Investment {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ChezquizzBlock".
+ */
+export interface ChezquizzBlock {
+  heading: string;
+  paragraphs: {
+    text: string;
+    id?: string | null;
+  }[];
+  buttonLabel: string;
+  buttonLink: string;
+  openInNewTab?: boolean | null;
+  centralSketch?: (number | null) | Media;
+  templeSketch?: (number | null) | Media;
+  lighthouseSketch?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'chezquizz';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6669,6 +6690,7 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        chezquizz?: T | ChezquizzBlockSelect<T>;
         visitcategory?:
           | T
           | {
@@ -8529,6 +8551,27 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ChezquizzBlock_select".
+ */
+export interface ChezquizzBlockSelect<T extends boolean = true> {
+  heading?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  buttonLabel?: T;
+  buttonLink?: T;
+  openInNewTab?: T;
+  centralSketch?: T;
+  templeSketch?: T;
+  lighthouseSketch?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -130,6 +130,7 @@ import { BecomeAVolunteerBlock } from '@/blocks/InnerPage/SharedBlocks/BecomeAVo
 import { LiveDetailImageBlock } from '@/blocks/InnerPage/SharedBlocks/LiveDetailImageBlock/config'
 import { ArrataiGalleryBlock } from '@/blocks/InnerPage/ArticleImageCarosel/config'
 import { ArrataiContent } from '@/blocks/InnerPage/ArattaiContent/config'
+import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
 // import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
 // import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
 
@@ -195,6 +196,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 BecameAVolunteerBlock,
                 EventsCalendarBlock,
                 HeroSlider,
+                Chezquizz,
                 //###### INNER BLOCKS #############
                 VisitCategory,
                 HotelsInChennaiBlock,
@@ -359,6 +361,7 @@ export const Pages: CollectionConfig<'pages'> = {
                         BecameAVolunteerBlock,
                         EventsCalendarBlock,
                         HeroSlider,
+                        Chezquizz,
                         //###### INNER BLOCKS #############
                         VisitCategory,
                         HotelsInChennaiBlock,
@@ -554,6 +557,7 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     ...slugField(),
+    
   ],
   hooks: {
     afterChange: [revalidatePage],
