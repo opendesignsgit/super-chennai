@@ -2486,7 +2486,7 @@ export interface Page {
           }
       )[]
     | null;
-  content: {
+  content?: {
     root: {
       type: string;
       children: {
@@ -2500,7 +2500,7 @@ export interface Page {
       version: number;
     };
     [k: string]: unknown;
-  };
+  } | null;
   meta?: {
     title?: string | null;
     /**
