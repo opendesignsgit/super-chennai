@@ -62,6 +62,20 @@ const nextConfig = {
         source: '/visit/:slug',
         destination: '/:slug',
       },
+      {
+        source: '/invest/:slug',
+        destination: '/:slug',
+      },
+      {
+        source: '/work/:slug',
+        destination: '/:slug',
+      },
+        {
+        source: '/innovate/:slug',
+        destination: '/:slug',
+      },
+      
+
       // Ungaloda matha 4 prefixes iruntha inga same format la add panikonga:
       // {
       //   source: '/<prefix>/:slug',
