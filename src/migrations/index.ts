@@ -1,9 +1,33 @@
 import * as migration_20261016_115600_add_event_registration_submissions from './20261016_115600_add_event_registration_submissions';
+import * as migration_20261027_074843 from './20261027_074843';
+import * as migration_20261027_075307 from './20261027_075307';
+import * as migration_20261027_114256 from './20261027_114256';
+import * as migration_20261209_023232 from './20261209_023232';
 
 export const migrations = [
   {
     up: migration_20261016_115600_add_event_registration_submissions.up,
     down: migration_20261016_115600_add_event_registration_submissions.down,
-    name: '20261016_115600_add_event_registration_submissions'
+    name: '20261016_115600_add_event_registration_submissions',
+  },
+  {
+    up: migration_20261027_074843.up,
+    down: migration_20261027_074843.down,
+    name: '20261027_074843',
+  },
+  {
+    up: migration_20261027_075307.up,
+    down: migration_20261027_075307.down,
+    name: '20261027_075307',
+  },
+  {
+    up: migration_20261027_114256.up,
+    down: migration_20261027_114256.down,
+    name: '20261027_114256',
+  },
+  {
+    up: migration_20261209_023232.up,
+    down: migration_20261209_023232.down,
+    name: '20261209_023232'
   },
 ];

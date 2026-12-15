@@ -76,7 +76,7 @@ export default function PropertiesList({
   return (
     <div className="properties-list-container w-full">
       {/* Header Controls */}
-      <div className="flex flex-wrap items-center justify-between bg-white p-4 rounded-xl border border-gray-100 shadow-sm mb-6">
+      <div className="sidebarrightCards">
         <div className="flex items-center gap-4">
           <button
             type="button"

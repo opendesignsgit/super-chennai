@@ -141,7 +141,7 @@ export default function InfographySection({ heading, headingSpan, description, f
                   >
                     {link ? (
                       <Link href={link} className="foodItemLink">
-                        <h4>{item.title}ssssss</h4>
+                        <h4>{item.title}</h4>
                       </Link>
                     ) : (
                       <h4>{item.title}</h4>

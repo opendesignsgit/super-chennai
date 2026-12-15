@@ -118,6 +118,7 @@ import BecomeAVolunteerSection from './InnerPage/SharedBlocks/BecomeAVolunteer/c
 import LiveDetailImageSectionComponent from './InnerPage/SharedBlocks/LiveDetailImageBlock/component'
 import ArrataiGalleryBlockComponent from './InnerPage/ArticleImageCarosel/component'
 import ArrataiContentComponent from './InnerPage/ArattaiContent/component'
+import ChezquizzComponent from './HomePage/Chenzquizz/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -126,6 +127,7 @@ const blockComponents: {
   mediaBlock: MediaBlock,
   visitBanner: VisitBanner,
   explore: ExploreBlockServer,
+  chezquizz: ChezquizzComponent,
   funChennai: FunChennaiBlockServer,
   startupChennai: StartupChennaiBlockServer,
   InnerPageBanner: Banner,
