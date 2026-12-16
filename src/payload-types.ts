@@ -4972,7 +4972,7 @@ export interface TrendingChennai {
     [k: string]: unknown;
   };
   trendingChennai: {
-    image: number | Media;
+    image?: (number | null) | Media;
     /**
      * Maximum 100 characters
      */
