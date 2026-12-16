@@ -1,0 +1,1 @@
+npx tsx scripts\seed-nageswara-park.ts
