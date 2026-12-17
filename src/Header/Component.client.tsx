@@ -16,6 +16,7 @@ import iconSearch from '../assets/images/HomePage-Images/Icons/mobile-Header-Sea
 import { HeaderClientProps, DrawerItem, MenuItem } from '@/models/Header'
 import Image from 'next/image'
 import Slider from 'react-slick'
+import PageTranslator from '@/components/PageTranslator/PageTranslator'
 
 //######################## SLIDER & ANIMATION CONFIG ###########################
 const sliderSettings = {
@@ -237,12 +238,30 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
                 </li>
               ))}
             </ul>
-            <div
-              style={{ cursor: 'pointer' }}
-              className="Megamenulogo1 hidden md:block"
-              onClick={() => setMenuBar(true)}
-            >
-              MENU
+
+            {/* 
+            <div className="flex items-center gap-3 shrink-0">
+              <PageTranslator />
+              <div
+                style={{ cursor: 'pointer' }}
+                className="Megamenulogo1 hidden md:block whitespace-nowrap shrink-0"
+                onClick={() => setMenuBar(true)}
+              >
+                MENU
+              </div>
+
+            </div> */}
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="mr-6 md:mr-8">
+                <PageTranslator />
+              </div>
+              <div
+                style={{ cursor: 'pointer' }}
+                className="Megamenulogo1 hidden md:block whitespace-nowrap shrink-0"
+                onClick={() => setMenuBar(true)}
+              >
+                MENU
+              </div>
             </div>
           </div>
           {/*#################### HOVER MENUE  #################################### */}
@@ -342,6 +361,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
           <div className="mobilesvgSize">
             <img src={iconEvents.src} alt="Events Icon" />
           </div>
+
           <div className="mobilesvgSize">
             <img src={iconEmail.src} alt="Email Icon" />
           </div>
@@ -363,6 +383,9 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               onClick={() => setSearchForm(true)}
               style={{ cursor: 'pointer' }}
             />
+          </div>
+          <div className="mobilesvgSize">
+            <PageTranslator />
           </div>
           <div className="mobilesvgSize">
             <img
