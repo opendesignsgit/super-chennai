@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from 'react'
 
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import NoData from 'src/components/NoData'
-// import './style.css'
 
 type RichContent = {
   fields?: {
@@ -16,6 +15,7 @@ type RichContent = {
 
 type EventType = {
   id?: string | number
+  slug?: string
   event?: {
     link: string
     description?: string
@@ -116,9 +116,6 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
       try {
         const res = await fetch('/api/events')
         const data = await res.json()
-
-        console.log('Raw API data ----------------------:', data)
-
         if (!data?.docs?.length) {
           console.warn('No events found')
           setAllEvents([])
@@ -127,15 +124,13 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
         }
 
         const enrichedEvents: EventType[] = data.docs.map((item: any) => {
-          // parse event date
           const eventDateStr = item.event?.eventDates?.[0]?.date || item.event?.details?.eventTime
           const dateParts = parseEventDate(eventDateStr)
-
-          // pick the hero image first, fallback to event.image
           const imageUrl = item.heroImage?.url || item.event?.image?.url || ''
 
           return {
             id: item.id || item._id || undefined,
+            slug: item.slug || item.event?.slug || '',
             title: item.title || item.event?.title || 'Untitled Event',
             description: item.description || item.event?.description || '',
             category:
@@ -146,7 +141,7 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
             eventDate: eventDateStr,
             content: item.content || { root: { children: [] } },
             ...dateParts,
-            event: item.event, // keep original event object
+            event: item.event,
             link: item.event?.link || `#`,
           }
         })
@@ -158,7 +153,6 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
         // FEATURED EVENT SELECTION LOGIC
         // ==========================================
 
-        // 1. First, check if there is a manually forced featured event
         const manualFeatured = enrichedEvents.find(
           (e) => e.isFeatured === true || e.isFeatured === 'true' || e.isFeatured === 1,
         )
@@ -166,12 +160,9 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
         if (manualFeatured) {
           setIsFeaturedEvent(manualFeatured)
         } else {
-          // 2. If no manual featured event, find the latest upcoming event in the current month
           const now = new Date()
           const currentYear = now.getFullYear()
           const currentMonthName = now.toLocaleString('default', { month: 'long' }).toLowerCase()
-
-          // Filter events matching current month & year, and date is today or future
           const currentMonthEvents = enrichedEvents.filter((e) => {
             if (!e.eventDate || !e.year || !e.month || !e.date) return false
 
@@ -179,7 +170,7 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
             return (
               e.year === currentYear &&
               e.month === currentMonthName &&
-              eventDateTime.getTime() >= now.setHours(0, 0, 0, 0) // today or upcoming
+              eventDateTime.getTime() >= now.setHours(0, 0, 0, 0)
             )
           })
 
@@ -189,7 +180,6 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
             })
             setIsFeaturedEvent(currentMonthEvents[0])
           } else {
-            // 3. Fallback: If no events this month, grab the closest upcoming event from any future month
             const upcomingEvents = enrichedEvents
               .filter(
                 (e) =>
@@ -235,6 +225,10 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
   }, [])
 
   const pageSlug = page?.slug ?? undefined
+  const featuredHref = isFeaturedEvent?.slug
+    ? `/events-in-chennai/${isFeaturedEvent.slug}`
+    : '#'
+
   return (
     <div className="EventsCalendarMainSection">
       <div
@@ -255,7 +249,7 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
         {isFeaturedEvent ? (
           <div className="CalendarEventsFirst">
             {isFeaturedEvent.event?.image?.url && (
-              <Link href={isFeaturedEvent.link || '#'}>
+              <Link href={featuredHref}>
                 <img
                   // className="eventsCalenderIamge"
                   src={isFeaturedEvent.event.image.url}
@@ -284,7 +278,7 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
                 </div>
 
                 <div>
-                  <Link href={isFeaturedEvent.link || '#'}>
+                  <Link href={featuredHref}>
                     <p className="eventsNAME">{isFeaturedEvent.title}</p>
                   </Link>
                   <p className="eventspLACE">{isFeaturedEvent.category || 'General'}</p>
@@ -306,7 +300,7 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
               </div>
 
               {pageSlug && (
-                <Link href={`/${pageSlug}`} scroll={true}>
+                <Link href="chennai-events" scroll={true}>
                   <p className="FindOutMore cursor-pointer">Find Out More</p>
                 </Link>
               )}
@@ -331,49 +325,53 @@ export const EventsCalendarBlock: React.FC<Props> = ({ heading, description, pag
               animate={{ x }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
             >
-              {allEvents.map((event, index) => (
-                <motion.div
-                  key={index}
-                  className="EventsCalendarCardSection min-w-[300px] h-[400px] bg-white"
-                  whileHover={{ scale: 1.05 }}
-                >
-                  <div className="relative w-full h-[250px]">
-                    <Link href={event.link || '#'}>
-                      <img
-                        className="w-full h-full object-cover rounded-t-md"
-                        src={
-                          typeof event.image === 'string'
-                            ? event.image
-                            : event.image?.url || '/fallback.jpg'
-                        }
-                        alt={event.title || 'Event image'}
-                      />
+              {allEvents.map((event, index) => {
+                const eventHref = event.slug ? `/events-in-chennai/${event.slug}` : '#'
+
+                return (
+                  <motion.div
+                    key={index}
+                    className="EventsCalendarCardSection min-w-[300px] h-[400px] bg-white"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <div className="relative w-full h-[250px]">
+                      <Link href={eventHref}>
+                        <img
+                          className="w-full h-full object-cover rounded-t-md"
+                          src={
+                            typeof event.image === 'string'
+                              ? event.image
+                              : event.image?.url || '/fallback.jpg'
+                          }
+                          alt={event.title || 'Event image'}
+                        />
+                      </Link>
+
+                      <div className="absolute top-3 right-3 CalenderCategoryOverlay">
+                        {event.category}
+                      </div>
+                    </div>
+                    <Link href={eventHref}>
+                      <div className="EventsCalendarMonthtime">
+                        <div className="EventsCalendarMonthStyle">{event.month}</div>
+                        <div className="EventsCalendarMonthStyle">|</div>
+                        <div className="EventsCalendarMonthStyle">{event.time}</div>
+                      </div>
+                      <h3 className="EventsCalendarTitlecss">{event.title}</h3>
+
+                      <h4 className="EventsCalendarContentcss line-clamp-4">
+                        {typeof event.content === 'string' ? (
+                          <p>{event.content}</p>
+                        ) : event.content?.fields?.about ? (
+                          <RichText data={event.content.fields.about} />
+                        ) : (
+                          <p>{event.description || 'No details available.'}</p>
+                        )}
+                      </h4>
                     </Link>
-
-                    <div className="absolute top-3 right-3 CalenderCategoryOverlay">
-                      {event.category}
-                    </div>
-                  </div>
-                  <Link href={event.link || '#'}>
-                    <div className="EventsCalendarMonthtime">
-                      <div className="EventsCalendarMonthStyle">{event.month}</div>
-                      <div className="EventsCalendarMonthStyle">|</div>
-                      <div className="EventsCalendarMonthStyle">{event.time}</div>
-                    </div>
-                    <h3 className="EventsCalendarTitlecss">{event.title}</h3>
-
-                    <h4 className="EventsCalendarContentcss line-clamp-4">
-                      {typeof event.content === 'string' ? (
-                        <p>{event.content}</p>
-                      ) : event.content?.fields?.about ? (
-                        <RichText data={event.content.fields.about} />
-                      ) : (
-                        <p>{event.description || 'No details available.'}</p>
-                      )}
-                    </h4>
-                  </Link>
-                </motion.div>
-              ))}
+                  </motion.div>
+                )
+              })}
             </motion.div>
           </div>
 
