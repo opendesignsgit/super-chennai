@@ -8,7 +8,7 @@ import genreIcon from '../../assets/images/events/genre.png'
 import languageIcon from '../../assets/images/events/language.png'
 import locationIcon from '../../assets/images/events/location.png'
 import defaultEventImage from '../../assets/images/default/default.jpeg'
-import topBannerImage from '../../assets/images/AccodomationBannerr.jpg'
+import topBannerImage from '../../assets/images/trending-chennai.jpg'
 
 interface TrendingChennaiDetailsProps {
   data: any
@@ -23,9 +23,9 @@ interface MetaItem {
 }
 
 const formatDate = (dateStr?: string): string => {
-  if (!dateStr) return 'Date not specified'
+  if (!dateStr) return ''
   const date = new Date(dateStr)
-  if (Number.isNaN(date.getTime())) return 'Date not specified'
+  if (Number.isNaN(date.getTime())) return ''
 
   return date.toLocaleDateString(undefined, {
     weekday: 'short',
@@ -36,9 +36,9 @@ const formatDate = (dateStr?: string): string => {
 }
 
 const formatTime = (dateStr?: string): string => {
-  if (!dateStr) return 'Time not specified'
+  if (!dateStr) return ''
   const date = new Date(dateStr)
-  if (Number.isNaN(date.getTime())) return 'Time not specified'
+  if (Number.isNaN(date.getTime())) return ''
 
   return date.toLocaleTimeString(undefined, {
     hour: 'numeric',
@@ -68,12 +68,16 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
   const firstEventDate = eventDates?.[0]?.date
 
   const languagesText =
-    details?.languages?.map((item: any) => item?.name).filter(Boolean).join(', ') ||
-    'Language not specified'
+    details?.languages
+      ?.map((item: any) => item?.name)
+      .filter(Boolean)
+      .join(', ') || ''
 
   const categoryText =
-    trendingChennaiCategory?.map((cat: any) => cat?.title).filter(Boolean).join(', ') ||
-    'Uncategorized'
+    trendingChennaiCategory
+      ?.map((cat: any) => cat?.title)
+      .filter(Boolean)
+      .join(', ') || ''
 
   const eventMetaItems: MetaItem[] = [
     {
@@ -92,13 +96,13 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
       id: 'duration',
       icon: durationIcon,
       alt: 'Duration',
-      value: details?.duration || 'Duration not specified',
+      value: details?.duration || '',
     },
     {
       id: 'age',
       icon: languageIcon,
       alt: 'Age Limit',
-      value: details?.ageLimit || 'Age limit not specified',
+      value: details?.ageLimit || '',
     },
     {
       id: 'language',
@@ -110,13 +114,13 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
       id: 'genre',
       icon: genreIcon,
       alt: 'Genre',
-      value: details?.genre || 'Genre not specified',
+      value: details?.genre || '',
     },
     {
       id: 'location',
       icon: locationIcon,
       alt: 'Location',
-      value: details?.location?.label || address || 'Location not specified',
+      value: details?.location?.label || address || '',
     },
     ...(details?.isFree
       ? [{ id: 'free', emoji: '🎟️', alt: 'Free Entry', value: 'Free Entry Available' }]
@@ -124,7 +128,7 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
     ...(details?.familyFriendly
       ? [{ id: 'family', emoji: '👨‍👩‍👧‍👦', alt: 'Family Friendly', value: 'Family Friendly Event' }]
       : []),
-  ]
+  ].filter((item) => Boolean(item.value && item.value.trim()))
 
   return (
     <>
@@ -165,20 +169,20 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
                 />
               </div>
 
-              <div className="ebanimgbtn flex justify-between items-center mb-[5vh]">
-                <div className="ebbmgiL flex">
-                  <h5>{categoryText}</h5>
+              {categoryText && (
+                <div className="ebanimgbtn flex justify-between items-center mb-[5vh]">
+                  <div className="ebbmgiL flex">
+                    <h5>{categoryText}</h5>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* ABOUT SECTION */}
               <div className="event-about">
                 <h3>About the Event</h3>
                 {aboutParagraphs.length > 0 ? (
                   aboutParagraphs.map((para: any, index: number) => (
-                    <p key={index}>
-                      {para.children?.map((child: any) => child.text).join('')}
-                    </p>
+                    <p key={index}>{para.children?.map((child: any) => child.text).join('')}</p>
                   ))
                 ) : (
                   <p>{description}</p>
@@ -198,26 +202,28 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
             </div>
 
             {/* RIGHT COLUMN (METADATA SIDEBAR) */}
-            <div className="EventRight">
-              <div className="evderibox">
-                <div className="evderListbox">
-                  <div className="evderViewbox">
-                    {eventMetaItems.map((item) => (
-                      <div key={item.id} className="evderlinks flex items-center">
-                        <div className="iconsssec flex items-center">
-                          {item.icon ? (
-                            <Image src={item.icon} alt={item.alt} width={24} height={24} />
-                          ) : (
-                            <span>{item.emoji}</span>
-                          )}
+            {eventMetaItems.length > 0 && (
+              <div className="EventRight">
+                <div className="evderibox">
+                  <div className="evderListbox">
+                    <div className="evderViewbox">
+                      {eventMetaItems.map((item) => (
+                        <div key={item.id} className="evderlinks flex items-center">
+                          <div className="iconsssec flex items-center">
+                            {item.icon ? (
+                              <Image src={item.icon} alt={item.alt} width={24} height={24} />
+                            ) : (
+                              <span>{item.emoji}</span>
+                            )}
+                          </div>
+                          <p>{item.value}</p>
                         </div>
-                        <p>{item.value}</p>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>

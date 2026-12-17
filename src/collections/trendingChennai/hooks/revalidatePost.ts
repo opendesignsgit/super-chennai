@@ -1,97 +1,50 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
-
 import { revalidatePath, revalidateTag } from 'next/cache'
 
-import type { Post } from '../../../payload-types'
-
-export const revalidatePost: CollectionAfterChangeHook<Post> = ({
+export const revalidatePost: CollectionAfterChangeHook = ({
   doc,
   previousDoc,
   req: { payload, context },
 }) => {
   if (!context.disableRevalidate) {
     if (doc._status === 'published') {
-      const path = `/trendingChennai/${doc.slug}`
+      const path = `/trending-chennai/${doc.slug}`
 
-      payload.logger.info(`Revalidating post at path: ${path}`)
+      payload.logger.info(`Revalidating trendingChennai at path: ${path}`)
 
       revalidatePath(path)
-      revalidateTag('trendingChennai-sitemap')
+      revalidatePath('/trending-chennai') // Listing page-um update agum
+      revalidatePath('/') // Home page slider-la image update agum
+      revalidateTag('trending-chennai-sitemap')
     }
 
-    // If the post was previously published, we need to revalidate the old path
-    if (previousDoc._status === 'published' && doc._status !== 'published') {
-      const oldPath = `/trendingChennai/${previousDoc.slug}`
+    // If previously published and now unpublished / slug changed
+    if (
+      previousDoc?._status === 'published' &&
+      (doc._status !== 'published' || previousDoc.slug !== doc.slug)
+    ) {
+      const oldPath = `/trending-chennai/${previousDoc.slug}`
 
-      payload.logger.info(`Revalidating old post at path: ${oldPath}`)
+      payload.logger.info(`Revalidating old trendingChennai at path: ${oldPath}`)
 
       revalidatePath(oldPath)
-      revalidateTag('trendingChennai-sitemap')
+      revalidatePath('/trending-chennai')
+      revalidatePath('/')
+      revalidateTag('trending-chennai-sitemap')
     }
   }
   return doc
 }
 
-export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { context } }) => {
+export const revalidateDelete: CollectionAfterDeleteHook = ({ doc, req: { context } }) => {
   if (!context.disableRevalidate) {
-    const path = `/trendingChennai/${doc?.slug}`
+    const path = `/trending-chennai/${doc?.slug}`
 
     revalidatePath(path)
-    revalidateTag('trendingChennai-sitemap')
+    revalidatePath('/trending-chennai')
+    revalidatePath('/')
+    revalidateTag('trending-chennai-sitemap')
   }
 
   return doc
 }
-
-// import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
-
-// import { revalidatePath, revalidateTag } from 'next/cache'
-
-// import type { Post } from '../../../payload-types'
-
-// export const revalidatePost: CollectionAfterChangeHook<Post> = ({
-//   doc,
-//   previousDoc,
-//   req: { payload, context },
-// }) => {
-//   if (!context.disableRevalidate) {
-//     try {
-//       if (doc._status === 'published') {
-//         const path = `/trendingChennai/${doc.slug}`
-
-//         payload.logger.info(`Revalidating post at path: ${path}`)
-
-//         revalidatePath(path)
-//         revalidateTag('trendingChennai-sitemap')
-//       }
-
-//       // If the post was previously published, we need to revalidate the old path
-//       if (previousDoc?._status === 'published' && doc._status !== 'published') {
-//         const oldPath = `/trendingChennai/${previousDoc.slug}`
-
-//         payload.logger.info(`Revalidating old post at path: ${oldPath}`)
-
-//         revalidatePath(oldPath)
-//         revalidateTag('trendingChennai-sitemap')
-//       }
-//     } catch {
-//       // Ignore revalidation errors when running outside Next.js server context (e.g., CLI seed scripts)
-//     }
-//   }
-//   return doc
-// }
-
-// export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { context } }) => {
-//   if (!context.disableRevalidate) {
-//     try {
-//       const path = `/trendingChennai/${doc?.slug}`
-
-//       revalidatePath(path)
-//       revalidateTag('trendingChennai-sitemap')
-//     } catch {
-//       // Ignore revalidation errors outside Next.js server context
-//     }
-//   }
-
-//   return doc
-// }
