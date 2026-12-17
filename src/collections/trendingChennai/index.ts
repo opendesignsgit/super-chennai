@@ -53,7 +53,7 @@ export const trendingChennaiContent = (slug: string, singular: string, plural: s
           name: 'image',
           type: 'upload',
           relationTo: 'media',
-          required: true,
+          // required: true,
         },
         {
           name: 'title',
@@ -273,14 +273,17 @@ export const trendingChennai: CollectionConfig<'trendingChennai'> = {
               name: 'image',
               type: 'upload',
               relationTo: 'media',
-              required: true,
+              admin: {
+                description:
+                  'Upload or select a Trending Chennai image for the home card slider (recommended size: 1200x800)',
+              },
             },
 
             {
               name: 'singerName',
               label: 'Singer Name',
               type: 'text',
-              // maxLength: 100,
+              
               admin: {
                 description: 'Maximum 100 characters',
                 placeholder: 'Enter artist name',

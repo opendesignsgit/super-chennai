@@ -515,7 +515,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 },
               }),
               label: false,
-              required: true,
+              // required: true,
             },
           ],
           label: 'Content',

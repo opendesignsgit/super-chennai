@@ -1,54 +1,55 @@
 import React from 'react'
-import Image from 'next/image'
-// import './style.css'
+import Image, { StaticImageData } from 'next/image'
 
-import calendar from '../../assets/images/events/calendar.png'
-import time from '../../assets/images/events/time.png'
-import Eveduration from '../../assets/images/events/duration.png'
-import age from '../../assets/images/events/language.png'
-import genres from '../../assets/images/events/genre.png'
-import lang from '../../assets/images/events/language.png'
-import loc from '../../assets/images/events/location.png'
+import calendarIcon from '../../assets/images/events/calendar.png'
+import timeIcon from '../../assets/images/events/time.png'
+import durationIcon from '../../assets/images/events/duration.png'
+import genreIcon from '../../assets/images/events/genre.png'
+import languageIcon from '../../assets/images/events/language.png'
+import locationIcon from '../../assets/images/events/location.png'
+import defaultEventImage from '../../assets/images/default/default.jpeg'
+import topBannerImage from '../../assets/images/trending-chennai.jpg'
 
 interface TrendingChennaiDetailsProps {
   data: any
 }
 
+interface MetaItem {
+  id: string
+  icon?: StaticImageData
+  emoji?: string
+  alt: string
+  value: string
+}
+
+const formatDate = (dateStr?: string): string => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  if (Number.isNaN(date.getTime())) return ''
+
+  return date.toLocaleDateString(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+const formatTime = (dateStr?: string): string => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  if (Number.isNaN(date.getTime())) return ''
+
+  return date.toLocaleTimeString(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
+
 const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data }) => {
+  if (!data?.trendingChennai) return null
 
-    console.log("trendingdata",data)
-  // ✅ trendingChennai collection check
-  if (!data || !data.trendingChennai) return null
 
-  const trendingData = data.trendingChennai
-
-  const formatDate = (dateStr: string) => {
-    if (!dateStr) return ''
-
-    const options: Intl.DateTimeFormatOptions = {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    }
-
-    return new Date(dateStr).toLocaleDateString(undefined, options)
-  }
-
-  const formatTime = (dateStr: string) => {
-    if (!dateStr) return ''
-
-    return new Date(dateStr).toLocaleTimeString(undefined, {
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  }
-
-  // ✅ About content from lexical editor
-  const aboutParagraphs =
-    data?.content?.root?.children?.filter((child: any) => child.type === 'paragraph') || []
-
-  // ✅ Extract fields from trendingChennai
   const {
     title,
     image,
@@ -60,165 +61,174 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
     details,
     address,
     trendingChennaiCategory,
-  } = trendingData
+  } = data.trendingChennai
 
-  // ✅ first event date
+  const aboutParagraphs =
+    data?.content?.root?.children?.filter((child: any) => child.type === 'paragraph') || []
+
   const firstEventDate = eventDates?.[0]?.date
 
-  // ✅ languages
   const languagesText =
-    details?.languages?.map((lang: any) => lang?.name).join(', ') || 'Language not specified'
+    details?.languages
+      ?.map((item: any) => item?.name)
+      .filter(Boolean)
+      .join(', ') || ''
 
-  // ✅ categories
   const categoryText =
-    trendingChennaiCategory?.map((cat: any) => cat?.title).join(', ') || 'Uncategorized'
+    trendingChennaiCategory
+      ?.map((cat: any) => cat?.title)
+      .filter(Boolean)
+      .join(', ') || ''
+
+  const eventMetaItems: MetaItem[] = [
+    {
+      id: 'date',
+      icon: calendarIcon,
+      alt: 'Calendar',
+      value: formatDate(firstEventDate),
+    },
+    {
+      id: 'time',
+      icon: timeIcon,
+      alt: 'Time',
+      value: formatTime(details?.eventTime),
+    },
+    {
+      id: 'duration',
+      icon: durationIcon,
+      alt: 'Duration',
+      value: details?.duration || '',
+    },
+    {
+      id: 'age',
+      icon: languageIcon,
+      alt: 'Age Limit',
+      value: details?.ageLimit || '',
+    },
+    {
+      id: 'language',
+      icon: languageIcon,
+      alt: 'Language',
+      value: languagesText,
+    },
+    {
+      id: 'genre',
+      icon: genreIcon,
+      alt: 'Genre',
+      value: details?.genre || '',
+    },
+    {
+      id: 'location',
+      icon: locationIcon,
+      alt: 'Location',
+      value: details?.location?.label || address || '',
+    },
+    ...(details?.isFree
+      ? [{ id: 'free', emoji: '🎟️', alt: 'Free Entry', value: 'Free Entry Available' }]
+      : []),
+    ...(details?.familyFriendly
+      ? [{ id: 'family', emoji: '👨‍👩‍👧‍👦', alt: 'Family Friendly', value: 'Family Friendly Event' }]
+      : []),
+  ].filter((item) => Boolean(item.value && item.value.trim()))
 
   return (
-    <section className="EventsBanSec SecPadblock12">
-      <div className="container max-w-7xl mx-auto">
-        <div className="EventContBox flex">
-          {/* LEFT */}
-          <div className="EventLeft">
-            <h2>{title}</h2>
-            
+    <>
+      {/* TOP HERO BANNER */}
+      <section className="accaodomationBannerSection">
+        <div>
+          <Image
+            src={topBannerImage}
+            alt={title || 'Trending Chennai'}
+            priority={false}
+            style={{ objectFit: 'cover' }}
+          />
+        </div>
+        <div className="accodoamationBannerContainer">
+          <div className="accodoamationBannerText">
+            <h1>Trending Chennai</h1>
+            <div className="breadCrum" />
+          </div>
+        </div>
+      </section>
 
-            <div className="EventBanImg">
-              <Image
-                src={image?.url || '/fallback-event.jpg'}
-                alt={title || 'Trending Chennai'}
-                width={600}
-                height={400}
-                priority={false}
-                style={{ objectFit: 'cover' }}
-              />
-            </div>
+      {/* MAIN EVENT DETAILS */}
+      <section className="EventsBanSec SecPadblock12">
+        <div className="container max-w-7xl mx-auto">
+          <div className="EventContBox flex">
+            {/* LEFT COLUMN */}
+            <div className="EventLeft">
+              <h2>{title}</h2>
 
-            <div className="ebanimgbtn flex justify-between items-center mb-[5vh]">
-              <div className="ebbmgiL flex">
-                <h5>{categoryText}</h5>
+              <div className="EventBanImg">
+                <Image
+                  src={data?.heroImage?.url || defaultEventImage}
+                  alt={data?.heroImage?.alt || image?.alt || title || 'Trending Chennai'}
+                  width={600}
+                  height={400}
+                  priority={false}
+                  style={{ objectFit: 'cover' }}
+                />
               </div>
-            </div>
 
-            {/* ABOUT */}
-            <div className="event-about">
-              <h3>About the Event</h3>
+              {categoryText && (
+                <div className="ebanimgbtn flex justify-between items-center mb-[5vh]">
+                  <div className="ebbmgiL flex">
+                    <h5>{categoryText}</h5>
+                  </div>
+                </div>
+              )}
 
-              {/* Rich text content */}
-              {aboutParagraphs.length > 0 ? (
-                aboutParagraphs.map((para: any, index: number) => (
-                  <p key={index}>{para.children?.map((child: any) => child.text).join('')}</p>
-                ))
-              ) : (
-                <p>{description}</p>
+              {/* ABOUT SECTION */}
+              <div className="event-about">
+                <h3>About the Event</h3>
+                {aboutParagraphs.length > 0 ? (
+                  aboutParagraphs.map((para: any, index: number) => (
+                    <p key={index}>{para.children?.map((child: any) => child.text).join('')}</p>
+                  ))
+                ) : (
+                  <p>{description}</p>
+                )}
+              </div>
+
+              {/* PERFORMER / ARTIST SECTION */}
+              {(singerName || performerRole) && (
+                <div className="EventContBox">
+                  <h3>{performerRole || 'Performer'}</h3>
+                  <h4 className="flex flex-col mt-4">
+                    <strong>{singerName}</strong>
+                    {artistDesignation && <small>{artistDesignation}</small>}
+                  </h4>
+                </div>
               )}
             </div>
 
-            {/* ARTIST */}
-            {(singerName || performerRole) && (
-              <div className="EventContBox">
-                <h3>{performerRole || 'Performer'}</h3>
-
-                <h4 className="flex flex-col mt-4">
-                  <strong>{singerName}</strong>
-
-                  <small>{artistDesignation}</small>
-                </h4>
+            {/* RIGHT COLUMN (METADATA SIDEBAR) */}
+            {eventMetaItems.length > 0 && (
+              <div className="EventRight">
+                <div className="evderibox">
+                  <div className="evderListbox">
+                    <div className="evderViewbox">
+                      {eventMetaItems.map((item) => (
+                        <div key={item.id} className="evderlinks flex items-center">
+                          <div className="iconsssec flex items-center">
+                            {item.icon ? (
+                              <Image src={item.icon} alt={item.alt} width={24} height={24} />
+                            ) : (
+                              <span>{item.emoji}</span>
+                            )}
+                          </div>
+                          <p>{item.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </div>
-
-          {/* RIGHT */}
-          <div className="EventRight">
-            <div className="evderibox">
-              <div className="evderListbox">
-                <div className="evderViewbox">
-                  {/* DATE */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={calendar.src} alt="Calendar" width={24} height={24} />
-                    </div>
-
-                    <p>{formatDate(firstEventDate)}</p>
-                  </a>
-
-                  {/* TIME */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={time.src} alt="Time" width={24} height={24} />
-                    </div>
-
-                    <p>{formatTime(details?.eventTime)}</p>
-                  </a>
-
-                  {/* DURATION */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={Eveduration.src} alt="Duration" width={24} height={24} />
-                    </div>
-
-                    <p>{details?.duration || 'Duration not specified'}</p>
-                  </a>
-
-                  {/* AGE */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={age.src} alt="Age Limit" width={24} height={24} />
-                    </div>
-
-                    <p>{details?.ageLimit || 'Age limit not specified'}</p>
-                  </a>
-
-                  {/* LANGUAGE */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={lang.src} alt="Language" width={24} height={24} />
-                    </div>
-
-                    <p>{languagesText}</p>
-                  </a>
-
-                  {/* GENRE */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={genres.src} alt="Genre" width={24} height={24} />
-                    </div>
-
-                    <p>{details?.genre || 'Genre not specified'}</p>
-                  </a>
-
-                  {/* LOCATION */}
-                  <a className="evderlinks flex items-center">
-                    <div className="iconsssec flex items-center">
-                      <Image src={loc.src} alt="Location" width={24} height={24} />
-                    </div>
-
-                    <p>{details?.location?.label || address || 'Location not specified'}</p>
-                  </a>
-
-                  {/* FREE ENTRY */}
-                  {details?.isFree && (
-                    <a className="evderlinks flex items-center">
-                      <div className="iconsssec flex items-center">🎟️</div>
-
-                      <p>Free Entry Available</p>
-                    </a>
-                  )}
-
-                  {/* FAMILY FRIENDLY */}
-                  {details?.familyFriendly && (
-                    <a className="evderlinks flex items-center">
-                      <div className="iconsssec flex items-center">👨‍👩‍👧‍👦</div>
-
-                      <p>Family Friendly Event</p>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
 

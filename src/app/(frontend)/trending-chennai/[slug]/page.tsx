@@ -67,13 +67,12 @@ export default async function Post({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
-      <Suspense fallback={null}>
+      {/* <Suspense fallback={null}>
         <div className="post-hero-wrapper">
           <PostHero post={post} />
         </div>
-      </Suspense>
+      </Suspense> */}
 
-      {/* ✅ CHANGE EVENT DETAILS TO TRENDING DETAILS */}
       <div>
         <TrendingChennaiDetails data={post} />
       </div>

@@ -291,8 +291,7 @@ export default function GlobalSearch({
           )}
 
         
-          <div className="buttonGroup">
-            
+          <div className="buttonGroup">     
             <button type="submit" disabled={loading}>
               {loading ? <Loader /> : buttonText}
             </button>
