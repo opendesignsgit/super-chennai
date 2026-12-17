@@ -476,6 +476,16 @@ export interface Page {
              * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
              */
             showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
             id?: string | null;
             blockName?: string | null;
             blockType: 'socialReelSlider';
@@ -522,6 +532,10 @@ export interface Page {
         | {
             slides: {
               image: number | Media;
+              /**
+               * If not uploaded, the desktop image will be used on mobile.
+               */
+              mobileImage?: (number | null) | Media;
               title?: string | null;
               description?: string | null;
               id?: string | null;
@@ -6653,6 +6667,13 @@ export interface PagesSelect<T extends boolean = true> {
               description?: T;
               contentType?: T;
               showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -6683,6 +6704,7 @@ export interface PagesSelect<T extends boolean = true> {
                 | T
                 | {
                     image?: T;
+                    mobileImage?: T;
                     title?: T;
                     description?: T;
                     id?: T;
