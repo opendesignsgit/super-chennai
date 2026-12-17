@@ -4986,6 +4986,9 @@ export interface TrendingChennai {
     [k: string]: unknown;
   };
   trendingChennai: {
+    /**
+     * Upload or select a Trending Chennai image for the home card slider (recommended size: 1200x800)
+     */
     image?: (number | null) | Media;
     /**
      * Maximum 100 characters

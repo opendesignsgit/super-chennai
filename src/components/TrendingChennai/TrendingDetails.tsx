@@ -49,6 +49,7 @@ const formatTime = (dateStr?: string): string => {
 const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data }) => {
   if (!data?.trendingChennai) return null
 
+
   const {
     title,
     image,
@@ -160,8 +161,8 @@ const TrendingChennaiDetails: React.FC<TrendingChennaiDetailsProps> = ({ data })
 
               <div className="EventBanImg">
                 <Image
-                  src={image?.url || defaultEventImage}
-                  alt={title || 'Trending Chennai'}
+                  src={data?.heroImage?.url || defaultEventImage}
+                  alt={data?.heroImage?.alt || image?.alt || title || 'Trending Chennai'}
                   width={600}
                   height={400}
                   priority={false}
