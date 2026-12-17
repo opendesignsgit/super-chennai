@@ -297,6 +297,7 @@
   line-height: 20px;
   color: #fff;
   position: relative;
+  margin-left: 12px;
 }
 
 .HomePageStyle .Megamenulogo1::after {

@@ -2008,3 +2008,17 @@ html {
 .admin-bar {
   display: none !important;
 }
+
+/* google  transalter */
+#goog-gt-tt,
+#goog-gt-tt *,
+[id^="goog-gt-"],
+[class*="VIpgJd-yAWNEb"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  max-height: 0 !important;
+  max-width: 0 !important;
+  overflow: hidden !important;
+}
