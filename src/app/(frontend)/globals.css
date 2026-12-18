@@ -2010,15 +2010,27 @@ html {
 }
 
 /* google  transalter */
-#goog-gt-tt,
-#goog-gt-tt *,
-[id^="goog-gt-"],
-[class*="VIpgJd-yAWNEb"] {
+
+/* Hide Google Translate top bar & white strip completely */
+body > .skiptranslate,
+body > .skiptranslate iframe,
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.goog-te-spinner-pos,
+#goog-gt-tt {
   display: none !important;
   visibility: hidden !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  width: 0 !important;
   opacity: 0 !important;
   pointer-events: none !important;
-  max-height: 0 !important;
-  max-width: 0 !important;
-  overflow: hidden !important;
+}
+
+html,
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  position: static !important;
 }
