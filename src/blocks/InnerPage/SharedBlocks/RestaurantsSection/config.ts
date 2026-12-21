@@ -14,12 +14,22 @@ export const RestaurantsBlock: Block = {
   imageURL: '/images/sections-image/restaurants-section.jpg',
   imageAltText: 'EV Zones Table Section Preview',
   fields: [
+
+    {
+      name: 'seedButton',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/SeedRestaurantsBlockButton',
+        },
+      },
+    },
     {
       name: 'heading',
       type: 'text',
       label: 'Main Heading',
       defaultValue: 'Notable Restaurants in Chennai',
-      required: true,
+      
     },
     {
       name: 'newBatchDays',
@@ -40,7 +50,7 @@ export const RestaurantsBlock: Block = {
           name: 'title',
           type: 'text',
           label: 'Section Title',
-          required: true,
+          
           admin: {
             placeholder: 'e.g., Global & Continental Cuisine',
           },
@@ -55,7 +65,7 @@ export const RestaurantsBlock: Block = {
               name: 'name',
               type: 'text',
               label: 'Restaurant Name',
-              required: true,
+             
             },
             {
               name: 'date',
@@ -69,7 +79,7 @@ export const RestaurantsBlock: Block = {
               name: 'description',
               type: 'textarea',
               label: 'Description',
-              required: true,
+              
             },
             {
               name: 'subDescription',
@@ -85,7 +95,7 @@ export const RestaurantsBlock: Block = {
                   name: 'label',
                   type: 'text',
                   label: 'Area / Label',
-                  required: true,
+                  
                   admin: {
                     placeholder: 'e.g., OMR, Adyar, Nungambakkam',
                   },
@@ -94,7 +104,7 @@ export const RestaurantsBlock: Block = {
                   name: 'link',
                   type: 'text',
                   label: 'Google Maps Link',
-                  required: true,
+                 
                   admin: {
                     placeholder: 'https://maps.app.goo.gl/...',
                   },
