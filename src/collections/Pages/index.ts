@@ -132,6 +132,8 @@ import { ArrataiGalleryBlock } from '@/blocks/InnerPage/ArticleImageCarosel/conf
 import { ArrataiContent } from '@/blocks/InnerPage/ArattaiContent/config'
 import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
 import { InnerPageHeroBannerAltBlock } from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/config'
+import { RestaurantsBlock } from '@/blocks/InnerPage/SharedBlocks/RestaurantsSection/config'
+import { ModalFormPopupBlock } from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/config'
 // import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
 // import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
 
@@ -274,6 +276,8 @@ export const Pages: CollectionConfig<'pages'> = {
 
                 // -------------Live Detail Page Section
                 HealthCareHospitalsBlock,
+                RestaurantsBlock,
+                ModalFormPopupBlock,
                 ChennaiLivingSectionBlock,
                 ThingsToDoBlock,
                 ChennaiNeighbourhoodBlock,
@@ -440,6 +444,8 @@ export const Pages: CollectionConfig<'pages'> = {
 
                         // -------------Live Detail Page Section
                         HealthCareHospitalsBlock,
+                        RestaurantsBlock,
+                        ModalFormPopupBlock,
                         ChennaiLivingSectionBlock,
                         ThingsToDoBlock,
                         ChennaiNeighbourhoodBlock,
