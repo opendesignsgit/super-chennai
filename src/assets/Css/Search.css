@@ -112,12 +112,12 @@
   }
 }
 
-.searchInputFormbanner{
+/* .searchInputFormbanner{
   display: none;
 }
 .mobileSearchContainer{
   display: none;
-}
+} */
 
 
 
@@ -250,9 +250,9 @@
 
   /* Mobile Search */
 
-  .mobileSearchContainer {
+  /* .mobileSearchContainer {
     display: none;
-  }
+  } */
 
   .mobileSearchSectionsRow .searchInputFormbanner {
     position: absolute;
