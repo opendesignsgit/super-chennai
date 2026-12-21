@@ -11,7 +11,6 @@ type Props = {
 export default function SearchBanner({ query }: Props) {
   const headingText = `Search Results for "${query}"`
   const bannerFontSize = getBannerFontSize(headingText)
-
   return (
     <Suspense fallback={null}>
       <div className="accaodomationBannerSection">
