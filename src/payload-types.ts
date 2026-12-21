@@ -1108,6 +1108,7 @@ export interface Page {
             blockName?: string | null;
             blockType: 'InnerPageHeroBannerBlock';
           }
+        | InnerPageHeroBannerAltBlockType
         | {
             title: string;
             smallTitleText?: string | null;
@@ -3002,6 +3003,56 @@ export interface Work {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InnerPageHeroBannerAltBlockType".
+ */
+export interface InnerPageHeroBannerAltBlockType {
+  bannerImage: number | Media;
+  /**
+   * If left empty, the desktop image will be used on mobile screens as fallback.
+   */
+  mobileBannerImage?: (number | null) | Media;
+  /**
+   * Leave empty if the banner should not be clickable.
+   */
+  bannerLink?: string | null;
+  /**
+   * Select Section 1-20 to scroll down on banner click without using manual IDs. Overrides Banner Click URL.
+   */
+  scrollToSection?:
+    | (
+        | '1'
+        | '2'
+        | '3'
+        | '4'
+        | '5'
+        | '6'
+        | '7'
+        | '8'
+        | '9'
+        | '10'
+        | '11'
+        | '12'
+        | '13'
+        | '14'
+        | '15'
+        | '16'
+        | '17'
+        | '18'
+        | '19'
+        | '20'
+      )
+    | null;
+  /**
+   * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+   */
+  openInNewTab?: boolean | null;
+  enableSearch?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'innerPageHeroBannerAlt';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -7143,6 +7194,7 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
         FaqSectionBlock?:
           | T
           | {
@@ -8595,6 +8647,20 @@ export interface ChezquizzBlockSelect<T extends boolean = true> {
   centralSketch?: T;
   templeSketch?: T;
   lighthouseSketch?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InnerPageHeroBannerAltBlockType_select".
+ */
+export interface InnerPageHeroBannerAltBlockTypeSelect<T extends boolean = true> {
+  bannerImage?: T;
+  mobileBannerImage?: T;
+  bannerLink?: T;
+  scrollToSection?: T;
+  openInNewTab?: T;
+  enableSearch?: T;
   id?: T;
   blockName?: T;
 }

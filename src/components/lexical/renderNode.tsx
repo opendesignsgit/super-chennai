@@ -123,6 +123,7 @@ import { GoluBrandLogoSection } from '@/collections/GoluContest/blocks/GoluBrand
 import GoluMarqueeTickerBlockComponent from '@/collections/GoluContest/blocks/GoluMarqueeTickerBlock/component'
 import EventClosedNoticeComponent from '@/blocks/InnerPage/SharedBlocks/SummerClipsPhtography/SummerClipsEventsClosed/component'
 import ChezquizzComponent from '@/blocks/HomePage/Chenzquizz/component'
+import InnerPageHeroBannerAltComponent from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -346,6 +347,10 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'InnerPageHeroBannerBlock') {
         return <InnerPageHeroBannerComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'InnerPageHeroBannerAltBlock') {
+        return <InnerPageHeroBannerAltComponent key={idx} {...node.fields} />
       }
 
       if (blockType === 'chennaiInvestments') {

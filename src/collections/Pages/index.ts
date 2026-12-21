@@ -131,6 +131,7 @@ import { LiveDetailImageBlock } from '@/blocks/InnerPage/SharedBlocks/LiveDetail
 import { ArrataiGalleryBlock } from '@/blocks/InnerPage/ArticleImageCarosel/config'
 import { ArrataiContent } from '@/blocks/InnerPage/ArattaiContent/config'
 import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
+import { InnerPageHeroBannerAltBlock } from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/config'
 // import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
 // import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
 
@@ -234,6 +235,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 // Conclave Pages
                 // InnerPageBanner,
                 InnerPageHeroBannerBlock,
+                InnerPageHeroBannerAltBlock,
                 // Faq Page
                 FaqSectionBlock,
                 // Faq Page
@@ -399,6 +401,7 @@ export const Pages: CollectionConfig<'pages'> = {
                         // Conclave Pages
                         // InnerPageBanner,
                         InnerPageHeroBannerBlock,
+                        InnerPageHeroBannerAltBlock,
                         // Faq Page
                         FaqSectionBlock,
                         // Faq Page
@@ -557,7 +560,6 @@ export const Pages: CollectionConfig<'pages'> = {
       },
     },
     ...slugField(),
-    
   ],
   hooks: {
     afterChange: [revalidatePage],

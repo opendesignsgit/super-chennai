@@ -119,6 +119,7 @@ import LiveDetailImageSectionComponent from './InnerPage/SharedBlocks/LiveDetail
 import ArrataiGalleryBlockComponent from './InnerPage/ArticleImageCarosel/component'
 import ArrataiContentComponent from './InnerPage/ArattaiContent/component'
 import ChezquizzComponent from './HomePage/Chenzquizz/component'
+import InnerPageHeroBannerAltComponent from './InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -132,6 +133,7 @@ const blockComponents: {
   startupChennai: StartupChennaiBlockServer,
   InnerPageBanner: Banner,
   InnerPageHeroBannerBlock: InnerPageHeroBannerComponent,
+  innerPageHeroBannerAlt: InnerPageHeroBannerAltComponent,
   chennaiInvestments: ChennaiInvestments,
   socialReelSlider: socialReelSlider,
   becameAVolunteer: BecameAVolunteer,

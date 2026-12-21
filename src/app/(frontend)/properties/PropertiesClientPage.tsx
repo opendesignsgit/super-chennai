@@ -24,7 +24,6 @@ export default function PropertiesClientPage({
   totalPages: serverTotalPages = 1,
   currentPage: serverCurrentPage = 1,
 }: PropertiesClientPageProps) {
-  
   const [filters, setFilters] = useState(defaultFilters)
   const [sortBy, setSortBy] = useState('-createdAt')
   const [showMobileFilter, setShowMobileFilter] = useState(false)
@@ -39,7 +38,6 @@ export default function PropertiesClientPage({
   const ITEMS_PER_PAGE = 12
   const isInitialMount = useRef(true)
   useEffect(() => {
- 
     if (isInitialMount.current) {
       isInitialMount.current = false
       return
@@ -53,7 +51,9 @@ export default function PropertiesClientPage({
         if (isMounted) {
           setProperties(result.docs || [])
           setTotalResults(result.totalDocs || 0)
-          setTotalPages(result.totalPages || Math.ceil((result.totalDocs || 0) / ITEMS_PER_PAGE) || 1)
+          setTotalPages(
+            result.totalPages || Math.ceil((result.totalDocs || 0) / ITEMS_PER_PAGE) || 1,
+          )
         }
       } catch (err) {
         console.error('Failed to fetch properties from Payload:', err)
@@ -121,8 +121,13 @@ export default function PropertiesClientPage({
       </div>
 
       <div className="bg-[#f4f5f7]">
-        <div className="container max-w-7xl mx-auto px-4 mainConiatinerPropertyList py-6">
-          <div className={`${useTopFilter ? 'flex flex-col gap-6' : 'flex flex-col md:flex-row gap-6'}`}>
+        <div
+          className="container max-w-7xl mx-auto px-4 mainConiatinerPropertyList py-6"
+          id="newmainpropertiesspage"
+        >
+          <div
+            className={`${useTopFilter ? 'flex flex-col gap-6' : 'flex flex-col md:flex-row gap-6'}`}
+          >
             {/* Sidebar / Topbar Filter */}
             {!useTopFilter ? (
               <div className="w-[280px] shrink-0 hidden md:block">
@@ -145,7 +150,7 @@ export default function PropertiesClientPage({
             )}
 
             {/* Properties Listing */}
-            <section className="flex-1 w-full">
+            <section className="flex-1">
               <div className="PropertiesCards">
                 <PropertiesList
                   properties={properties}
@@ -164,7 +169,7 @@ export default function PropertiesClientPage({
                   showMobileFilter={showMobileFilter}
                   setShowMobileFilter={setShowMobileFilter}
                 />
-                
+
                 {/* Pagination */}
                 {totalPages > 1 && (
                   <div className="pagination-wrapper mt-6">
