@@ -1,5 +1,5 @@
 import type { Endpoint } from 'payload'
-import { cuisineSectionsSeedData } from '@/blocks/InnerPage/SharedBlocks/HealthCareHospitals/data/cuisineSections'
+import { healthcareSectionsSeedData } from '@/blocks/InnerPage/SharedBlocks/HealthCareHospitals/data/helthCare'
 
 export const seedCuisineBlockEndpoint: Endpoint = {
   path: '/seed-cuisine-block',
@@ -13,6 +13,7 @@ export const seedCuisineBlockEndpoint: Endpoint = {
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
       }
 
+      
       const body =
         typeof req.json === 'function' ? await req.json().catch(() => ({})) : {}
       console.log('[SEED API] Body:', body)
@@ -54,16 +55,31 @@ export const seedCuisineBlockEndpoint: Endpoint = {
         )
       }
 
+      // Already seeded guard — block re-seeding
+      if (Array.isArray(target.categories) && target.categories.length > 0) {
+        console.log(
+          '[SEED API] BLOCKED: Already seeded with',
+          target.categories.length,
+          'categories',
+        )
+        return Response.json(
+          {
+            error: `Already seeded (${target.categories.length} categories found). Access denied to prevent overwriting existing data.`,
+          },
+          { status: 409 },
+        )
+      }
+
       console.log(
         '[SEED API] Seed data count:',
-        cuisineSectionsSeedData.length,
+        healthcareSectionsSeedData.length,
         'first category places:',
-        cuisineSectionsSeedData[0]?.places?.length,
+        healthcareSectionsSeedData[0]?.places?.length,
       )
 
       layout[blockIndex] = {
         ...target,
-        categories: cuisineSectionsSeedData,
+        categories: healthcareSectionsSeedData,
       }
 
       await req.payload.update({
@@ -75,7 +91,7 @@ export const seedCuisineBlockEndpoint: Endpoint = {
       console.log('[SEED API] SUCCESS!')
       return Response.json({
         ok: true,
-        seededCategories: cuisineSectionsSeedData.length,
+        seededCategories: healthcareSectionsSeedData.length,
       })
     } catch (err: any) {
       console.error('[SEED API] CRASH:', err)

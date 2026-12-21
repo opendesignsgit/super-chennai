@@ -31,19 +31,29 @@ export type RestaurantsBlockProps = {
 
 function parseDdMmYyyy(dateStr?: string | null): Date | null {
   if (!dateStr) return null
-  const parts = dateStr.split('/').map(Number)
+  const parts = dateStr.trim().split('/').map(Number)
   if (parts.length !== 3) return null
   const [day, month, year] = parts
   if (!day || !month || !year) return null
   const parsed = new Date(year, month - 1, day)
+  parsed.setHours(0, 0, 0, 0)
   return Number.isNaN(parsed.getTime()) ? null : parsed
 }
 
-function isNewBatch(dateStr?: string | null, maxAgeDays = 30): boolean {
+function isNewBatch(dateStr?: string | null, maxAgeDays = 10): boolean {
   const parsed = parseDdMmYyyy(dateStr)
   if (!parsed) return false
-  const diffDays = (Date.now() - parsed.getTime()) / (1000 * 60 * 60 * 24)
-  return diffDays >= 0 && diffDays <= maxAgeDays
+
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+
+  // End date = given date + (maxAgeDays - 1) days
+  // e.g., date = 01/01/2027, maxAgeDays = 10 -> badge shows up to 10/01/2027 (inclusive)
+  const endDate = new Date(parsed)
+  endDate.setDate(endDate.getDate() + (maxAgeDays - 1))
+
+  // Show NEW badge for upcoming dates (before parsed date) AND through the 10-day window
+  return today.getTime() <= endDate.getTime()
 }
 
 type TruncatedTextProps = {

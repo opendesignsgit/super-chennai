@@ -3061,24 +3061,24 @@ export interface InnerPageHeroBannerAltBlockType {
  * via the `definition` "RestaurantsBlockType".
  */
 export interface RestaurantsBlockType {
-  heading: string;
+  heading?: string | null;
   /**
    * Points with a date within these many days will show the NEW badge.
    */
   newBatchDays?: number | null;
   sections?:
     | {
-        title: string;
+        title?: string | null;
         points?:
           | {
-              name: string;
+              name?: string | null;
               date?: string | null;
-              description: string;
+              description?: string | null;
               subDescription?: string | null;
               locations?:
                 | {
-                    label: string;
-                    link: string;
+                    label?: string | null;
+                    link?: string | null;
                     id?: string | null;
                   }[]
                 | null;

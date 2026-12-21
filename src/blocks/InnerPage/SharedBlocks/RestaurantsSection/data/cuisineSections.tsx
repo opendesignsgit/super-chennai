@@ -1,6 +1,8 @@
 export type SeedLocation = { name: string; link: string }
 export type SeedPlace = { name: string; desc: string; locations: SeedLocation[] }
-export type SeedCategory = { category: string; categoryParaGraph: string; places: SeedPlace[] }
+export type SeedCategory = {
+    [x: string]: any; category: string; categoryParaGraph: string; places: SeedPlace[] 
+}
 
 export const cuisineSectionsSeedData: SeedCategory[] = [
   {
