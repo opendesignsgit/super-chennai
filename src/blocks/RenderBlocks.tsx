@@ -120,6 +120,8 @@ import ArrataiGalleryBlockComponent from './InnerPage/ArticleImageCarosel/compon
 import ArrataiContentComponent from './InnerPage/ArattaiContent/component'
 import ChezquizzComponent from './HomePage/Chenzquizz/component'
 import InnerPageHeroBannerAltComponent from './InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
+import RestaurantsComponent from './InnerPage/SharedBlocks/RestaurantsSection/component'
+import ModalFormPopupComponent from './InnerPage/SharedBlocks/ModalFormPopuP/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -207,6 +209,8 @@ const blockComponents: {
   ChennaiHealthCareSectionBlock: ChennaiHealthCareComponent,
   EyeHospitalsBlock: EyeHospitals,
   HealthCareHospitalsBlock: HealthCareHospitalsComponent,
+  restaurantsBlock: RestaurantsComponent,
+  modalFormPopupBlock: ModalFormPopupComponent,
   chnLivBlock: ChennaiLivingSectionComponent,
   thingstodoPage: ThingsToDoComponent,
   chennaiNeighbourhoodBlock: ChennaiNeighbourhoodComponent,

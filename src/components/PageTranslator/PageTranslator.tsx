@@ -1,5 +1,3 @@
-
-
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
@@ -34,9 +32,7 @@ export const isLocal =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
 
-export const API_BASE_URL = isLocal
-  ? 'http://localhost:3000'
-  : 'https://demo.superchennai.com'
+export const API_BASE_URL = isLocal ? 'http://localhost:3000' : 'https://demo.superchennai.com'
 
 export const PRIMARY_COLOR = '#a34493'
 export const SECONDARY_COLOR = '#8b3c82'
@@ -208,7 +204,10 @@ export const PageTranslator: React.FC = () => {
     if (!open && btnRef.current) {
       const rect = btnRef.current.getBoundingClientRect()
       const menuWidth = 228
-      const safeLeft = Math.max(8, Math.min(window.innerWidth - menuWidth - 8, rect.right - menuWidth))
+      const safeLeft = Math.max(
+        8,
+        Math.min(window.innerWidth - menuWidth - 8, rect.right - menuWidth),
+      )
       setDropdownPos({
         top: rect.bottom + 10,
         left: safeLeft,
@@ -246,6 +245,10 @@ export const PageTranslator: React.FC = () => {
     <div ref={wrapperRef} className="relative notranslate shrink-0" translate="no">
       {/* Hide Google artifacts + Brand-aware Indic font family & heading size scaling */}
       <style>{`
+
+
+
+
         #google_translate_element,
         #goog-gt-tt,
         .goog-te-gadget,
@@ -342,8 +345,20 @@ export const PageTranslator: React.FC = () => {
           letter-spacing: 0 !important;
         }
 
+        html[data-script-mode="indic"] h1 {
+          font-size: clamp(2rem, 3.4vw, 4.5rem) !important;
+          line-height: 1.2 !important;
+          letter-spacing: 0 !important;
+        }
+
         html[data-script-mode="indic"] h2 {
-          font-size: clamp(1.4rem, 2.3vw, 2rem) !important;
+          font-size: clamp(1.4rem, 2.3vw, 3rem) !important;
+          line-height: 1.3 !important;
+          letter-spacing: 0 !important;
+        }
+
+                html[data-script-mode="indic"] h3 {
+          font-size: clamp(1.4rem, 2.3vw, 3rem) !important;
           line-height: 1.3 !important;
           letter-spacing: 0 !important;
         }
@@ -374,6 +389,17 @@ export const PageTranslator: React.FC = () => {
           letter-spacing: 0.25px !important;
           white-space: nowrap !important;
         }
+
+
+        font[dir="auto"],
+font[style*="vertical-align"] {
+  all: unset !important;
+  font: inherit !important;
+  color: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  vertical-align: inherit !important;
+}
       `}</style>
 
       <div id="google_translate_element" aria-hidden="true" />
