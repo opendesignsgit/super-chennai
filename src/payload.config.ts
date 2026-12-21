@@ -79,6 +79,7 @@ import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
 import { EventRegistrationSubmissions } from './collections/RegistrationSettings/EventRegistrationSubmissions'
 import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
+import { seedCuisineBlockEndpoint } from './endpoints/seed/seedCuisineBlock'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -125,7 +126,7 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max: 10,
+      max:10,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
@@ -224,6 +225,7 @@ export default buildConfig({
       method: 'post',
       handler: verifyOTP,
     },
+    seedCuisineBlockEndpoint,
   ],
 
   // #################################################################################
