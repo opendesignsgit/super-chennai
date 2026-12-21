@@ -19,6 +19,18 @@ export type CardPostData = {
   likes?: number
 }
 
+const COLLECTION_ROUTE_MAP: Record<string, string> = {
+  posts: 'blog',
+  events: 'chennai-events',
+  pages: '',
+}
+
+const COLLECTION_LABEL_MAP: Record<string, string> = {
+  posts: 'Blog',
+  events: 'Events',
+  pages: 'Page',
+}
+
 const formatCount = (num: number): string => {
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
   if (num >= 1_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, '')}K`
@@ -45,7 +57,10 @@ export const Card: React.FC<{
   } = doc || {}
 
   const titleToUse = titleFromProps || title
-  const badgeLabel = collection || relationTo
+  const rawCollection = collection || relationTo || ''
+  const routeBase =
+    rawCollection in COLLECTION_ROUTE_MAP ? COLLECTION_ROUTE_MAP[rawCollection] : rawCollection
+  const badgeLabel = COLLECTION_LABEL_MAP[rawCollection] || rawCollection
 
   const getImageUrl = (imageSource: any): string | null => {
     if (!imageSource) return null
@@ -75,7 +90,8 @@ export const Card: React.FC<{
   const sanitizedExcerpt =
     rawExcerpt.length > 90 ? `${rawExcerpt.substring(0, 90).trim()}…` : rawExcerpt
 
-  const href = `/${badgeLabel}/${slug}`
+  const cleanSlug = (slug || '').replace(/^\/+/, '')
+  const href = routeBase ? `/${routeBase}/${cleanSlug}` : `/${cleanSlug}`
 
   return (
     <article
