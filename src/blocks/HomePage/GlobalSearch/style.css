@@ -254,9 +254,9 @@
 
   /* Mobile Search */
 
-  .mobileSearchContainer {
+  /* .mobileSearchContainer {
     display: none;
-  }
+  } */
 
   .mobileSearchSectionsRow .searchInputFormbanner {
     position: absolute;
@@ -359,3 +359,66 @@
 }
 
 
+/* Search submit button (right side inside input) */
+.searchInputForm .buttonGroup button[type='submit'] {
+  font-family: "29LT Bukra SmBd";
+  background-color: #995098;
+  color: #fff;
+  width: 159px;
+  height: 59px;
+  border-radius: 50px;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 19px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mic button (just left of Search button) */
+.searchInputForm .micButton {
+  position: absolute;
+  right: 175px; /* 159px button + gap */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #333;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Input padding so text doesn't go under mic + search */
+.searchInputForm input {
+  padding-right: 235px;
+}
+
+@media (max-width: 800px) {
+  .searchInputForm .buttonGroup button[type='submit'] {
+    width: 84px;
+    height: 33px;
+    right: 5px;
+    font-size: 12px;
+  }
+
+  .searchInputForm .micButton {
+    width: 32px;
+    height: 32px;
+    right: 95px;
+  }
+
+  .searchInputForm input {
+    padding-right: 135px;
+  }
+}

@@ -1542,6 +1542,8 @@ export interface Page {
             blockName?: string | null;
             blockType: 'HealthCareHospitalsBlock';
           }
+        | RestaurantsBlockType
+        | ModalFormPopupBlockType
         | {
             imgSecs?:
               | {
@@ -3053,6 +3055,62 @@ export interface InnerPageHeroBannerAltBlockType {
   id?: string | null;
   blockName?: string | null;
   blockType: 'innerPageHeroBannerAlt';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantsBlockType".
+ */
+export interface RestaurantsBlockType {
+  heading?: string | null;
+  /**
+   * Points with a date within these many days will show the NEW badge.
+   */
+  newBatchDays?: number | null;
+  sections?:
+    | {
+        title?: string | null;
+        points?:
+          | {
+              name?: string | null;
+              date?: string | null;
+              description?: string | null;
+              subDescription?: string | null;
+              locations?:
+                | {
+                    label?: string | null;
+                    link?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'restaurantsBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ModalFormPopupBlockType".
+ */
+export interface ModalFormPopupBlockType {
+  eyebrowText?: string | null;
+  heading: string;
+  eventDate?: string | null;
+  buttonText: string;
+  modalHeading: string;
+  submitButtonText?: string | null;
+  enableOtp?: boolean | null;
+  /**
+   * Backend API URL to submit the registration form.
+   */
+  apiEndpoint?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'modalFormPopupBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -7649,6 +7707,8 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        restaurantsBlock?: T | RestaurantsBlockTypeSelect<T>;
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
         chnLivBlock?:
           | T
           | {
@@ -8661,6 +8721,54 @@ export interface InnerPageHeroBannerAltBlockTypeSelect<T extends boolean = true>
   scrollToSection?: T;
   openInNewTab?: T;
   enableSearch?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantsBlockType_select".
+ */
+export interface RestaurantsBlockTypeSelect<T extends boolean = true> {
+  heading?: T;
+  newBatchDays?: T;
+  sections?:
+    | T
+    | {
+        title?: T;
+        points?:
+          | T
+          | {
+              name?: T;
+              date?: T;
+              description?: T;
+              subDescription?: T;
+              locations?:
+                | T
+                | {
+                    label?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ModalFormPopupBlockType_select".
+ */
+export interface ModalFormPopupBlockTypeSelect<T extends boolean = true> {
+  eyebrowText?: T;
+  heading?: T;
+  eventDate?: T;
+  buttonText?: T;
+  modalHeading?: T;
+  submitButtonText?: T;
+  enableOtp?: T;
+  apiEndpoint?: T;
   id?: T;
   blockName?: T;
 }

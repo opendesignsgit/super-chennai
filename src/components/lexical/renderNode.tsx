@@ -124,6 +124,8 @@ import GoluMarqueeTickerBlockComponent from '@/collections/GoluContest/blocks/Go
 import EventClosedNoticeComponent from '@/blocks/InnerPage/SharedBlocks/SummerClipsPhtography/SummerClipsEventsClosed/component'
 import ChezquizzComponent from '@/blocks/HomePage/Chenzquizz/component'
 import InnerPageHeroBannerAltComponent from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
+import RestaurantsComponent from '@/blocks/InnerPage/SharedBlocks/RestaurantsSection/component'
+import ModalFormPopupComponent from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -631,6 +633,14 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'HealthCareHospitalsBlock') {
         return <HealthCareHospitalsComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'restaurantsBlock') {
+        return <RestaurantsComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'modalFormPopupBlock') {
+        return <ModalFormPopupComponent key={idx} {...node.fields} />
       }
 
       if (blockType === 'chnLivBlock') {

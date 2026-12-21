@@ -13,6 +13,15 @@ export const HealthCareHospitalsBlock: Block = {
     group: 'Common Blocks',
   },
   fields: [
+     {
+      name: 'seedButton',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '@/components/SeedBlockButton', 
+        },
+      },
+    },
     {
       name: 'mainTitle',
       type: 'text',
@@ -23,7 +32,7 @@ export const HealthCareHospitalsBlock: Block = {
       type: 'array',
       label: 'Categories List',
       dbName: 'hch_cat',
-      minRows: 1,
+      // minRows: 1,
       fields: [
         {
           name: 'category',
