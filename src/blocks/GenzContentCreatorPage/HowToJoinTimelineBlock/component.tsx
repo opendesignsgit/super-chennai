@@ -26,7 +26,7 @@ export default function HowToJoinTimelineSection(props: HowToJoinProps) {
   }
 
   return (
-    <section className="sc-join-section py-16 bg-white">
+    <section className="sc-join-section py-16 bg-white" id="formsectionnn">
       <div className="container max-w-7xl mx-auto px-4">
         {/* Main Title */}
         <h2 className="sc-join-title text-3xl lg:text-4xl font-extrabold text-center mb-16">

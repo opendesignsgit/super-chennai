@@ -55,7 +55,6 @@ const formatPrice = (val: number) => val?.toLocaleString('en-IN') || val
 const formatLabel = (str: string) =>
   str ? str.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase()) : ''
 
-
 interface PropertyDetailsProps {
   property: Record<string, any>
 }
@@ -251,19 +250,20 @@ export default function PropertyDetailsClient({ property }: PropertyDetailsProps
 
   return (
     <>
-      <div>
+      <div id="propertiesdetailpageee">
         {/* Hero Banner Section */}
-        <div className="accaodomationBannerSection relative w-full h-[400px] overflow-hidden">
+        <div className="accaodomationBannerSection">
           <div>
             <img
               src={heroImage}
               alt={title}
-              className="absolute inset-0 w-full h-full object-cover"
+              className=" max-h-[550px] inset-0 w-full h-full object-cover"
             />
             {/* Dark Obsidian Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-gray-950/30 via-slate-900/75 to-gray-950/95"></div>
+            {/* <div className="absolute inset-0 bg-gradient-to-b from-gray-950/30 via-slate-900/75 to-gray-950/95"></div> */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1d1b54]/75 via-[#4a154b]/80 to-[#120826]/90 mix-blend-multiply"></div>
           </div>
-          <div className="accodoamationBannerContainer absolute inset-0 flex items-center justify-center">
+          <div className="accodoamationBannerContainer">
             <div className="accodoamationBannerText text-center text-white">
               <AutoShrinkText
                 text={title}
@@ -276,7 +276,7 @@ export default function PropertyDetailsClient({ property }: PropertyDetailsProps
                 <a href="/" className="hover:text-white transition-colors">
                   Home
                 </a>{' '}
-                <span className="text-gray-500 mx-1">•</span>{' '}
+                <span className="">-</span>{' '}
                 <a href="/properties" className="hover:text-white transition-colors">
                   Properties
                 </a>
@@ -286,7 +286,10 @@ export default function PropertyDetailsClient({ property }: PropertyDetailsProps
         </div>
 
         {/* Main Details Container */}
-        <div className="max-w-7xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-6 my-10">
+        <div
+          className="max-w-5xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-sm p-6 space-y-6 my-10 "
+          id="poppinsssFamily"
+        >
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-2xl font-semibold text-[#a34493]">{title}</h2>
             <div className="flex gap-2">

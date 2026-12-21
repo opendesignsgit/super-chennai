@@ -127,8 +127,8 @@ export default buildConfig({
     pool: {
       max: 10,
       connectionString: process.env.DATABASE_URI,
-      connectionTimeoutMillis: 120000, 
-      idleTimeoutMillis: 120000, 
+      connectionTimeoutMillis: 120000,
+      idleTimeoutMillis: 120000,
     },
     push: false,
   }),
@@ -213,7 +213,7 @@ export default buildConfig({
     EventRegistrationSubmissions,
     RegistrationSettings,
     EventFormFields,
-    RegistrationDashboardCollection
+    RegistrationDashboardCollection,
   ],
 
   //######### CUSTOME END POINT  ###################
