@@ -127,12 +127,12 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max:5,
+      max:10,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
     },
-    // push: false,
+    push: false,
   }),
 
   collections: [
