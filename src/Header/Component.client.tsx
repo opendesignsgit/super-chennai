@@ -86,6 +86,29 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   let menuTimeout: NodeJS.Timeout
 
   //##################### INITIALIZATION #######################################
+
+  const handleGalleryClick = (rawLink?: string) => {
+  if (!rawLink) return
+
+  const trimmed = rawLink.trim()
+  const isExternal = /^https?:\/\//i.test(trimmed)
+
+  setActiveMenu(null)
+
+  if (isExternal) {
+    window.open(trimmed, '_blank', 'noopener,noreferrer')
+    return
+  }
+
+  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
+  if (activeMenu?.link) {
+    sessionStorage.setItem('parentSlug', activeMenu.link)
+  }
+  router.push(normalizedPath)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+
   useEffect(() => {
     const fetchMenuItems = async () => {
       try {
@@ -102,6 +125,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
               ? item.link.gallery.map((g: any) => ({
                   url: g.image?.url ?? `/media/${g.image?.filename}`,
                   alt: g.caption || 'Gallery Image',
+                  link: g.link?.trim() || '',
                 }))
               : [],
             contentImage: item?.link?.contentImage
@@ -337,13 +361,65 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
                       <div className="newarratai">
                         <div className="arattai-slider-wrapper">
                           <Slider {...sliderSettings}>
-                            {activeMenu.gallery.map((item: any, imgIdx: number) => (
-                              <div key={imgIdx}>
-                                <div className="arattai-slide">
-                                  <img src={item.url} alt={item.alt} className="arattai-image" />
+                            {activeMenu.gallery.map((item: any, imgIdx: number) => {
+                              const hasLink = Boolean(item.link?.trim())
+                              const isExternal = hasLink && /^https?:\/\//i.test(item.link.trim())
+                              const normalizedHref = hasLink
+                                ? isExternal
+                                  ? item.link.trim()
+                                  : item.link.trim().startsWith('/')
+                                    ? item.link.trim()
+                                    : `/${item.link.trim()}`
+                                : ''
+
+                              return (
+                                <div key={imgIdx}>
+                                  <div className="arattai-slide">
+                                    {hasLink ? (
+                                      isExternal ? (
+                                        <a
+                                          href={normalizedHref}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={() => setActiveMenu(null)}
+                                          className="block cursor-pointer"
+                                        >
+                                          <img
+                                            src={item.url}
+                                            alt={item.alt}
+                                            className="arattai-image"
+                                          />
+                                        </a>
+                                      ) : (
+                                        <Link
+                                          href={normalizedHref}
+                                          onClick={() => {
+                                            if (activeMenu?.link) {
+                                              sessionStorage.setItem('parentSlug', activeMenu.link)
+                                            }
+                                            setActiveMenu(null)
+                                          }}
+                                          className="block cursor-pointer"
+                                        >
+                                          <img
+                                            src={item.url}
+                                            alt={item.alt}
+                                            className="arattai-image"
+                                          />
+                                        </Link>
+                                      )
+                                    ) : (
+                                      <img
+                                        src={item.url}
+                                        alt={item.alt}
+                                        className="arattai-image"
+                                        onClick={() => handleGalleryClick(item.link)}
+                                      />
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              )
+                            })}
                           </Slider>
                         </div>
                       </div>

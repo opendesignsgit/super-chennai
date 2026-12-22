@@ -17,6 +17,7 @@ export interface MenuItem {
   gallery?: {
     url: string
     alt?: string
+    link?: string
   }[]
   contentImage?: {
     filename: string
