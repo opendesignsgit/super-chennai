@@ -1,3 +1,50 @@
 npx tsx scripts\seed-nageswara-park.ts
 
 npx tsx scripts/seed-nageswara-park.ts
+
+
+CREATE TABLE IF NOT EXISTS search_index (
+  id BIGSERIAL PRIMARY KEY,
+  source_collection TEXT NOT NULL,
+  doc_id TEXT NOT NULL,
+  slug TEXT NOT NULL,
+  title TEXT NOT NULL,
+  route_url TEXT NOT NULL,
+  snippet TEXT,
+  searchable_text TEXT NOT NULL,
+  embedding JSONB,
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (source_collection, doc_id)
+);
+
+CREATE INDEX IF NOT EXISTS search_index_fts_idx
+  ON search_index USING GIN (to_tsvector('english', searchable_text));
+
+
+
+  npx tsx scripts/seedSearchIndexCli.ts 
+
+
+  SELECT source_collection, COUNT(*) FROM search_index GROUP BY source_collection ORDER BY count DESC;  -----verify
+
+ npx tsx  backfillSearchImages
+
+  ALTER TABLE search_index
+  ADD COLUMN IF NOT EXISTS image_url TEXT;
+
+CREATE INDEX IF NOT EXISTS idx_search_index_collection_doc
+  ON search_index (source_collection, doc_id);
+
+
+
+
+
+  https://aistudio.google.com/api-keys
+
+  https://aistudio.google.com/projects
+
+  https://console.cloud.google.com/apis/credentials?project=superchennai
+
+  https://docs.cloud.google.com/docs/authentication?_gl=1*6dn0cc*_ga*NDYwNDg1Mjk1LjE3NjY3NDU5MTI.*_ga_WH2QY8WWF5*czE3OTc5MzE1ODMkbzMkZzEkdDE3OTc5MzE5MzEkajU3JGwwJGgw
+
+  https://programmablesearchengine.google.com/controlpanel/create/congrats?cx=c7ae4090774104640
