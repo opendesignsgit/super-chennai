@@ -81,6 +81,7 @@ import { EventRegistrationSubmissions } from './collections/RegistrationSettings
 import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
 import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
 import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
+import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -127,12 +128,12 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max:10,
+      max:5,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
     },
-    push: false,
+    // push: false,
   }),
 
   collections: [
@@ -227,7 +228,8 @@ export default buildConfig({
       handler: verifyOTP,
     },
     seedCuisineBlockEndpoint,
-    seedRestaurantsBlockEndpoint
+    seedRestaurantsBlockEndpoint,
+    seedFooterTopLinksEndpoint
   ],
 
   // #################################################################################

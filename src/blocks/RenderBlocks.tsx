@@ -122,6 +122,8 @@ import ChezquizzComponent from './HomePage/Chenzquizz/component'
 import InnerPageHeroBannerAltComponent from './InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
 import RestaurantsComponent from './InnerPage/SharedBlocks/RestaurantsSection/component'
 import ModalFormPopupComponent from './InnerPage/SharedBlocks/ModalFormPopuP/component'
+import VisitDetailSectionsComponent from './InnerPage/SharedBlocks/VisitDetailSections/component'
+import BecomeVolunteerAltComponent from './InnerPage/SharedBlocks/BecameAVounteer/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -166,6 +168,9 @@ const blockComponents: {
   RestaurantsCategories: RestaurantsCategoriesComponent,
   MargazhiEventsBlock: MargazhiEventsSectionComponent,
   ContestFoodBlock: ContestFoodBlockComponent,
+  visitDetailSections: VisitDetailSectionsComponent,
+
+  becomeVolunteerAlt: BecomeVolunteerAltComponent,
   VideoBlock: VideoBlockComponent,
   secondSection: SecondSection,
   trendingChennaiSlider: TrendingChennaiBlock,

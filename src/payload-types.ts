@@ -350,6 +350,7 @@ export interface Page {
               | {
                   image: number | Media;
                   caption?: string | null;
+                  link?: string | null;
                   id?: string | null;
                 }[]
               | null;
@@ -1544,6 +1545,8 @@ export interface Page {
           }
         | RestaurantsBlockType
         | ModalFormPopupBlockType
+        | VisitDetailSectionsBlockType
+        | BecomeVolunteerAltBlockType
         | {
             imgSecs?:
               | {
@@ -3111,6 +3114,56 @@ export interface ModalFormPopupBlockType {
   id?: string | null;
   blockName?: string | null;
   blockType: 'modalFormPopupBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VisitDetailSectionsBlockType".
+ */
+export interface VisitDetailSectionsBlockType {
+  backgroundText?: string | null;
+  introHeading: string;
+  introDescription?: string | null;
+  detailSections?:
+    | {
+        title: string;
+        image?: (number | null) | Media;
+        rating?: number | null;
+        knowMoreLabel?: string | null;
+        link1?: string | null;
+        viewLocationLabel?: string | null;
+        link2?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'visitDetailSections';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BecomeVolunteerAltBlockType".
+ */
+export interface BecomeVolunteerAltBlockType {
+  runningTextLine1?: string | null;
+  runningTextLine2?: string | null;
+  headingSmall?: string | null;
+  headingMain: string;
+  description?: string | null;
+  slides?:
+    | {
+        image: number | Media;
+        altTag?: string | null;
+        title: string;
+        subtitle?: string | null;
+        description?: string | null;
+        ctaLabel?: string | null;
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'becomeVolunteerAlt';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -6701,6 +6754,7 @@ export interface PagesSelect<T extends boolean = true> {
                       | {
                           image?: T;
                           caption?: T;
+                          link?: T;
                           id?: T;
                         };
                   };
@@ -7709,6 +7763,8 @@ export interface PagesSelect<T extends boolean = true> {
             };
         restaurantsBlock?: T | RestaurantsBlockTypeSelect<T>;
         modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        visitDetailSections?: T | VisitDetailSectionsBlockTypeSelect<T>;
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
         chnLivBlock?:
           | T
           | {
@@ -8769,6 +8825,54 @@ export interface ModalFormPopupBlockTypeSelect<T extends boolean = true> {
   submitButtonText?: T;
   enableOtp?: T;
   apiEndpoint?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VisitDetailSectionsBlockType_select".
+ */
+export interface VisitDetailSectionsBlockTypeSelect<T extends boolean = true> {
+  backgroundText?: T;
+  introHeading?: T;
+  introDescription?: T;
+  detailSections?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        rating?: T;
+        knowMoreLabel?: T;
+        link1?: T;
+        viewLocationLabel?: T;
+        link2?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BecomeVolunteerAltBlockType_select".
+ */
+export interface BecomeVolunteerAltBlockTypeSelect<T extends boolean = true> {
+  runningTextLine1?: T;
+  runningTextLine2?: T;
+  headingSmall?: T;
+  headingMain?: T;
+  description?: T;
+  slides?:
+    | T
+    | {
+        image?: T;
+        altTag?: T;
+        title?: T;
+        subtitle?: T;
+        description?: T;
+        ctaLabel?: T;
+        link?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -11170,6 +11274,7 @@ export interface Header {
             | {
                 image: number | Media;
                 caption?: string | null;
+                link?: string | null;
                 id?: string | null;
               }[]
             | null;
@@ -11496,6 +11601,7 @@ export interface HeaderSelect<T extends boolean = true> {
                 | {
                     image?: T;
                     caption?: T;
+                    link?: T;
                     id?: T;
                   };
             };
