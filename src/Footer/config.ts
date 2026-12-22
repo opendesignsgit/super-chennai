@@ -17,6 +17,15 @@ const Footer: GlobalConfig = {
       fields: [
         // TOP SECTION LINKS#######################
         {
+          name: 'seedTopLinksButton',
+          type: 'ui',
+          admin: {
+            components: {
+              Field: '@/components/SeedFooterTopLinksButton#SeedFooterTopLinksButton',
+            },
+          },
+        },
+        {
           type: 'array',
           name: 'topSectionLinks',
           label: 'Top Section Links (Grouped by Category)',

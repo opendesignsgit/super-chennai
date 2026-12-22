@@ -350,6 +350,7 @@ export interface Page {
               | {
                   image: number | Media;
                   caption?: string | null;
+                  link?: string | null;
                   id?: string | null;
                 }[]
               | null;
@@ -6701,6 +6702,7 @@ export interface PagesSelect<T extends boolean = true> {
                       | {
                           image?: T;
                           caption?: T;
+                          link?: T;
                           id?: T;
                         };
                   };
@@ -11170,6 +11172,7 @@ export interface Header {
             | {
                 image: number | Media;
                 caption?: string | null;
+                link?: string | null;
                 id?: string | null;
               }[]
             | null;
@@ -11496,6 +11499,7 @@ export interface HeaderSelect<T extends boolean = true> {
                 | {
                     image?: T;
                     caption?: T;
+                    link?: T;
                     id?: T;
                   };
             };

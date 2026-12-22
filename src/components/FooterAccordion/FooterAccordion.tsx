@@ -36,7 +36,7 @@ const FooterAccordion: React.FC<Props> = ({ heading, items }) => {
         <span className="symbol">{isOpen ? '−' : '+'}</span>
       </h3>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             className="FooterSectionDiv"
@@ -47,27 +47,7 @@ const FooterAccordion: React.FC<Props> = ({ heading, items }) => {
           >
             <div>
               {items.map((item, index) => (
-                <Link href={item.link} key={index}>
-                  <h5>{item.title}</h5>
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="FooterSectionDiv"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-          >
-            <div>
-              {items.map((item, index) => (
-                <Link href={item.link} key={index}>
+                <Link href={item.link} key={`${item.title}-${index}`}>
                   <h5>{item.title}</h5>
                 </Link>
               ))}
