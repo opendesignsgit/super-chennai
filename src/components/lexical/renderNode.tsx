@@ -126,6 +126,8 @@ import ChezquizzComponent from '@/blocks/HomePage/Chenzquizz/component'
 import InnerPageHeroBannerAltComponent from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/component'
 import RestaurantsComponent from '@/blocks/InnerPage/SharedBlocks/RestaurantsSection/component'
 import ModalFormPopupComponent from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/component'
+import VisitDetailSectionsComponent from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/component'
+import BecomeVolunteerAltComponent from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -140,7 +142,7 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
     ------------------------------------------------ */
     case 'paragraph':
       return (
-        <p key={idx} className="mb-5 text-lg leading-8 text-gray-700">
+        <p key={idx} className="text-lg leading-8 text-gray-700">
           {renderText(node.children)}
         </p>
       )
@@ -453,6 +455,14 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'RestaurantsCategories') {
         return <RestaurantsCategoriesComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'visitDetailSections') {
+        return <VisitDetailSectionsComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'becomeVolunteerAlt') {
+        return <BecomeVolunteerAltComponent key={idx} {...node.fields} />
       }
 
       // if (blockType === 'MargazhiEventsBlock') {
