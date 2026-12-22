@@ -82,6 +82,7 @@ import { RegistrationDashboardCollection } from './collections/RegistrationSetti
 import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
 import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
 import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
+import { seedSearchIndexEndpoint } from './endpoints/seed/seedSearchIndex'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -133,7 +134,7 @@ export default buildConfig({
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
     },
-    // push: false,
+    push: false,
   }),
 
   collections: [
@@ -229,7 +230,8 @@ export default buildConfig({
     },
     seedCuisineBlockEndpoint,
     seedRestaurantsBlockEndpoint,
-    seedFooterTopLinksEndpoint
+    seedFooterTopLinksEndpoint,
+    seedSearchIndexEndpoint
   ],
 
   // #################################################################################
