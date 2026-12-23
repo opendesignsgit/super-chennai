@@ -80,6 +80,7 @@ import '@/assets/Css/app.css'
 import '@/assets/Css/PropertyPage.css'
 
 import { Preloader } from '@/components/Loader/Preloader'
+import AIOverviewChat from '@/components/AIOverviewDrawer'
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode()
@@ -105,6 +106,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Preloader>
             <Header />
             {children}
+
+            <AIOverviewChat />
             <Footer />
           </Preloader>
         </Providers>
