@@ -1547,6 +1547,7 @@ export interface Page {
         | ModalFormPopupBlockType
         | VisitDetailSectionsBlockType
         | BecomeVolunteerAltBlockType
+        | InvReasonsBlockType
         | {
             imgSecs?:
               | {
@@ -3164,6 +3165,30 @@ export interface BecomeVolunteerAltBlockType {
   id?: string | null;
   blockName?: string | null;
   blockType: 'becomeVolunteerAlt';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InvReasonsBlockType".
+ */
+export interface InvReasonsBlockType {
+  sectionHeading?: string | null;
+  sections?:
+    | {
+        headingOverride?: string | null;
+        items?:
+          | {
+              title: string;
+              image?: (number | null) | Media;
+              bulletsText?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'invReasons';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -7765,6 +7790,7 @@ export interface PagesSelect<T extends boolean = true> {
         modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
         visitDetailSections?: T | VisitDetailSectionsBlockTypeSelect<T>;
         becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        invReasons?: T | InvReasonsBlockTypeSelect<T>;
         chnLivBlock?:
           | T
           | {
@@ -8871,6 +8897,29 @@ export interface BecomeVolunteerAltBlockTypeSelect<T extends boolean = true> {
         description?: T;
         ctaLabel?: T;
         link?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InvReasonsBlockType_select".
+ */
+export interface InvReasonsBlockTypeSelect<T extends boolean = true> {
+  sectionHeading?: T;
+  sections?:
+    | T
+    | {
+        headingOverride?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              image?: T;
+              bulletsText?: T;
+              id?: T;
+            };
         id?: T;
       };
   id?: T;
