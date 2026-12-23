@@ -39,6 +39,27 @@ CREATE INDEX IF NOT EXISTS idx_search_index_collection_doc
 
 
 
+CREATE TABLE IF NOT EXISTS public.search_index (
+  id BIGSERIAL PRIMARY KEY,
+  source_collection TEXT NOT NULL,
+  doc_id TEXT NOT NULL,
+  slug TEXT NOT NULL,
+  title TEXT NOT NULL,
+  route_url TEXT NOT NULL,
+  snippet TEXT,
+  searchable_text TEXT NOT NULL,
+  embedding JSONB,
+  image_url TEXT,
+  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (source_collection, doc_id)
+);
+
+CREATE INDEX IF NOT EXISTS search_index_fts_idx
+  ON public.search_index USING GIN (to_tsvector('english', searchable_text));
+
+CREATE INDEX IF NOT EXISTS idx_search_index_collection_doc
+  ON public.search_index (source_collection, doc_id); 
+
 
 
   https://aistudio.google.com/api-keys
