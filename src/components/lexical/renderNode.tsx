@@ -128,6 +128,7 @@ import RestaurantsComponent from '@/blocks/InnerPage/SharedBlocks/RestaurantsSec
 import ModalFormPopupComponent from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/component'
 import VisitDetailSectionsComponent from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/component'
 import BecomeVolunteerAltComponent from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/component'
+import InvestChennaiReasonsAltComponent from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -463,6 +464,10 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'becomeVolunteerAlt') {
         return <BecomeVolunteerAltComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'invReasons') {
+        return <InvestChennaiReasonsAltComponent key={idx} {...node.fields} />
       }
 
       // if (blockType === 'MargazhiEventsBlock') {
