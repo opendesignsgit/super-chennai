@@ -10,6 +10,7 @@ import { FooterSections } from '@/models/footer'
 export default async function Footer() {
   try {
     const response = (await getCachedGlobal('footer', 1)()) as { footerSections: FooterSections }
+    
     const footerSections = response?.footerSections as FooterSections
     const {
       topSectionLinks = [],

@@ -74,8 +74,11 @@ export const Card: React.FC<{
     return `${process.env.NEXT_PUBLIC_SERVER_URL || ''}${targetUrl}`
   }
 
-  const imageUrl = getImageUrl(heroImage || FeaturedImage || meta?.image)
-
+const imageUrl =
+  (doc as any)?.heroImage?.url ??
+  (doc as any)?.FeaturedImage?.url ??
+  (doc as any)?.meta?.image?.url ??
+  null
   const extractExcerpt = (contentRoot: any): string => {
     if (!contentRoot?.children) return ''
     const firstParagraph = contentRoot.children.find((node: any) => node.type === 'paragraph')
@@ -96,9 +99,9 @@ export const Card: React.FC<{
   return (
     <article
       ref={card.ref as React.RefObject<HTMLElement>}
-      className={`group relative flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white/95 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#a34493]/45 hover:shadow-[0_14px_32px_rgba(163,68,147,0.14)] ${className}`}
+      className={`group relative mb-10 flex w-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white/95 shadow-[0_4px_20px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#a34493]/45 hover:shadow-[0_14px_32px_rgba(163,68,147,0.14)] ${className}`}
     >
-      {/* Compact Media Header */}
+     
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br from-[#140b24] via-[#2d1347] to-[#a34493]/50">
         <Link href={href} className="block h-full w-full" aria-label={titleToUse || 'Read result'}>
           {imageUrl ? (
@@ -144,7 +147,7 @@ export const Card: React.FC<{
         </div>
       </div>
 
-      {/* Compact Body */}
+     
       <div className="flex flex-1 flex-col justify-between p-3.5">
         <div>
           {titleToUse && (

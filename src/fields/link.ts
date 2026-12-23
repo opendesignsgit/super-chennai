@@ -201,6 +201,14 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
         label: 'Caption/Title (Optional)',
         type: 'text',
       },
+      {
+        name: 'link',
+        label: 'Link URL (Optional)',
+        type: 'text',
+        admin: {
+          placeholder: 'e.g., /chennai-events or https://example.com',
+        },
+      },
     ],
   })
 
