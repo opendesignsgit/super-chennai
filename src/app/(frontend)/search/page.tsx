@@ -17,6 +17,7 @@ import {
   type WebRelatedItem,
 } from './search.ai'
 import AIOverviewChat from './Components/AIOverviewChat'
+import GlobalSearch from '@/blocks/HomePage/GlobalSearch/Component'
 
 type Args = {
   searchParams: Promise<{ q?: string }>
@@ -61,9 +62,43 @@ export default async function Page({ searchParams }: Args) {
   const { q } = await searchParams
   const query = q?.trim() ?? ''
 
-  if (query.length < MIN_QUERY_LENGTH) {
-    return <div className="container mt-10">Search query too short</div>
-  }
+if (query.length < MIN_QUERY_LENGTH) {
+  const popularSearches = ['Events', 'Cafes', 'Places to Visit', 'Beaches', 'Food', 'Heritage']
+
+  return (
+    <div className="accaodomationBannerSection relative h-[860px] w-full overflow-hidden bg-gradient-to-br from-[#a34493] via-[#963f8b] to-[#742f6d] sm:h-[500px]">
+      <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-[#f0b7e6]/20 blur-3xl" />
+
+      <div className="accodoamationBannerContainer absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-4 text-center">
+        <div className="accodoamationBannerText w-full max-w-2xl">
+          <h3 className="mx-auto text-2xl font-normal tracking-tight text-white sm:text-3xl">
+            Search query is too short
+          </h3>
+          <p className="mx-auto mt-2 max-w-md text-sm font-normal text-white/85">
+            Enter at least {MIN_QUERY_LENGTH} characters to explore Chennai.
+          </p>
+        </div>
+
+        <div className="notHomePageSearch flex w-full max-w-xl justify-center [&_.formsSection]:!m-0 [&_.formsSection]:flex [&_.formsSection]:w-full [&_.formsSection]:justify-center [&_.searchInputFormbanner]:!m-0 [&_.searchInputFormbanner]:mx-auto [&_.searchInputFormbanner]:w-full [&_.searchInputForm]:mx-auto [&_.searchInputForm]:w-full">
+          <GlobalSearch placeholderText="Explore Chennai" buttonText="Search" />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          {popularSearches.map((term) => (
+            <a
+              key={term}
+              href={`/search?q=${encodeURIComponent(term)}`}
+              className="rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-normal text-white backdrop-blur-sm transition hover:bg-white/25"
+            >
+              {term}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
   const payload = await getPayload({ config: configPromise })
   const pool = getPgPool(payload)
@@ -102,67 +137,8 @@ export default async function Page({ searchParams }: Args) {
     <div>
       <SearchBanner query={query} />
       <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">    
-        {/* {aiOverview && (
-          <section className="rounded-2xl border border-[#a34493]/30 bg-gradient-to-br from-[#140b24] via-[#24103a] to-[#3b1556] p-5 text-white shadow-[0_12px_32px_rgba(163,68,147,0.16)]">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-fuchsia-300">
-              <span>✦</span>
-              <span>Super Chennai AI Overview</span>
-            </div>
-
-            <p className="mt-2.5 text-sm leading-relaxed text-white/95 sm:text-[15px]">
-              {aiOverview}
-            </p>
-
-            {docs.length > 0 && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {docs.slice(0, 4).map((doc) => {
-                  const base =
-                    doc.collection === 'posts'
-                      ? 'blog'
-                      : doc.collection === 'events'
-                        ? 'chennai-events'
-                        : doc.collection === 'pages'
-                          ? ''
-                          : doc.collection
-                  const cleanSlug = (doc.slug || '').replace(/^\/+/, '')
-                  const href = base ? `/${base}/${cleanSlug}` : `/${cleanSlug}`
-                  const imgUrl = (doc as any)?.meta?.image?.url ?? null
-
-                  return (
-                    <a
-                      key={`ai-chip-${doc.collection}-${doc.slug}-${doc.id}`}
-                      href={href}
-                      className="group flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 p-2 backdrop-blur-sm transition-all hover:border-fuchsia-300/60 hover:bg-white/20"
-                    >
-                      {imgUrl ? (
-                        <img
-                          src={imgUrl}
-                          alt={doc.title}
-                          className="h-12 w-12 shrink-0 rounded-lg object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[10px] font-semibold text-fuchsia-200">
-                          SC
-                        </div>
-                      )}
-
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-white group-hover:text-fuchsia-200">
-                          {doc.title}
-                        </p>
-                        <span className="text-[10px] uppercase tracking-wider text-fuchsia-300/90">
-                          {doc.collection} →
-                        </span>
-                      </div>
-                    </a>
-                  )
-                })}
-              </div>
-            )}
-          </section>
-        )} */}
+       
         {aiOverview && <AIOverviewChat query={query} initialOverview={aiOverview} docs={docs} />}
-        {/* Primary Results: Super Chennai DB */}
         {docs.length > 0 ? (
           <section>
             <div className="mb-4 flex items-center justify-between">

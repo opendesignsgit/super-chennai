@@ -3,30 +3,30 @@
 
 import { useState, useRef, useEffect } from 'react'
 
-type Message = { role: 'user' | 'assistant'; text: string }
+type DocItem = {
+  id?: string
+  collection?: string
+  slug?: string
+  title?: string
+  meta?: { description?: string; image?: { url?: string } }
+}
+
+type Message = {
+  role: 'user' | 'assistant'
+  text: string
+  relatedDocs?: DocItem[]
+}
 
 type Props = {
   query: string
   initialOverview: string
-  docs: Array<{
-    id?: string
-    collection?: string
-    slug?: string
-    title?: string
-    meta?: { description?: string; image?: { url?: string } }
-  }>
+  docs: DocItem[]
 }
 
 function resolveHref(collection?: string, slug?: string) {
   const col = collection ?? ''
   const base =
-    col === 'posts'
-      ? 'blog'
-      : col === 'events'
-        ? 'chennai-events'
-        : col === 'pages'
-          ? ''
-          : col
+    col === 'posts' ? 'blog' : col === 'events' ? 'chennai-events' : col === 'pages' ? '' : col
   const cleanSlug = (slug || '').replace(/^\/+/, '')
   return base ? `/${base}/${cleanSlug}` : `/${cleanSlug}`
 }
@@ -35,10 +35,18 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const chatEndRef = useRef<HTMLDivElement>(null)
+  const chatBoxRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const el = chatBoxRef.current
+    if (!el) return
+
+    requestAnimationFrame(() => {
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: messages.length <= 1 ? 'auto' : 'smooth',
+      })
+    })
   }, [messages, loading])
 
   async function handleSend(e: React.FormEvent) {
@@ -63,9 +71,14 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
         }),
       })
       const data = await res.json()
+
       setMessages([
         ...nextHistory,
-        { role: 'assistant', text: data.reply || 'No response generated.' },
+        {
+          role: 'assistant',
+          text: data.reply || 'No response generated.',
+          relatedDocs: Array.isArray(data.relatedDocs) ? data.relatedDocs : [],
+        },
       ])
     } catch {
       setMessages([
@@ -76,20 +89,6 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
       setLoading(false)
     }
   }
-
-  const chatBoxRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = chatBoxRef.current
-    if (!el) return
-
-    requestAnimationFrame(() => {
-      el.scrollTo({
-        top: el.scrollHeight,
-        behavior: messages.length <= 1 ? 'auto' : 'smooth',
-      })
-    })
-  }, [messages, loading])
 
   return (
     <section className="overflow-hidden rounded-2xl border border-[#a34493]/20 bg-white shadow-[0_12px_40px_rgba(163,68,147,0.08)]">
@@ -129,7 +128,7 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
                   {imgUrl ? (
                     <img
                       src={imgUrl}
-                      alt={doc.title}
+                      alt={doc.title ?? ''}
                       className="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-slate-200/60"
                     />
                   ) : (
@@ -157,12 +156,12 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
         {messages.length > 0 && (
           <div
             ref={chatBoxRef}
-            className="mt-5 max-h-64 space-y-3 overflow-y-auto overscroll-contain border-t border-slate-100 pt-4 pr-1"
+            className="mt-5 max-h-80 space-y-3 overflow-y-auto overscroll-contain border-t border-slate-100 pt-4 pr-1"
           >
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
                   className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
@@ -173,6 +172,44 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
                 >
                   {m.text}
                 </div>
+
+                {/* Related Image + Link Cards inside chat */}
+                {m.role === 'assistant' && m.relatedDocs && m.relatedDocs.length > 0 && (
+                  <div className="mt-2 grid w-full max-w-[92%] grid-cols-1 gap-2 sm:grid-cols-3">
+                    {m.relatedDocs.map((doc) => {
+                      const href = resolveHref(doc.collection, doc.slug)
+                      const imgUrl = doc.meta?.image?.url ?? null
+
+                      return (
+                        <a
+                          key={`chat-ref-${idx}-${doc.collection}-${doc.slug}`}
+                          href={href}
+                          className="group flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-white p-2 shadow-sm transition-all hover:border-[#a34493]/40 hover:shadow-[0_4px_12px_rgba(163,68,147,0.12)]"
+                        >
+                          {imgUrl ? (
+                            <img
+                              src={imgUrl}
+                              alt={doc.title ?? ''}
+                              className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#a34493] to-[#8b3c82] text-[10px] font-bold text-white">
+                              SC
+                            </div>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-[11px] font-semibold text-slate-800 group-hover:text-[#a34493]">
+                              {doc.title}
+                            </p>
+                            <span className="text-[9px] font-medium uppercase tracking-wider text-[#8b3c82]">
+                              {doc.collection} →
+                            </span>
+                          </div>
+                        </a>
+                      )
+                    })}
+                  </div>
+                )}
               </div>
             ))}
 
@@ -187,6 +224,7 @@ export default function AIOverviewChat({ query, initialOverview, docs }: Props) 
             )}
           </div>
         )}
+
         {/* Premium Pill Follow-up Input */}
         <form
           onSubmit={handleSend}
