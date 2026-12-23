@@ -137,6 +137,7 @@ import { ModalFormPopupBlock } from '@/blocks/InnerPage/SharedBlocks/ModalFormPo
 import { VisitDetailSectionsBlock } from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/config'
 import { BecomeVolunteerAltBlock } from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/config'
 import { InvestChennaiReasonsAltBlock } from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/config'
+import { ChennaiMapModalBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/config'
 // import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
 // import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
 
@@ -284,6 +285,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 VisitDetailSectionsBlock,
                 BecomeVolunteerAltBlock,
                 InvestChennaiReasonsAltBlock,
+                ChennaiMapModalBlock,
                 ChennaiLivingSectionBlock,
                 ThingsToDoBlock,
                 ChennaiNeighbourhoodBlock,
@@ -456,6 +458,8 @@ export const Pages: CollectionConfig<'pages'> = {
                         BecomeVolunteerAltBlock,
 
                         InvestChennaiReasonsAltBlock,
+
+                        ChennaiMapModalBlock,
                         ChennaiLivingSectionBlock,
                         ThingsToDoBlock,
                         ChennaiNeighbourhoodBlock,

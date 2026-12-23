@@ -1395,6 +1395,7 @@
 .mapingImage {
   min-width: 60%;
   margin: 60px auto 50px;
+  margin: 40px auto 50px;
 }
 
 .mapingImage .small {

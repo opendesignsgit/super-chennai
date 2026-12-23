@@ -125,6 +125,7 @@ import ModalFormPopupComponent from './InnerPage/SharedBlocks/ModalFormPopuP/com
 import VisitDetailSectionsComponent from './InnerPage/SharedBlocks/VisitDetailSections/component'
 import BecomeVolunteerAltComponent from './InnerPage/SharedBlocks/BecameAVounteer/component'
 import InvestChennaiReasonsAltComponent from './InnerPage/SharedBlocks/InvestChennaiReasonsAlt/component'
+import ChennaiMapModalComponent from './InnerPage/SharedBlocks/ChennaiMapModal/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -173,6 +174,7 @@ const blockComponents: {
 
   becomeVolunteerAlt: BecomeVolunteerAltComponent,
   invReasons: InvestChennaiReasonsAltComponent,
+  chennaiMapModal: ChennaiMapModalComponent,
   VideoBlock: VideoBlockComponent,
   secondSection: SecondSection,
   trendingChennaiSlider: TrendingChennaiBlock,
