@@ -124,6 +124,7 @@ import RestaurantsComponent from './InnerPage/SharedBlocks/RestaurantsSection/co
 import ModalFormPopupComponent from './InnerPage/SharedBlocks/ModalFormPopuP/component'
 import VisitDetailSectionsComponent from './InnerPage/SharedBlocks/VisitDetailSections/component'
 import BecomeVolunteerAltComponent from './InnerPage/SharedBlocks/BecameAVounteer/component'
+import InvestChennaiReasonsAltComponent from './InnerPage/SharedBlocks/InvestChennaiReasonsAlt/component'
 
 const blockComponents: {
   [key: string]: React.FC<any>
@@ -171,6 +172,7 @@ const blockComponents: {
   visitDetailSections: VisitDetailSectionsComponent,
 
   becomeVolunteerAlt: BecomeVolunteerAltComponent,
+  invReasons: InvestChennaiReasonsAltComponent,
   VideoBlock: VideoBlockComponent,
   secondSection: SecondSection,
   trendingChennaiSlider: TrendingChennaiBlock,
