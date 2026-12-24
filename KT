@@ -71,3 +71,34 @@ CREATE INDEX IF NOT EXISTS idx_search_index_collection_doc
   https://docs.cloud.google.com/docs/authentication?_gl=1*6dn0cc*_ga*NDYwNDg1Mjk1LjE3NjY3NDU5MTI.*_ga_WH2QY8WWF5*czE3OTc5MzE1ODMkbzMkZzEkdDE3OTc5MzE5MzEkajU3JGwwJGgw
 
   https://programmablesearchengine.google.com/controlpanel/create/congrats?cx=c7ae4090774104640
+
+
+
+
+
+
+  PAGE S CLOEN SEED 
+
+  npx tsx scripts/seedPagesToLive.ts
+  npx tsx scripts/seedPagesToLive.ts --apply
+
+
+npx payload generate:types
+npx payload migrate:create add_live_pages_schema
+
+
+
+
+
+
+
+BEGIN;
+
+ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+
+COMMIT;

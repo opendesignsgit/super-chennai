@@ -1,4 +1,3 @@
-
 import { withPayload } from '@payloadcms/next/withPayload'
 
 import redirects from './redirects.js'
@@ -54,33 +53,33 @@ const nextConfig = {
         source: '/events-in-chennai/:slug',
         destination: '/chennai-events/:slug',
       },
-      {
-        source: '/live/:slug',
-        destination: '/:slug',
-      },
-      {
-        source: '/visit/:slug',
-        destination: '/:slug',
-      },
-      {
-        source: '/invest/:slug',
-        destination: '/:slug',
-      },
-      {
-        source: '/work/:slug',
-        destination: '/:slug',
-      },
-        {
-        source: '/innovate/:slug',
-        destination: '/:slug',
-      },
-      
-
-      // Ungaloda matha 4 prefixes iruntha inga same format la add panikonga:
       // {
-      //   source: '/<prefix>/:slug',
+      //   source: '/live/:slug',
       //   destination: '/:slug',
       // },
+      // {
+      //   source: '/visit/:slug',
+      //   destination: '/:slug',
+      // },
+      // {
+      //   source: '/invest/:slug',
+      //   destination: '/:slug',
+      // },
+      // {
+      //   source: '/work/:slug',
+      //   destination: '/:slug',
+      // },
+      // {
+      //   source: '/innovate/:slug',
+      //   destination: '/:slug',
+      // },
+
+      // {
+      //   source: '/invest/:slug((?!chennai-events$).*)',
+      //   destination: '/:slug',
+      // },
+
+    
     ]
   },
   reactStrictMode: true,
