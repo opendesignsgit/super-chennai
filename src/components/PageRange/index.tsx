@@ -7,8 +7,8 @@ const defaultLabels = {
 
 const defaultCollectionLabels = {
   posts: {
-    plural: 'Visits',
-    singular: 'visits',
+    plural: 'visit',
+    singular: 'visit',
   },
   events: {
     plural: 'Events',

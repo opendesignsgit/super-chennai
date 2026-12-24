@@ -64,13 +64,13 @@ export const ExploreBlock: Block = {
           relationTo: 'media',
           required: true,
         },
-        {
-          name: 'page',
-          type: 'relationship',
-          relationTo: 'visits',
-          required: false,
-          label: 'Select Page Link',
-        },
+        // {
+        //   name: 'page',
+        //   type: 'relationship',
+        //   relationTo: 'visits',
+        //   required: false,
+        //   label: 'Select Page Link',
+        // },
         {
           name: 'customLink',
           type: 'text',

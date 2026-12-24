@@ -1,23 +1,22 @@
+import PageBody from '@/components/Page/PageBody'
 import type { Metadata } from 'next'
-
-import { PayloadRedirects } from 'src/components/PayloadRedirects'
-import RichText from 'src/components/RichText'
-import configPromise from 'src/payload.config'
 import { draftMode } from 'next/headers'
-import { getPayload } from 'payload'
-import { cache, Suspense } from 'react'
-
+import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
+import { cache } from 'react'
+import { RenderBlocks } from 'src/blocks/RenderBlocks'
 import { LivePreviewListener } from 'src/components/LivePreviewListener'
-import { PostHero } from 'src/heros/PostHero'
+import { PayloadRedirects } from 'src/components/PayloadRedirects'
+import { RenderHero } from 'src/heros/RenderHero'
+import configPromise from 'src/payload.config'
 import { generateMeta } from 'src/utilities/generateMeta'
 import PageClient from './page.client'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const visits = await payload.find({
-    // depth: 2,
-    collection: 'visits',
+    collection: 'visit',
     draft: false,
+    depth: 2,
     limit: 1000,
     overrideAccess: false,
     pagination: false,
@@ -26,9 +25,11 @@ export async function generateStaticParams() {
     },
   })
 
-  const params = visits.docs.map(({ slug }) => {
-    return { slug }
-  })
+  const params = visits.docs
+    ?.filter((doc) => Boolean(doc.slug))
+    .map(({ slug }) => {
+      return { slug }
+    })
 
   return params
 }
@@ -39,58 +40,65 @@ type Args = {
   }>
 }
 
-export default async function Post({ params: paramsPromise }: Args) {
+export default async function VisitPage({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
-  const url = '/visits/' + slug
-  const post = await queryPostBySlug({ slug })
+  const url = '/visit/' + slug
 
-  if (!post) return <PayloadRedirects url={url} />
+  const page: RequiredDataFromCollectionSlug<'visit'> | null = await queryVisitBySlug({
+    slug,
+  })
+
+  if (!page) {
+    return <PayloadRedirects url={url} />
+  }
+
+  const { hero, layout } = page
 
   return (
     <div>
       <PageClient />
-
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      {/* <PostHero post={post} /> */}
-      <Suspense fallback={null}>
-        <PostHero post={post} />
-      </Suspense>
+      <RenderHero
+        hero={{
+          ...hero,
+          heading: hero?.heading ?? undefined,
+          backgroundColor: hero?.backgroundColor ?? undefined,
+        }}
+        slug={slug}
+      />
+      <RenderBlocks blocks={layout ?? []} />
 
-      <div>
-        <RichText data={post.content} enableGutter={false} />
-        {/* {post.relatedvisits && post.relatedvisits.length > 0 && (
-          <RelatedVisits
-            className=""
-            docs={post.relatedvisits.filter((post) => typeof post === 'object')}
-          />
-        )} */}
-      </div>
+     <div>{(page as any).content && <PageBody content={(page as any).content} />}</div>
     </div>
   )
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
-  const post = await queryPostBySlug({ slug })
 
-  return generateMeta({ doc: post })
+  const page = await queryVisitBySlug({
+    slug,
+  })
+
+  return generateMeta({ doc: page })
 }
 
-const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
+const queryVisitBySlug = cache(async ({ slug }: { slug: string }) => {
   const { isEnabled: draft } = await draftMode()
 
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
-    collection: 'visits',
+    collection: 'visit',
     draft,
+    depth: 2,
     limit: 1,
-    overrideAccess: draft,
     pagination: false,
+    overrideAccess: draft,
     where: {
       slug: {
         equals: slug,

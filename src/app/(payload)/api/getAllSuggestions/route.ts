@@ -24,7 +24,7 @@ export async function GET() {
       slugField: 'slug',
     },
     {
-      slug: 'visits' as CollectionSlug,
+      slug: 'visit' as CollectionSlug,
       titleField: 'title',
       descriptionField: 'description',
       slugField: 'slug',

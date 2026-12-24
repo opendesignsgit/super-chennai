@@ -56,7 +56,7 @@ export const VisitCategory = ({ title, description, items }: VisitGroupRef) => {
 
   const resolveLink = (item: VisitItem): string | null => {
     if (item.customLink) return item.customLink
-    if (item.page?.slug) return `/visits/${item.page.slug}`
+    if (item.page?.slug) return `/visit/${item.page.slug}`
     return null
   }
 

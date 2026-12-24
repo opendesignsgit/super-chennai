@@ -62,7 +62,7 @@ export const FunChennaiBlock: Block = {
         {
           name: 'page',
           type: 'relationship',
-          relationTo: 'visits',
+          relationTo: 'visit',
           required: false,
           label: 'Select Page Link',
         },

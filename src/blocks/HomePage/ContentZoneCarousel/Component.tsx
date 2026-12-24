@@ -85,7 +85,7 @@ export const ContentZoneCarousel = ({
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           >
             {cards.map((card, idx) => {
-              const link = card.page?.slug ? `/visits/${card.page.slug}` : card.url || null
+              const link = card.page?.slug ? `/visit/${card.page.slug}` : card.url || null
 
               const content = (
                 <>

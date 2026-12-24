@@ -54,10 +54,11 @@ import { BhkTypes } from './collections/Properties/options/BhkTypes'
 import { Locations } from './collections/Properties/options/Locations'
 import { PropertyLocations } from './collections/Properties/options/propertyLocation'
 import { PropertyTypes } from './collections/Properties/options/PropertyTypes'
+import { EventRegistrationSubmissions } from './collections/RegistrationSettings/EventRegistrationSubmissions'
 import { EventFormFields } from './collections/RegistrationSettings/options/EventFormFields'
+import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
 import { RegistrationSettings } from './collections/RegistrationSettings/RegistrationSettings'
 import InvestmentCategoriesCollection from './collections/RelationSchema/Investments/Investments'
-import VisitCategoryCollection from './collections/RelationSchema/main-pages/visit-page/visit-catogory/schema'
 import SocialReelsCollection from './collections/RelationSchema/SocialReels/SocialReels'
 import VolunteerSlidesCollection from './collections/RelationSchema/Volunteer/Volunteer'
 import { SuperchennaiContests } from './collections/SuperchennaiContests'
@@ -67,22 +68,20 @@ import { TrendingLanguages } from './collections/trendingChennai/options/Trendin
 import { trendinglocations } from './collections/trendingChennai/options/TrendingLocations'
 import { Users } from './collections/Users'
 import { VisitDetails } from './collections/VisitDetails'
-import { Visits } from './collections/Visits'
+import { Visit } from './collections/Visits'
 import { Volunteer } from './collections/Volunteer'
 import { WhatsApChennai } from './collections/WhatsupChennai'
 import { WhatsAppChennaiLocations } from './collections/WhatsupChennai/Options/WhatsAppChennaiLocations'
 import { work } from './collections/Work'
+import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
+import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
+import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
+import { seedSearchIndexEndpoint } from './endpoints/seed/seedSearchIndex'
 import { verifyOTP } from './endpoints/verifyOTP'
 import Footer from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
-import { EventRegistrationSubmissions } from './collections/RegistrationSettings/EventRegistrationSubmissions'
-import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
-import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
-import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
-import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
-import { seedSearchIndexEndpoint } from './endpoints/seed/seedSearchIndex'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -129,12 +128,12 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max:10,
+      max: 10,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
     },
-    push: false,
+    // push: false,
   }),
 
   collections: [
@@ -143,7 +142,7 @@ export default buildConfig({
     Media,
     Categories,
     Users,
-    Visits,
+    Visit,
     work,
     Events,
     Investments,
@@ -154,7 +153,7 @@ export default buildConfig({
     VolunteerSlidesCollection,
     SocialReelsCollection,
     InvestmentCategoriesCollection,
-    VisitCategoryCollection,
+    // VisitCategoryCollection,
     Properties,
     BhkTypes,
     PropertyTypes,
@@ -164,7 +163,6 @@ export default buildConfig({
     PropertyLocations,
     eventsCategories,
     SuperchennaiContests,
-
     Contest,
     Organizers,
     Venues,
@@ -176,17 +174,11 @@ export default buildConfig({
     ArticleLocations,
     ArticleCategory,
     Languages,
-
-    //########## NEIGHBOURHOODS ##############
-
     Neighbourhood,
     NeighbourhoodCategories,
     NeighbourhoodSubCategories,
     NeighbourhoodTags,
     ChennaiNeighbourhoodlocations,
-
-    // ######### TRENDING CHENNAI #############
-
     trendingChennai,
     trendinglocations,
     trendingEventsCategories,
@@ -195,17 +187,10 @@ export default buildConfig({
     IPLCategories,
     IplLocations,
     IPLLanguages,
-
-    //####### ICON OFTHE MONTH ##################
-
     IconOfMonth,
     IconMonthCategories,
-
     WhatsApChennai,
     WhatsAppChennaiLocations,
-
-    //############## GLOU CONTEST#################
-
     GoluSubmissions,
     GoluUsers,
     Participants,
@@ -231,7 +216,7 @@ export default buildConfig({
     seedCuisineBlockEndpoint,
     seedRestaurantsBlockEndpoint,
     seedFooterTopLinksEndpoint,
-    seedSearchIndexEndpoint
+    seedSearchIndexEndpoint,
   ],
 
   // #################################################################################

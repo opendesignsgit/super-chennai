@@ -39,7 +39,7 @@ export default function ChennaiLifeEssentials({
             {essentials.map((item, index) => {
               let href = '#'
               if (typeof item.page === 'object' && item.page?.slug) {
-                href = `/visits/${item.page.slug}`
+                href = `/visit/${item.page.slug}`
               }
 
               return (
