@@ -85,7 +85,7 @@ const ContentZoneCarousel: Block = {
         // {
         //   name: 'page',
         //   type: 'relationship',
-        //   relationTo: 'visits',
+        //   relationTo: 'visit',
         //   required: false,
         //   label: 'Page Link (optional)',
         //   admin: {

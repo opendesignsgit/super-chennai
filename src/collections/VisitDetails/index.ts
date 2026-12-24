@@ -82,7 +82,7 @@ export const VisitDetails: CollectionConfig<'visitDetails'> = {
     {
       name: 'parent',
       type: 'relationship',
-      relationTo: 'visits',
+      relationTo: 'visit',
       required: true,
       admin: {
         position: 'sidebar',

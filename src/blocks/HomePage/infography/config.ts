@@ -72,11 +72,11 @@ const Infography: Block = {
         {
           name: 'page',
           type: 'relationship',
-          relationTo: 'visits',
+          relationTo: 'visit',
           required: false,
-          label: 'Select Visits Page',
+          label: 'Select visit Page',
           admin: {
-            description: '📄 Select the Visits page to link to. This will be used in the URL.',
+            description: '📄 Select the visit page to link to. This will be used in the URL.',
           },
         },
         {
@@ -87,7 +87,7 @@ const Infography: Block = {
           admin: {
             placeholder: 'e.g., Italian Cuisine',
             description:
-              '🔗 This will scroll to a section within the selected page. Must exactly match a title in the "featureSectionSplit" block of that page. Final URL becomes: /visits/[page]/#[FoodTitle]',
+              '🔗 This will scroll to a section within the selected page. Must exactly match a title in the "featureSectionSplit" block of that page. Final URL becomes: /visit/[page]/#[FoodTitle]',
           },
         },
         {

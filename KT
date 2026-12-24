@@ -102,3 +102,513 @@ ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
 ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
 
 COMMIT;
+
+
+
+
+LIVE  ###################
+
+-- SELECT
+--   conname,
+--   conrelid::regclass AS table_name,
+--   confrelid::regclass AS references_table
+-- FROM pg_constraint
+-- WHERE conname IN (
+--   'clb_parent_id_fk',
+--   'ev_lst_2026_parent_id_fk',
+--   'media_coverage_main_page_parent_id_fk',
+--   'qol_blk_parent_id_fk',
+--   'wpis_b_parent_id_fk',
+--   'tvc_2026_parent_id_fk'
+-- );
+
+-- BEGIN;
+-- ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+-- ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+-- ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+-- ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+-- ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+-- ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+-- COMMIT; 
+
+-- BEGIN; 
+-- ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+-- ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+-- ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+-- ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+-- ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+-- ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+-- COMMIT;   
+
+
+-- DELETE FROM "fnd_pts" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_about_foundations_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- DELETE FROM "wc_tabs" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_about_why_chennai_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- DELETE FROM "wsc_cols" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_about_welcome_super_chennai_block_new" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "vis_mis_c" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_vision_mission_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "iwc_cb" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_imagewith_content" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "in_sld_c" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_inner_page_slider_block" pa
+--     WHERE pa.id = ch._parent_id
+--   ); 
+
+-- DELETE FROM "tp_cards" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_image_without_content_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- DELETE FROM "ev_r" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_table_section_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+
+-- DO $$
+-- DECLARE
+--   r RECORD;
+--   orphan_count BIGINT;
+-- BEGIN
+--   FOR r IN
+--     SELECT
+--       con.conname,
+--       cl.relname AS child_table,
+--       att.attname AS child_col,
+--       ref_cl.relname AS parent_table,
+--       ref_att.attname AS parent_col
+--     FROM pg_constraint con
+--     JOIN pg_class cl ON cl.oid = con.conrelid
+--     JOIN pg_namespace n ON n.oid = cl.relnamespace
+--     JOIN pg_class ref_cl ON ref_cl.oid = con.confrelid
+--     JOIN pg_attribute att ON att.attrelid = con.conrelid AND att.attnum = con.conkey[1]
+--     JOIN pg_attribute ref_att ON ref_att.attrelid = con.confrelid AND ref_att.attnum = con.confkey[1]
+--     WHERE con.contype = 'f'
+--       AND n.nspname = 'public'
+--       AND ref_cl.relname LIKE 'live_blocks_%'
+--   LOOP
+--     EXECUTE format(
+--       'SELECT count(*) FROM %I ch WHERE ch.%I IS NOT NULL AND NOT EXISTS (SELECT 1 FROM %I pa WHERE pa.%I = ch.%I)',
+--       r.child_table, r.child_col, r.parent_table, r.parent_col, r.child_col
+--     ) INTO orphan_count;
+
+--     IF orphan_count > 0 THEN
+--       RAISE NOTICE 'Table: % | Col: % | Parent: % | Orphans: %',
+--         r.child_table, r.child_col, r.parent_table, orphan_count;
+--     END IF;
+--   END LOOP;
+-- END $$; 
+
+-- DELETE FROM "bs_sec" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_benefit_sections_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "nc_data" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_work_network_section_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "hch_cat" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_health_care_hospitals_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+-- DELETE FROM "_wc_tabs_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_about_why_chennai_block" pa
+--     WHERE pa.id = ch._parent_id
+--   ); 
+
+
+--   DO $$
+-- DECLARE
+--   r RECORD;
+--   deleted_count BIGINT;
+-- BEGIN
+--   FOR r IN
+--     SELECT
+--       cl.relname AS child_table,
+--       att.attname AS child_col,
+--       ref_cl.relname AS parent_table,
+--       ref_att.attname AS parent_col
+--     FROM pg_constraint con
+--     JOIN pg_class cl ON cl.oid = con.conrelid
+--     JOIN pg_namespace n ON n.oid = cl.relnamespace
+--     JOIN pg_class ref_cl ON ref_cl.oid = con.confrelid
+--     JOIN pg_attribute att ON att.attrelid = con.conrelid AND att.attnum = con.conkey[1]
+--     JOIN pg_attribute ref_att ON ref_att.attrelid = con.confrelid AND ref_att.attnum = con.confkey[1]
+--     WHERE con.contype = 'f'
+--       AND n.nspname = 'public'
+--       AND ref_cl.relname LIKE '_live_v_blocks_%'
+--   LOOP
+--     EXECUTE format(
+--       'DELETE FROM %I ch WHERE ch.%I IS NOT NULL AND NOT EXISTS (SELECT 1 FROM %I pa WHERE pa.%I = ch.%I)',
+--       r.child_table, r.child_col, r.parent_table, r.parent_col, r.child_col
+--     );
+--     GET DIAGNOSTICS deleted_count = ROW_COUNT;
+--     IF deleted_count > 0 THEN
+--       RAISE NOTICE 'Deleted % orphan rows from % (parent: %)',
+--         deleted_count, r.child_table, r.parent_table;
+--     END IF;
+--   END LOOP;
+-- END $$;
+
+
+-- DELETE FROM "_vis_mis_c_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_vision_mission_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- DELETE FROM "_iwc_cb_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_imagewith_content" pa
+--     WHERE pa.id = ch._parent_id
+--   ); 
+
+
+-- DELETE FROM "_ev_r_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_table_section_block" pa
+--     WHERE pa.id = ch._parent_id
+--   ); 
+
+-- DELETE FROM "_tp_cards_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_image_without_content_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- DELETE FROM "_in_sld_c_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_inner_page_slider_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+
+--   DELETE FROM "_nc_data_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "_live_v_blocks_work_network_section_block" pa WHERE pa.id = ch._parent_id);
+
+-- DELETE FROM "_hch_cat_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "_live_v_blocks_health_care_hospitals_block" pa WHERE pa.id = ch._parent_id);
+
+-- DELETE FROM "_fnd_pts_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "_live_v_blocks_about_foundations_block" pa WHERE pa.id = ch._parent_id);
+
+-- DELETE FROM "_wsc_cols_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "_live_v_blocks_about_welcome_super_chennai_block_new" pa WHERE pa.id = ch._parent_id);
+
+-- DELETE FROM "_bs_sec_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "_live_v_blocks_benefit_sections_block" pa WHERE pa.id = ch._parent_id);  
+
+
+-- DELETE FROM "wi_paras" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_intro_pink_text_with_content_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+
+
+-- DELETE FROM "ev_h" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_table_section_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "_ev_h_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_table_section_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );  
+
+-- SELECT table_name
+-- FROM information_schema.columns
+-- WHERE table_schema = 'public'
+--   AND column_name = '_parent_id'
+-- ORDER BY table_name; 
+
+
+-- CREATE TEMP TABLE _orphan_report (
+--   child_table text,
+--   parent_table text,
+--   orphan_count bigint
+-- );
+
+-- DO $$
+-- DECLARE
+--   r RECORD;
+--   cnt bigint;
+-- BEGIN
+--   FOR r IN
+--     SELECT
+--       c.table_name AS child_table,
+--       CASE
+--         WHEN c.table_name LIKE '\_%\_v'
+--           THEN '_live_v_blocks_' || regexp_replace(regexp_replace(c.table_name, '^_', ''), '_v$', '')
+--         ELSE 'live_blocks_' || regexp_replace(c.table_name, '_v$', '')
+--       END AS candidate_parent
+--     FROM information_schema.columns c
+--     WHERE c.table_schema = 'public'
+--       AND c.column_name = '_parent_id'
+--       AND c.table_name NOT LIKE 'live\_blocks\_%'
+--       AND c.table_name NOT LIKE '\_live\_v\_blocks\_%'
+--       AND c.table_name NOT LIKE 'pages\_blocks\_%'
+--       AND c.table_name NOT LIKE '\_pages\_v\_blocks\_%'
+--   LOOP
+--     -- Try exact candidate parent first; fallback to pg_constraint if FK already exists
+--     IF EXISTS (
+--       SELECT 1 FROM information_schema.tables
+--       WHERE table_schema = 'public' AND table_name = r.candidate_parent
+--     ) THEN
+--       BEGIN
+--         EXECUTE format(
+--           'SELECT count(*) FROM %I ch WHERE ch._parent_id IS NOT NULL AND ch._parent_id::text NOT IN (SELECT id::text FROM %I)',
+--           r.child_table, r.candidate_parent
+--         ) INTO cnt;
+
+--         IF cnt > 0 THEN
+--           INSERT INTO _orphan_report VALUES (r.child_table, r.candidate_parent, cnt);
+--         END IF;
+--       EXCEPTION WHEN OTHERS THEN
+--         NULL;
+--       END;
+--     END IF;
+--   END LOOP;
+-- END $$;
+
+-- SELECT * FROM _orphan_report ORDER BY orphan_count DESC, child_table;
+
+-- BEGIN;
+
+-- -- Verify counts first before committing
+-- SELECT 'wi_paras' AS tbl, count(*) FROM "wi_paras" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "live_blocks_intro_pink_text_with_content_block" pa WHERE pa.id = ch._parent_id);
+
+-- -- Delete only confirmed orphans (example pattern)
+-- DELETE FROM "wi_paras" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (SELECT 1 FROM "live_blocks_intro_pink_text_with_content_block" pa WHERE pa.id = ch._parent_id);
+
+-- -- Check result, then COMMIT; (or ROLLBACK; if anything looks off)
+-- COMMIT; 
+
+-- DELETE FROM "_wi_paras_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_intro_pink_text_with_content_block" pa
+--     WHERE pa.id = ch._parent_id
+--   ); 
+
+
+
+-- DELETE FROM "sc_join_steps" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_how_to_join_timeline_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "_sc_join_steps_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_how_to_join_timeline_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+
+-- SELECT conname, conrelid::regclass AS table_name
+-- FROM pg_constraint
+-- WHERE conname IN (
+--   'clb_parent_id_fk',
+--   'ev_lst_2026_parent_id_fk',
+--   'media_coverage_main_page_parent_id_fk',
+--   'qol_blk_parent_id_fk',
+--   'wpis_b_parent_id_fk',
+--   'tvc_2026_parent_id_fk'
+-- );
+
+-- BEGIN;
+
+-- ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+-- ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+-- ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+-- ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+-- ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+-- ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+
+-- COMMIT; 
+
+-- DELETE FROM "sc_benefits_cards" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_why_join_super_chennai_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "_sc_benefits_cards_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_why_join_super_chennai_block" pa
+--     WHERE pa.id = ch._parent_id 
+--   );
+  
+-- DELETE FROM "genz_col2_paras" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_namma_stories_gen_z_stage_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "genz_col1_paras" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "live_blocks_namma_stories_gen_z_stage_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "_genz_col2_paras_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_namma_stories_gen_z_stage_block" pa
+--     WHERE pa.id = ch._parent_id
+--   );
+
+-- DELETE FROM "_genz_col1_paras_v" ch
+-- WHERE ch._parent_id IS NOT NULL
+--   AND NOT EXISTS (
+--     SELECT 1
+--     FROM "_live_v_blocks_namma_stories_gen_z_stage_block" pa
+--     WHERE pa.id = ch._parent_id 
+--   );
+
+
+-- BEGIN;
+
+-- ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+-- ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+-- ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+-- ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+-- ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+-- ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+
+-- COMMIT;
+
+
+-- BEGIN;
+
+-- -- Main tables (the 6 you already tracked + the 4 that just failed)
+-- ALTER TABLE "qol_blk" DROP CONSTRAINT IF EXISTS "qol_blk_parent_id_fk";
+-- ALTER TABLE "wpis_b" DROP CONSTRAINT IF EXISTS "wpis_b_parent_id_fk";
+-- ALTER TABLE "clb" DROP CONSTRAINT IF EXISTS "clb_parent_id_fk";
+-- ALTER TABLE "tvc_2026" DROP CONSTRAINT IF EXISTS "tvc_2026_parent_id_fk";
+-- ALTER TABLE "media_coverage_main_page" DROP CONSTRAINT IF EXISTS "media_coverage_main_page_parent_id_fk";
+-- ALTER TABLE "ev_lst_2026" DROP CONSTRAINT IF EXISTS "ev_lst_2026_parent_id_fk";
+-- ALTER TABLE "chenz_inv_2026" DROP CONSTRAINT IF EXISTS "chenz_inv_2026_parent_id_fk";
+-- ALTER TABLE "cnt_blk" DROP CONSTRAINT IF EXISTS "cnt_blk_parent_id_fk";
+-- ALTER TABLE "cnb" DROP CONSTRAINT IF EXISTS "cnb_parent_id_fk";
+-- ALTER TABLE "ttd_blk" DROP CONSTRAINT IF EXISTS "ttd_blk_parent_id_fk";
+
+-- -- Version (_v) tables that threw 23503 during saveVersion
+-- ALTER TABLE "_chenz_inv_2026_v" DROP CONSTRAINT IF EXISTS "_chenz_inv_2026_v_parent_id_fk";
+-- ALTER TABLE "_ttd_blk_v" DROP CONSTRAINT IF EXISTS "_ttd_blk_v_parent_id_fk";
+-- ALTER TABLE "_vol_alt_block_v" DROP CONSTRAINT IF EXISTS "_vol_alt_block_v_parent_id_fk";
+-- ALTER TABLE "_qol_blk_v" DROP CONSTRAINT IF EXISTS "_qol_blk_v_parent_id_fk";
+-- ALTER TABLE "_wpis_b_v" DROP CONSTRAINT IF EXISTS "_wpis_b_v_parent_id_fk";
+-- ALTER TABLE "_media_coverage_main_page_v" DROP CONSTRAINT IF EXISTS "_media_coverage_main_page_v_parent_id_fk";
+-- ALTER TABLE "_clb_v" DROP CONSTRAINT IF EXISTS "_clb_v_parent_id_fk";
+-- ALTER TABLE "_cnb_v" DROP CONSTRAINT IF EXISTS "_cnb_v_parent_id_fk";
+
+-- COMMIT;
+
+
+
+-- ALTER TABLE "_cnt_blk_v" DROP CONSTRAINT IF EXISTS "_cnt_blk_v_parent_id_fk"; 
+ BEGIN;
+
+ALTER TABLE "_tvc_2026_v" DROP CONSTRAINT IF EXISTS "_tvc_2026_v_parent_id_fk";
+ALTER TABLE "_infra_boom_2026_v" DROP CONSTRAINT IF EXISTS "_infra_boom_2026_v_parent_id_fk";
+
+COMMIT; 

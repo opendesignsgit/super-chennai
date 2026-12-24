@@ -29,7 +29,7 @@ const ExploreMoreChennaiBlock: Block = {
       type: 'select',
       options: [
         { label: 'Live', value: 'live' },
-        { label: 'Visit', value: 'visits' },
+        { label: 'Visit', value: 'visit' },
         { label: 'Investments', value: 'investments' },
         { label: 'innovate', value: 'innovate' },
         { label: 'work', value: 'work' },

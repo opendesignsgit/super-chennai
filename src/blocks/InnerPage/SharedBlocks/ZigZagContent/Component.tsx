@@ -85,7 +85,7 @@ export default ZigZagContentSection
 //     }
 //     const fetchData = async () => {
 //       try {
-//         const res = await fetch('/api/visits')
+//         const res = await fetch('/api/visit')
 //         const data = await res.json()
 
 //         if (!data || !data.docs || data.docs.length === 0) {

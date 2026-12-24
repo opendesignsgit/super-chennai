@@ -12,12 +12,12 @@ export const revalidatePost: CollectionAfterChangeHook<VisitDetail> = async ({
     typeof doc.parent === 'object'
       ? doc.parent
       : await payload.findByID({
-          collection: 'visits',
+          collection: 'visit',
           id: doc.parent,
         })
 
   const parentSlug = parent?.slug
-  const newPath = `/visits/${parentSlug}/${doc.slug}`
+  const newPath = `/visit/${parentSlug}/${doc.slug}`
 
   if (doc._status === 'published') {
     payload.logger.info(`[visitDetails] Revalidating: ${newPath}`)
@@ -30,11 +30,11 @@ export const revalidatePost: CollectionAfterChangeHook<VisitDetail> = async ({
       typeof previousDoc.parent === 'object'
         ? previousDoc.parent
         : await payload.findByID({
-            collection: 'visits',
+            collection: 'visit',
             id: previousDoc.parent,
           })
 
-    const oldPath = `/visits/${prevParent?.slug}/${previousDoc.slug}`
+    const oldPath = `/visit/${prevParent?.slug}/${previousDoc.slug}`
     payload.logger.info(`[visitDetails] Revalidating old path: ${oldPath}`)
     revalidatePath(oldPath)
     revalidateTag('visitDetails-sitemap')
@@ -53,11 +53,11 @@ export const revalidateDelete: CollectionAfterDeleteHook<VisitDetail> = async ({
     typeof doc.parent === 'object'
       ? doc.parent
       : await payload.findByID({
-          collection: 'visits',
+          collection: 'visit',
           id: doc.parent,
         })
 
-  const path = `/visits/${parent?.slug}/${doc.slug}`
+  const path = `/visit/${parent?.slug}/${doc.slug}`
   payload.logger.info(`[visitDetails] Revalidating deleted path: ${path}`)
   revalidatePath(path)
   revalidateTag('visitDetails-sitemap')
