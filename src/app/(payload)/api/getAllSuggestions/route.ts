@@ -47,12 +47,12 @@ export async function GET() {
       descriptionField: 'description',
       slugField: 'slug',
     },
-    {
-      slug: 'volunteer' as CollectionSlug,
-      titleField: 'title',
-      descriptionField: 'description',
-      slugField: 'slug',
-    },
+    // {
+    //   slug: 'volunteer' as CollectionSlug,
+    //   titleField: 'title',
+    //   descriptionField: 'description',
+    //   slugField: 'slug',
+    // },
   ]
 
   const allSuggestions: {

@@ -9,7 +9,7 @@ export const SEARCH_COLLECTIONS: CollectionSlug[] = [
   'live',
   'innovate',
   'investments',
-  'volunteer',
+  // 'volunteer',
   'neighbourhood',
 ]
 

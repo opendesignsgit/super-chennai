@@ -47,7 +47,7 @@ export default async function LiveDetailPage({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, layout, content } = post
+  const { hero, layout } = post
 
   return (
     <div>
@@ -67,7 +67,7 @@ export default async function LiveDetailPage({ params: paramsPromise }: Args) {
 
       <RenderBlocks blocks={layout ?? []} />
 
-      <div>{content && <PageBody content={content} />}</div>
+      {/* <div>{content && <PageBody content={content} />}</div> */}
     </div>
   )
 }

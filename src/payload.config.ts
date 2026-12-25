@@ -2,7 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import 'dotenv/config'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
-import sharp from 'sharp' // sharp-import
+import sharp from 'sharp'
 import { defaultLexical } from 'src/fields/defaultLexical'
 import { fileURLToPath } from 'url'
 import ChennaiInvestmentsBlock from './blocks/HomePage/Investments/config'
@@ -59,17 +59,12 @@ import { EventFormFields } from './collections/RegistrationSettings/options/Even
 import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
 import { RegistrationSettings } from './collections/RegistrationSettings/RegistrationSettings'
 import InvestmentCategoriesCollection from './collections/RelationSchema/Investments/Investments'
-import SocialReelsCollection from './collections/RelationSchema/SocialReels/SocialReels'
-import VolunteerSlidesCollection from './collections/RelationSchema/Volunteer/Volunteer'
-import { SuperchennaiContests } from './collections/SuperchennaiContests'
 import { trendingChennai } from './collections/trendingChennai'
 import { trendingEventsCategories } from './collections/trendingChennai/options/TrendingCategories'
 import { TrendingLanguages } from './collections/trendingChennai/options/TrendingLangauge'
 import { trendinglocations } from './collections/trendingChennai/options/TrendingLocations'
 import { Users } from './collections/Users'
-import { VisitDetails } from './collections/VisitDetails'
 import { Visit } from './collections/Visits'
-import { Volunteer } from './collections/Volunteer'
 import { WhatsApChennai } from './collections/WhatsupChennai'
 import { WhatsAppChennaiLocations } from './collections/WhatsupChennai/Options/WhatsAppChennaiLocations'
 import { work } from './collections/Work'
@@ -128,7 +123,7 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max: 10,
+      max: 5,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 120000,
       idleTimeoutMillis: 120000,
@@ -147,13 +142,8 @@ export default buildConfig({
     Events,
     Investments,
     Live,
-    Volunteer,
     Innovate,
-    VisitDetails,
-    VolunteerSlidesCollection,
-    SocialReelsCollection,
     InvestmentCategoriesCollection,
-    // VisitCategoryCollection,
     Properties,
     BhkTypes,
     PropertyTypes,
@@ -162,7 +152,6 @@ export default buildConfig({
     ContactMessages,
     PropertyLocations,
     eventsCategories,
-    SuperchennaiContests,
     Contest,
     Organizers,
     Venues,

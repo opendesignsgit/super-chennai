@@ -348,7 +348,6 @@ export const Pages: CollectionConfig<'pages'> = {
                 BecomeAVolunteerBlock,
                 LiveDetailImageBlock,
               ],
-              // required: true,
               admin: {
                 initCollapsed: true,
               },
