@@ -24,15 +24,12 @@ export const work: CollectionConfig<'work'> = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
-  defaultPopulate: {
-    title: true,
-    slug: true,
-    categories: true,
-    meta: {
-      image: true,
-      description: true,
-    },
-  },
+
+  // defaultPopulate: {
+  //   title: true,
+  //   slug: true,
+  // },
+
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     group: '🏙️ Chennai Content',
@@ -80,49 +77,6 @@ export const work: CollectionConfig<'work'> = {
           label: 'Content',
         },
         {
-          fields: [
-            {
-              name: 'heroImage',
-              type: 'upload',
-              relationTo: 'media',
-            },
-            {
-              name: 'FeaturedImage',
-              type: 'upload',
-              relationTo: 'media',
-              admin: {
-                description: 'This image will be used as the featured image for Slides.',
-              },
-            },
-            {
-              name: 'relatedwork',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
-              },
-              hasMany: true,
-              relationTo: 'work',
-            },
-            {
-              name: 'categories',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              hasMany: true,
-              relationTo: 'categories',
-            },
-          ],
-          label: 'Meta',
-        },
-        {
           name: 'meta',
           label: 'SEO',
           fields: [
@@ -151,51 +105,8 @@ export const work: CollectionConfig<'work'> = {
       name: 'publishedAt',
       type: 'date',
       admin: {
-        date: {
-          pickerAppearance: 'dayAndTime',
-        },
         position: 'sidebar',
       },
-      hooks: {
-        beforeChange: [
-          ({ siblingData, value }) => {
-            if (siblingData._status === 'published' && !value) {
-              return new Date()
-            }
-            return value
-          },
-        ],
-      },
-    },
-    {
-      name: 'authors',
-      type: 'relationship',
-      admin: {
-        position: 'sidebar',
-      },
-      hasMany: true,
-      relationTo: 'users',
-    },
-    {
-      name: 'populatedAuthors',
-      type: 'array',
-      access: {
-        update: () => false,
-      },
-      admin: {
-        disabled: true,
-        readOnly: true,
-      },
-      fields: [
-        {
-          name: 'id',
-          type: 'text',
-        },
-        {
-          name: 'name',
-          type: 'text',
-        },
-      ],
     },
     ...slugField(),
   ],
