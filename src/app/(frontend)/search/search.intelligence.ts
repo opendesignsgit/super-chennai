@@ -15,7 +15,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   veg: ['vegetarian', 'pure-veg', 'jain', 'millet', 'sangeetha'],
   job: ['work', 'career', 'hiring', 'startup', 'it', 'office'],
   stay: ['live', 'apartment', 'neighbourhood', 'rent', 'flat'],
-  help: ['volunteer', 'ngo', 'community', 'donate'],
+  help: [ 'ngo', 'community', 'donate'],
   invest: ['investments', 'business', 'startup', 'funding', 'economy'],
 }
 
