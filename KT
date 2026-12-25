@@ -1,3 +1,10 @@
+if exist .next\types rmdir /s /q .next\types && npx next typegen
+
+
+rmdir /s /q .next && npx next dev --turbopack
+
+
+
 npx tsx scripts\seed-nageswara-park.ts
 
 npx tsx scripts/seed-nageswara-park.ts
@@ -612,3 +619,13 @@ ALTER TABLE "_tvc_2026_v" DROP CONSTRAINT IF EXISTS "_tvc_2026_v_parent_id_fk";
 ALTER TABLE "_infra_boom_2026_v" DROP CONSTRAINT IF EXISTS "_infra_boom_2026_v_parent_id_fk";
 
 COMMIT; 
+
+
+
+
+
+
+IGARTION INSTRUCTION 
+
+INSERT INTO "payload_migrations" ("name", "batch", "updated_at", "created_at")
+VALUES ('20261225_132400_baseline_existing_schema', 1, NOW(), NOW());
