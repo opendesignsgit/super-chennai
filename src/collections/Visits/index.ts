@@ -14,7 +14,7 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
-import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
+import { SHARED_LAYOUT_BLOCKS, VISIT_LAYOUT_BLOCKS } from '@/blocks/registry'
 
 export const Visit: CollectionConfig<'visit'> = {
   slug: 'visit',
@@ -70,7 +70,7 @@ export const Visit: CollectionConfig<'visit'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: SHARED_LAYOUT_BLOCKS,
+              blocks: VISIT_LAYOUT_BLOCKS,
               admin: { initCollapsed: true },
             },
           ],

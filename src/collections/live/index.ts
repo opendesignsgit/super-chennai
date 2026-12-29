@@ -8,7 +8,7 @@ import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
 
-import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
+import { LIVE_LAYOUT_BLOCKS, SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -69,7 +69,7 @@ export const Live: CollectionConfig<'live'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: SHARED_LAYOUT_BLOCKS,
+              blocks: LIVE_LAYOUT_BLOCKS,
               admin: { initCollapsed: true },
             },
           ],

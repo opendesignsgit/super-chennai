@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { INNOVATE_LAYOUT_BLOCKS } from '@/blocks/registry'
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -14,12 +15,6 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
-import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
-
-const EXCLUDED_BLOCK_SLUGS = new Set<string>([
-  'conclaveFivePillarsBlock',
-  'conclave_five_pillars_block',
-])
 
 export const Innovate: CollectionConfig<'innovate'> = {
   slug: 'innovate',
@@ -72,12 +67,12 @@ export const Innovate: CollectionConfig<'innovate'> = {
         },
         {
           fields: [
-            // {
-            //   name: 'layout',
-            //   type: 'blocks',
-            //   blocks: SHARED_LAYOUT_BLOCKS.filter((block) => !EXCLUDED_BLOCK_SLUGS.has(block.slug)),
-            //   admin: { initCollapsed: true },
-            // },
+            {
+              name: 'layout',
+              type: 'blocks',
+              blocks: INNOVATE_LAYOUT_BLOCKS,
+              admin: { initCollapsed: true },
+            },
           ],
           label: 'Content',
         },
