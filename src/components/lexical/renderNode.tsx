@@ -1,12 +1,4 @@
 import { renderText } from './renderText'
-
-import AwardsBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/AwardsBlock/Component'
-import IconOfMonthDetails from '@/app/(frontend)/icon-of-the-month/blocks/EventsDetails/Component'
-import FeatureListBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/FeatureListBlock/Component'
-import GallerySliderComponent from '@/app/(frontend)/icon-of-the-month/blocks/GallerySliderBlock/Component'
-import InspiresBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/InspiresBlock/Component'
-import IntroTextLisingPage from '@/app/(frontend)/icon-of-the-month/blocks/IntroSection/Component'
-import NaturalsBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/NaturalsSection/Component'
 import EventQuickDetailsComponent from '@/blocks/EventQuickDetails/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { ContentZoneCarousel } from '@/blocks/HomePage/ContentZoneCarousel/Component'
@@ -129,6 +121,7 @@ import ModalFormPopupComponent from '@/blocks/InnerPage/SharedBlocks/ModalFormPo
 import VisitDetailSectionsComponent from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/component'
 import BecomeVolunteerAltComponent from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/component'
 import InvestChennaiReasonsAltComponent from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/component'
+import ChennaiMapModalComponent from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -468,6 +461,10 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
 
       if (blockType === 'invReasons') {
         return <InvestChennaiReasonsAltComponent key={idx} {...node.fields} />
+      }
+
+      if (blockType === 'chennaiMapModal') {
+        return <ChennaiMapModalComponent key={idx} {...node.fields} />
       }
 
       // if (blockType === 'MargazhiEventsBlock') {

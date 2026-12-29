@@ -137,6 +137,7 @@ import { ModalFormPopupBlock } from '@/blocks/InnerPage/SharedBlocks/ModalFormPo
 import { VisitDetailSectionsBlock } from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/config'
 import { BecomeVolunteerAltBlock } from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/config'
 import { InvestChennaiReasonsAltBlock } from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/config'
+import { ChennaiMapModalBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/config'
 // import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
 // import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
 
@@ -207,26 +208,19 @@ export const Pages: CollectionConfig<'pages'> = {
                 VisitCategory,
                 HotelsInChennaiBlock,
                 volunteerBecameListBlock,
-                // REUSABLE BLOCK
-                // RESUSABLE BLOCK NEW #####################
                 mainPageBannerBlock,
                 IntroTextBlock,
-
                 Infography,
                 TwoColumnFeatureBlock,
                 Utilities,
                 ContentZoneCarousel,
-                // SpotlightGallery,
-                // AllEvents,
                 liveIntrorSection,
                 ChennaiLifeEssentialSection,
                 investmentCategoryListBlock,
-                // innovateSlider,
                 TextHoverImageSection,
                 // TRENDINGCHENNAI@#########
                 TrendingChennaiSlider,
                 SecondSectionBlock,
-
                 CricketScoreBlock,
                 // Conclave Pages
                 ConclaveSuperChennaiBlock,
@@ -252,8 +246,6 @@ export const Pages: CollectionConfig<'pages'> = {
                 AboutFoundationsBlock,
                 AboutNammaChennaiBlock,
                 AboutWhyChennaiBlock,
-                // About Page
-                // InvestPages,
                 InvestPageBorderSection,
                 InvestPageTabBlock,
                 InvestPageSliderBlock,
@@ -284,6 +276,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 VisitDetailSectionsBlock,
                 BecomeVolunteerAltBlock,
                 InvestChennaiReasonsAltBlock,
+                ChennaiMapModalBlock,
                 ChennaiLivingSectionBlock,
                 ThingsToDoBlock,
                 ChennaiNeighbourhoodBlock,
@@ -347,6 +340,21 @@ export const Pages: CollectionConfig<'pages'> = {
                 LetsTalkChennaiBlock,
                 BecomeAVolunteerBlock,
                 LiveDetailImageBlock,
+
+                // ##############            // ICON OF THE MMONTH BLOCKS ###########
+
+                // Banner,
+                // Code,
+                // MediaBlock,
+                // introTextBlock,
+                // DetailsBlock,
+                // AwardsBlock,
+                // InspiresBlock,
+                // socialReelSlider,
+                // BecameAVolunteerBlock,
+                // FeatureListBlock,
+                // NaturalsBlock,
+                // IconofMonthGallerySliderBlock,
               ],
               admin: {
                 initCollapsed: true,
@@ -455,6 +463,8 @@ export const Pages: CollectionConfig<'pages'> = {
                         BecomeVolunteerAltBlock,
 
                         InvestChennaiReasonsAltBlock,
+
+                        ChennaiMapModalBlock,
                         ChennaiLivingSectionBlock,
                         ThingsToDoBlock,
                         ChennaiNeighbourhoodBlock,
@@ -522,8 +532,6 @@ export const Pages: CollectionConfig<'pages'> = {
                         LetsTalkChennaiBlock,
                         BecomeAVolunteerBlock,
                         LiveDetailImageBlock,
-
-                        // contest-sections
                       ],
                     }),
                     FixedToolbarFeature(),

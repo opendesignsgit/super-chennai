@@ -25,10 +25,10 @@ export const work: CollectionConfig<'work'> = {
     update: authenticated,
   },
 
-  // defaultPopulate: {
-  //   title: true,
-  //   slug: true,
-  // },
+  defaultPopulate: {
+    title: true,
+    slug: true,
+  },
 
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
