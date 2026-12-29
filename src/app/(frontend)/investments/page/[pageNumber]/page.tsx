@@ -49,7 +49,6 @@ export default async function Page({ params: paramsPromise }: Args) {
         />
       </div>
 
-      {/* <CollectionArchive investments={investments.docs} /> */}
 
       <div className="container">
         {investments?.page && investments?.totalPages > 1 && (

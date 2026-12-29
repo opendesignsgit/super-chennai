@@ -18,7 +18,7 @@ export const PostHero: React.FC<{
 
   const [parentCrumb, setParentCrumb] = useState<{ name: string; href: string } | null>(null)
   const ignoredSegments = [
-    'visits',
+    'visit',
     'place',
     'live',
     'investments',

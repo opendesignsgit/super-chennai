@@ -3,13 +3,13 @@ import { CollectionSlug } from 'payload'
 export const SEARCH_COLLECTIONS: CollectionSlug[] = [
   'pages',
   'posts',
-  'visits',
+  'visit',
   'work',
   'events',
   'live',
   'innovate',
   'investments',
-  'volunteer',
+  // 'volunteer',
   'neighbourhood',
 ]
 

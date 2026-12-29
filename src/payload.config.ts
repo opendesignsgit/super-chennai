@@ -2,7 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import 'dotenv/config'
 import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
-import sharp from 'sharp' // sharp-import
+import sharp from 'sharp'
 import { defaultLexical } from 'src/fields/defaultLexical'
 import { fileURLToPath } from 'url'
 import ChennaiInvestmentsBlock from './blocks/HomePage/Investments/config'
@@ -33,9 +33,6 @@ import { GoluLandingPage } from './collections/GoluContest/GoluLandingPage'
 import { GoluSubmissions } from './collections/GoluContest/GoluSubmissions'
 import { GoluUsers } from './collections/GoluContest/GoluUsers'
 import { Participants } from './collections/GoluContest/Participants'
-import { IconOfMonth } from './collections/IconOfTheMonth'
-import { IconOfMonthPage } from './collections/IconOfTheMonth/Options/CollectionPageData'
-import { IconMonthCategories } from './collections/IconOfTheMonth/Options/icon-month-categories'
 import { Innovate } from './collections/Innovate'
 import { Investments } from './collections/Investments'
 import { Live } from './collections/live'
@@ -54,35 +51,30 @@ import { BhkTypes } from './collections/Properties/options/BhkTypes'
 import { Locations } from './collections/Properties/options/Locations'
 import { PropertyLocations } from './collections/Properties/options/propertyLocation'
 import { PropertyTypes } from './collections/Properties/options/PropertyTypes'
+import { EventRegistrationSubmissions } from './collections/RegistrationSettings/EventRegistrationSubmissions'
 import { EventFormFields } from './collections/RegistrationSettings/options/EventFormFields'
+import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
 import { RegistrationSettings } from './collections/RegistrationSettings/RegistrationSettings'
 import InvestmentCategoriesCollection from './collections/RelationSchema/Investments/Investments'
-import VisitCategoryCollection from './collections/RelationSchema/main-pages/visit-page/visit-catogory/schema'
-import SocialReelsCollection from './collections/RelationSchema/SocialReels/SocialReels'
-import VolunteerSlidesCollection from './collections/RelationSchema/Volunteer/Volunteer'
-import { SuperchennaiContests } from './collections/SuperchennaiContests'
 import { trendingChennai } from './collections/trendingChennai'
 import { trendingEventsCategories } from './collections/trendingChennai/options/TrendingCategories'
 import { TrendingLanguages } from './collections/trendingChennai/options/TrendingLangauge'
 import { trendinglocations } from './collections/trendingChennai/options/TrendingLocations'
 import { Users } from './collections/Users'
-import { VisitDetails } from './collections/VisitDetails'
-import { Visits } from './collections/Visits'
-import { Volunteer } from './collections/Volunteer'
+import { Visit } from './collections/Visits'
 import { WhatsApChennai } from './collections/WhatsupChennai'
 import { WhatsAppChennaiLocations } from './collections/WhatsupChennai/Options/WhatsAppChennaiLocations'
 import { work } from './collections/Work'
+import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
+import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
+import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
+import { seedSearchIndexEndpoint } from './endpoints/seed/seedSearchIndex'
 import { verifyOTP } from './endpoints/verifyOTP'
 import Footer from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
-import { EventRegistrationSubmissions } from './collections/RegistrationSettings/EventRegistrationSubmissions'
-import { RegistrationDashboardCollection } from './collections/RegistrationSettings/RegistrationDashboardCollection'
-import { seedCuisineBlockEndpoint } from './endpoints/seed/helthCare'
-import { seedRestaurantsBlockEndpoint } from './endpoints/seed/seedRestaurantsBlock'
-import { seedFooterTopLinksEndpoint } from './endpoints/seed/seedFooterTopLinks'
-import { seedSearchIndexEndpoint } from './endpoints/seed/seedSearchIndex'
+import { Invest } from './collections/Invest/Index'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -131,10 +123,10 @@ export default buildConfig({
     pool: {
       max: 10,
       connectionString: process.env.DATABASE_URI,
-      connectionTimeoutMillis: 120000,
-      idleTimeoutMillis: 120000,
+      connectionTimeoutMillis: 300000,
+      idleTimeoutMillis: 300000,
     },
-    push: false,
+    // push: false,
   }),
 
   collections: [
@@ -143,18 +135,14 @@ export default buildConfig({
     Media,
     Categories,
     Users,
-    Visits,
-    work,
     Events,
     Investments,
     Live,
-    Volunteer,
     Innovate,
-    VisitDetails,
-    VolunteerSlidesCollection,
-    SocialReelsCollection,
+    Visit,
+    work,
+    Invest,
     InvestmentCategoriesCollection,
-    VisitCategoryCollection,
     Properties,
     BhkTypes,
     PropertyTypes,
@@ -163,8 +151,6 @@ export default buildConfig({
     ContactMessages,
     PropertyLocations,
     eventsCategories,
-    SuperchennaiContests,
-
     Contest,
     Organizers,
     Venues,
@@ -176,17 +162,11 @@ export default buildConfig({
     ArticleLocations,
     ArticleCategory,
     Languages,
-
-    //########## NEIGHBOURHOODS ##############
-
     Neighbourhood,
     NeighbourhoodCategories,
     NeighbourhoodSubCategories,
     NeighbourhoodTags,
     ChennaiNeighbourhoodlocations,
-
-    // ######### TRENDING CHENNAI #############
-
     trendingChennai,
     trendinglocations,
     trendingEventsCategories,
@@ -195,17 +175,10 @@ export default buildConfig({
     IPLCategories,
     IplLocations,
     IPLLanguages,
-
-    //####### ICON OFTHE MONTH ##################
-
-    IconOfMonth,
-    IconMonthCategories,
-
+    // IconOfMonth,
+    // IconMonthCategories,
     WhatsApChennai,
     WhatsAppChennaiLocations,
-
-    //############## GLOU CONTEST#################
-
     GoluSubmissions,
     GoluUsers,
     Participants,
@@ -245,15 +218,7 @@ export default buildConfig({
     'http://localhost:3000',
     getServerSideURL(),
   ].filter(Boolean),
-  globals: [
-    Header,
-    Footer,
-    IconOfMonthPage,
-    ArticlesLandingPage,
-    Settings,
-    ContestSettings,
-    GoluLandingPage,
-  ],
+  globals: [Header, Footer, ArticlesLandingPage, Settings, ContestSettings, GoluLandingPage],
   blocks: [ChennaiInvestmentsBlock],
   plugins: [...plugins],
   secret: process.env.PAYLOAD_SECRET,

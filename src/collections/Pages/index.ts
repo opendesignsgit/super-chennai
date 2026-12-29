@@ -208,26 +208,19 @@ export const Pages: CollectionConfig<'pages'> = {
                 VisitCategory,
                 HotelsInChennaiBlock,
                 volunteerBecameListBlock,
-                // REUSABLE BLOCK
-                // RESUSABLE BLOCK NEW #####################
                 mainPageBannerBlock,
                 IntroTextBlock,
-
                 Infography,
                 TwoColumnFeatureBlock,
                 Utilities,
                 ContentZoneCarousel,
-                // SpotlightGallery,
-                // AllEvents,
                 liveIntrorSection,
                 ChennaiLifeEssentialSection,
                 investmentCategoryListBlock,
-                // innovateSlider,
                 TextHoverImageSection,
                 // TRENDINGCHENNAI@#########
                 TrendingChennaiSlider,
                 SecondSectionBlock,
-
                 CricketScoreBlock,
                 // Conclave Pages
                 ConclaveSuperChennaiBlock,
@@ -253,8 +246,6 @@ export const Pages: CollectionConfig<'pages'> = {
                 AboutFoundationsBlock,
                 AboutNammaChennaiBlock,
                 AboutWhyChennaiBlock,
-                // About Page
-                // InvestPages,
                 InvestPageBorderSection,
                 InvestPageTabBlock,
                 InvestPageSliderBlock,
@@ -349,8 +340,22 @@ export const Pages: CollectionConfig<'pages'> = {
                 LetsTalkChennaiBlock,
                 BecomeAVolunteerBlock,
                 LiveDetailImageBlock,
+
+                // ##############            // ICON OF THE MMONTH BLOCKS ###########
+
+                // Banner,
+                // Code,
+                // MediaBlock,
+                // introTextBlock,
+                // DetailsBlock,
+                // AwardsBlock,
+                // InspiresBlock,
+                // socialReelSlider,
+                // BecameAVolunteerBlock,
+                // FeatureListBlock,
+                // NaturalsBlock,
+                // IconofMonthGallerySliderBlock,
               ],
-              // required: true,
               admin: {
                 initCollapsed: true,
               },
@@ -527,8 +532,6 @@ export const Pages: CollectionConfig<'pages'> = {
                         LetsTalkChennaiBlock,
                         BecomeAVolunteerBlock,
                         LiveDetailImageBlock,
-
-                        // contest-sections
                       ],
                     }),
                     FixedToolbarFeature(),

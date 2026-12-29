@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
-  if (pathname.startsWith('/visits/') && !pathname.startsWith('/pages/')) {
+  if (pathname.startsWith('/visit/') && !pathname.startsWith('/pages/')) {
     const url = request.nextUrl.clone()
     url.pathname = `/pages${pathname}`
     return NextResponse.redirect(url)

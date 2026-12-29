@@ -24,7 +24,7 @@ export async function GET() {
       slugField: 'slug',
     },
     {
-      slug: 'visits' as CollectionSlug,
+      slug: 'visit' as CollectionSlug,
       titleField: 'title',
       descriptionField: 'description',
       slugField: 'slug',
@@ -47,12 +47,12 @@ export async function GET() {
       descriptionField: 'description',
       slugField: 'slug',
     },
-    {
-      slug: 'volunteer' as CollectionSlug,
-      titleField: 'title',
-      descriptionField: 'description',
-      slugField: 'slug',
-    },
+    // {
+    //   slug: 'volunteer' as CollectionSlug,
+    //   titleField: 'title',
+    //   descriptionField: 'description',
+    //   slugField: 'slug',
+    // },
   ]
 
   const allSuggestions: {

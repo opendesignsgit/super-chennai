@@ -48,7 +48,7 @@ export default function InfographySection({ heading, headingSpan, description, f
   const getLink = (item: FoodItem) => {
     if (item.customLink) return item.customLink
 
-    const basePath = item.page?.slug ? `/visits/${item.page.slug}` : ''
+    const basePath = item.page?.slug ? `/visit/${item.page.slug}` : ''
     const anchor = item.foodSectionTitle ? `#${item.foodSectionTitle.replace(/\s+/g, '')}` : ''
 
     return basePath + anchor

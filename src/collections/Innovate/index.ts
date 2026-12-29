@@ -1,21 +1,5 @@
-import {
-  BlocksFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  HorizontalRuleFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
-// import { populateAuthors } from './hooks/populateAuthors'
-// import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
-
-import { slugField } from 'src/fields/slug'
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -23,14 +7,20 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
-
-import { socialReelSlider } from 'src/blocks/HomePage/SocialChennai/config'
-import ExploreMoreChennaiBlock from 'src/blocks/InnerPage/SharedBlocks/Explore/config'
-import featureSectionListLayoutBlock from 'src/blocks/InnerPage/SharedBlocks/featureSectionListLayout/config'
-import introTextBlock from 'src/blocks/InnerPage/SharedBlocks/IntroText/config'
-import BecameAVolunteerBlock from '@/blocks/HomePage/Volunteer/config'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { slugField } from 'src/fields/slug'
+import { hero } from 'src/heros/config'
+import { authenticated } from '../../access/authenticated'
+import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
+import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
+
+const EXCLUDED_BLOCK_SLUGS = new Set<string>([
+  'conclaveFivePillarsBlock',
+  'conclave_five_pillars_block',
+])
+
 export const Innovate: CollectionConfig<'innovate'> = {
   slug: 'innovate',
   access: {
@@ -40,18 +30,14 @@ export const Innovate: CollectionConfig<'innovate'> = {
     update: authenticated,
   },
 
-  defaultPopulate: {
-    title: true,
-    slug: true,
-    categories: true,
-    meta: {
-      image: true,
-      description: true,
-    },
-  },
+  // defaultPopulate: {
+  //   title: true,
+  //   slug: true,
+  // },
+
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
-       group: '🏙️ Chennai Content',
+    group: '🏙️ Chennai Content',
     livePreview: {
       url: ({ data, req }) => {
         const path = generatePreviewPath({
@@ -81,116 +67,19 @@ export const Innovate: CollectionConfig<'innovate'> = {
       type: 'tabs',
       tabs: [
         {
+          fields: [hero],
+          label: 'Hero',
+        },
+        {
           fields: [
-            //####################### BANNER CONTENT  ############################################
-            {
-              name: 'heroImage',
-              type: 'upload',
-              relationTo: 'media',
-            },
-            {
-              name: 'FeaturedImage',
-              type: 'upload',
-              relationTo: 'media',
-              admin: {
-                description: 'This image will be used as the featured image for Slides.',
-              },
-            },
-            {
-              name: 'content',
-              type: 'richText',
-              editor: lexicalEditor({
-                features: ({ rootFeatures }) => {
-                  return [
-                    ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({
-                      blocks: [
-                        ExploreMoreChennaiBlock,
-                        socialReelSlider,
-                        featureSectionListLayoutBlock,
-                        introTextBlock,
-                        BecameAVolunteerBlock,
-                      ],
-                    }),
-                    FixedToolbarFeature(),
-                    InlineToolbarFeature(),
-                    HorizontalRuleFeature(),
-                  ]
-                },
-              }),
-              label: false,
-              required: true,
-            },
+            // {
+            //   name: 'layout',
+            //   type: 'blocks',
+            //   blocks: SHARED_LAYOUT_BLOCKS.filter((block) => !EXCLUDED_BLOCK_SLUGS.has(block.slug)),
+            //   admin: { initCollapsed: true },
+            // },
           ],
           label: 'Content',
-        },
-
-        // ###########  FILED CONTENT  FOR INNOVATE #########################
-        {
-          label: 'Inovations',
-          admin: {
-            description:
-              'This section is used in the Innovate main page as a tabbed slider. Add key innovations to highlight Chennai’s advancements across sectors.',
-          },
-
-          fields: [
-            {
-              name: 'innovationTitle',
-              label: 'Innovation Title',
-              type: 'text',
-              required: true,
-              // maxLength: 200,
-              admin: {
-                description: 'Maximum 200 characters allowed',
-              },
-            },
-            {
-              name: 'innovationDescription',
-              label: 'Innovation Description',
-              type: 'textarea',
-              // maxLength: 800,
-              admin: {
-                description: 'Maximum 800 characters allowed',
-              },
-            },
-            {
-              name: 'innovationImage',
-              label: 'iInovation Image',
-              type: 'upload',
-              relationTo: 'media',
-            },
-          ],
-        },
-        {
-          fields: [
-            {
-              name: 'relatedinnovate',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
-              },
-              hasMany: true,
-              relationTo: 'innovate',
-            },
-            {
-              name: 'categories',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              hasMany: true,
-              relationTo: 'categories',
-            },
-          ],
-          label: 'Meta',
         },
         {
           name: 'meta',
@@ -207,74 +96,22 @@ export const Innovate: CollectionConfig<'innovate'> = {
             MetaImageField({
               relationTo: 'media',
             }),
-
             MetaDescriptionField({}),
             PreviewField({
-              // if the `generateUrl` function is configured
               hasGenerateFn: true,
-
-              // field paths to match the target field for data
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',
             }),
           ],
         },
-
-        // SUBPAGE SCHAME #########
       ],
     },
     {
       name: 'publishedAt',
       type: 'date',
       admin: {
-        date: {
-          pickerAppearance: 'dayAndTime',
-        },
         position: 'sidebar',
       },
-      hooks: {
-        beforeChange: [
-          ({ siblingData, value }) => {
-            if (siblingData._status === 'published' && !value) {
-              return new Date()
-            }
-            return value
-          },
-        ],
-      },
-    },
-    {
-      name: 'authors',
-      type: 'relationship',
-      admin: {
-        position: 'sidebar',
-      },
-      hasMany: true,
-      relationTo: 'users',
-    },
-    // This field is only used to populate the user data via the `populateAuthors` hook
-    // This is because the `user` collection has access control locked to protect user privacy
-    // GraphQL will also not return mutated user data that differs from the underlying schema
-    {
-      name: 'populatedAuthors',
-      type: 'array',
-      access: {
-        update: () => false,
-      },
-      admin: {
-        disabled: true,
-        readOnly: true,
-      },
-      fields: [
-        {
-          name: 'id',
-          type: 'text',
-        },
-        {
-          name: 'name',
-          type: 'text',
-        },
-      ],
     },
     ...slugField(),
   ],
@@ -286,7 +123,7 @@ export const Innovate: CollectionConfig<'innovate'> = {
   versions: {
     drafts: {
       autosave: {
-        interval: 100, // We set this interval for optimal live preview
+        interval: 100,
       },
       schedulePublish: true,
     },

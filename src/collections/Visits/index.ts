@@ -1,21 +1,5 @@
-import {
-  BlocksFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  HorizontalRuleFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
-import { populateAuthors } from './hooks/populateAuthors'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
-
-import { slugField } from 'src/fields/slug'
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -23,16 +7,17 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
+import { slugField } from 'src/fields/slug'
+import { hero } from 'src/heros/config'
+import { authenticated } from '../../access/authenticated'
+import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { populateAuthors } from './hooks/populateAuthors'
+import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
 
-import { socialReelSlider } from 'src/blocks/HomePage/SocialChennai/config'
-import ExploreMoreChennaiBlock from 'src/blocks/InnerPage/SharedBlocks/Explore/config'
-import introTextBlock from 'src/blocks/InnerPage/SharedBlocks/IntroText/config'
-import ZigZagContentBlock from 'src/blocks/InnerPage/SharedBlocks/ZigZagContent/config'
-import featureSectionSplitLayoutBlock from 'src/blocks/InnerPage/SharedBlocks/featureSectionSplitLayout/config'
-import StickyImageScroll from '@/blocks/InnerPage/SharedBlocks/StickyImageScroll/config'
-import BecameAVolunteerBlock from '@/blocks/HomePage/Volunteer/config'
-export const Visits: CollectionConfig<'visits'> = {
-  slug: 'visits',
+export const Visit: CollectionConfig<'visit'> = {
+  slug: 'visit',
   access: {
     create: authenticated,
     delete: authenticated,
@@ -40,23 +25,19 @@ export const Visits: CollectionConfig<'visits'> = {
     update: authenticated,
   },
 
-  defaultPopulate: {
-    title: true,
-    slug: true,
-    categories: true,
-    meta: {
-      image: true,
-      description: true,
-    },
-  },
+  // defaultPopulate: {
+  //   title: true,
+  //   slug: true,
+  // },
+
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
-       group: '🏙️ Chennai Content',
+    group: '🌐 Home Builder ',
     livePreview: {
       url: ({ data, req }) => {
         const path = generatePreviewPath({
           slug: typeof data?.slug === 'string' ? data.slug : '',
-          collection: 'visits',
+          collection: 'visit',
           req,
         })
 
@@ -66,7 +47,7 @@ export const Visits: CollectionConfig<'visits'> = {
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: typeof data?.slug === 'string' ? data.slug : '',
-        collection: 'visits',
+        collection: 'visit',
         req,
       }),
     useAsTitle: 'title',
@@ -81,81 +62,19 @@ export const Visits: CollectionConfig<'visits'> = {
       type: 'tabs',
       tabs: [
         {
-          fields: [
-            //####################### BANNER CONTENT  ############################################
-            {
-              name: 'heroImage',
-              type: 'upload',
-              relationTo: 'media',
-            },
-            {
-              name: 'FeaturedImage',
-              type: 'upload',
-              relationTo: 'media',
-              admin: {
-                description: 'This image will be used as the featured image for Slides.',
-              },
-            },
-            {
-              name: 'content',
-              type: 'richText',
-              editor: lexicalEditor({
-                features: ({ rootFeatures }) => {
-                  return [
-                    ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({
-                      blocks: [
-                        ZigZagContentBlock,
-                        ExploreMoreChennaiBlock,
-                        introTextBlock,
-                        featureSectionSplitLayoutBlock,
-                        StickyImageScroll,
-                        BecameAVolunteerBlock,
-                        socialReelSlider,
-                      ],
-                    }),
-                    FixedToolbarFeature(),
-                    InlineToolbarFeature(),
-                    HorizontalRuleFeature(),
-                  ]
-                },
-              }),
-              label: false,
-              required: true,
-            },
-          ],
-          label: 'Content',
+          fields: [hero],
+          label: 'Hero',
         },
         {
           fields: [
             {
-              name: 'relatedvisits',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
-              },
-              hasMany: true,
-              relationTo: 'visits',
-            },
-            {
-              name: 'categories',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              hasMany: true,
-              relationTo: 'categories',
+              name: 'layout',
+              type: 'blocks',
+              blocks: SHARED_LAYOUT_BLOCKS,
+              admin: { initCollapsed: true },
             },
           ],
-          label: 'Meta',
+          label: 'Content',
         },
         {
           name: 'meta',
@@ -172,13 +91,9 @@ export const Visits: CollectionConfig<'visits'> = {
             MetaImageField({
               relationTo: 'media',
             }),
-
             MetaDescriptionField({}),
             PreviewField({
-              // if the `generateUrl` function is configured
               hasGenerateFn: true,
-
-              // field paths to match the target field for data
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',
             }),
@@ -186,72 +101,14 @@ export const Visits: CollectionConfig<'visits'> = {
         },
       ],
     },
-
     {
       name: 'publishedAt',
       type: 'date',
       admin: {
-        date: {
-          pickerAppearance: 'dayAndTime',
-        },
         position: 'sidebar',
       },
-      hooks: {
-        beforeChange: [
-          ({ siblingData, value }) => {
-            if (siblingData._status === 'published' && !value) {
-              return new Date()
-            }
-            return value
-          },
-        ],
-      },
-    },
-
-    {
-      name: 'authors',
-      type: 'relationship',
-      admin: {
-        position: 'sidebar',
-      },
-      hasMany: true,
-      relationTo: 'users',
-    },
-    // This field is only used to populate the user data via the `populateAuthors` hook
-    // This is because the `user` collection has access control locked to protect user privacy
-    // GraphQL will also not return mutated user data that differs from the underlying schema
-    {
-      name: 'populatedAuthors',
-      type: 'array',
-      access: {
-        update: () => false,
-      },
-      admin: {
-        disabled: true,
-        readOnly: true,
-      },
-      fields: [
-        {
-          name: 'id',
-          type: 'text',
-        },
-        {
-          name: 'name',
-          type: 'text',
-        },
-      ],
     },
     ...slugField(),
-
-    // {
-    //   name: 'subpages',
-    //   type: 'relationship',
-    //   relationTo: 'visitDetails',
-    //   admin: {
-    //     position: 'sidebar',
-    //     description: 'Select subpages for this visit. Accessible at /visits/[slug]/[subpageSlug]',
-    //   },
-    // },
   ],
   hooks: {
     afterChange: [revalidatePost],

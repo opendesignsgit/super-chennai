@@ -128,7 +128,7 @@ export default function SpotlightGallerySection({ heading, description, link, it
                     const isHidden = index >= items.length - 0
 
                     const href =
-                      item.customLink || (item.page?.slug ? `/visits/${item.page.slug}` : null)
+                      item.customLink || (item.page?.slug ? `/visit/${item.page.slug}` : null)
 
                     const cardContent = (
                       <div

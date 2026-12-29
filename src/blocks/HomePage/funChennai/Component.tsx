@@ -59,7 +59,7 @@ export const FunChennaiBlockServer: React.FC<Props> = ({ heading, subheading, ca
     if (card.customLink) {
       return card.customLink.startsWith('http') ? card.customLink : `${card.customLink}`
     } else if (card.page?.slug) {
-      return `/visits/${card.page.slug}`
+      return `/visit/${card.page.slug}`
     }
     return null
   }

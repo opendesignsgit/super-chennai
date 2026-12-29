@@ -44,7 +44,7 @@ export const ExploreBlockServer: React.FC<Props> = ({ heading, description, card
     const imageUrl =
       typeof card.image === 'object' && card.image?.url ? card.image.url : '/images/placeholder.png'
 
-    const href = card.customLink || (card.page?.slug ? `/visits/${card.page.slug}` : null)
+    const href = card.customLink || (card.page?.slug ? `/visit/${card.page.slug}` : null)
 
     const content = (
       <div className="exploreSectionFlex p-4" key={index}>

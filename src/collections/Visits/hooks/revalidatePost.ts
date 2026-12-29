@@ -11,22 +11,22 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
 }) => {
   if (!context.disableRevalidate) {
     if (doc._status === 'published') {
-      const path = `/visits/${doc.slug}`
+      const path = `/visit/${doc.slug}`
 
       payload.logger.info(`Revalidating post at path: ${path}`)
 
       revalidatePath(path)
-      revalidateTag('visits-sitemap')
+      revalidateTag('visit-sitemap')
     }
 
     // If the post was previously published, we need to revalidate the old path
     if (previousDoc._status === 'published' && doc._status !== 'published') {
-      const oldPath = `/visits/${previousDoc.slug}`
+      const oldPath = `/visit/${previousDoc.slug}`
 
       payload.logger.info(`Revalidating old post at path: ${oldPath}`)
 
       revalidatePath(oldPath)
-      revalidateTag('visits-sitemap')
+      revalidateTag('visit-sitemap')
     }
   }
   return doc
@@ -34,10 +34,10 @@ export const revalidatePost: CollectionAfterChangeHook<Post> = ({
 
 export const revalidateDelete: CollectionAfterDeleteHook<Post> = ({ doc, req: { context } }) => {
   if (!context.disableRevalidate) {
-    const path = `/visits/${doc?.slug}`
+    const path = `/visit/${doc?.slug}`
 
     revalidatePath(path)
-    revalidateTag('visits-sitemap')
+    revalidateTag('visit-sitemap')
   }
 
   return doc

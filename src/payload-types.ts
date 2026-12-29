@@ -85,18 +85,14 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
-    visits: Visit;
-    work: Work;
     events: Event;
     investments: Investment;
     live: Live;
-    volunteer: Volunteer;
     innovate: Innovate;
-    visitDetails: VisitDetail;
-    volunteerSlides: VolunteerSlide;
-    'social-reels': SocialReel;
+    visit: Visit;
+    work: Work;
+    invest: Invest;
     'investment-categories': InvestmentCategory;
-    visitGroups: VisitGroup;
     properties: Property;
     bhkTypes: BhkType;
     propertyTypes: PropertyType;
@@ -105,7 +101,6 @@ export interface Config {
     contactMessages: ContactMessage;
     propertylocations: Propertylocation;
     eventsCategories: EventsCategory;
-    superchennaiContests: SuperchennaiContest;
     contest: Contest;
     organizers: Organizer;
     venues: Venue;
@@ -130,8 +125,6 @@ export interface Config {
     iplCategories: IplCategory;
     iplLocations: IplLocation;
     iplLanguages: IplLanguage;
-    iconOfMonth: IconOfMonth;
-    'icon-month-categories': IconMonthCategory;
     'whats-ap-chennai': WhatsApChennai;
     'whatsapp-chennai-locations': WhatsappChennaiLocation;
     'golu-submissions': GoluSubmission;
@@ -159,18 +152,14 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
-    visits: VisitsSelect<false> | VisitsSelect<true>;
-    work: WorkSelect<false> | WorkSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     investments: InvestmentsSelect<false> | InvestmentsSelect<true>;
     live: LiveSelect<false> | LiveSelect<true>;
-    volunteer: VolunteerSelect<false> | VolunteerSelect<true>;
     innovate: InnovateSelect<false> | InnovateSelect<true>;
-    visitDetails: VisitDetailsSelect<false> | VisitDetailsSelect<true>;
-    volunteerSlides: VolunteerSlidesSelect<false> | VolunteerSlidesSelect<true>;
-    'social-reels': SocialReelsSelect<false> | SocialReelsSelect<true>;
+    visit: VisitSelect<false> | VisitSelect<true>;
+    work: WorkSelect<false> | WorkSelect<true>;
+    invest: InvestSelect<false> | InvestSelect<true>;
     'investment-categories': InvestmentCategoriesSelect<false> | InvestmentCategoriesSelect<true>;
-    visitGroups: VisitGroupsSelect<false> | VisitGroupsSelect<true>;
     properties: PropertiesSelect<false> | PropertiesSelect<true>;
     bhkTypes: BhkTypesSelect<false> | BhkTypesSelect<true>;
     propertyTypes: PropertyTypesSelect<false> | PropertyTypesSelect<true>;
@@ -179,7 +168,6 @@ export interface Config {
     contactMessages: ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     propertylocations: PropertylocationsSelect<false> | PropertylocationsSelect<true>;
     eventsCategories: EventsCategoriesSelect<false> | EventsCategoriesSelect<true>;
-    superchennaiContests: SuperchennaiContestsSelect<false> | SuperchennaiContestsSelect<true>;
     contest: ContestSelect<false> | ContestSelect<true>;
     organizers: OrganizersSelect<false> | OrganizersSelect<true>;
     venues: VenuesSelect<false> | VenuesSelect<true>;
@@ -204,8 +192,6 @@ export interface Config {
     iplCategories: IplCategoriesSelect<false> | IplCategoriesSelect<true>;
     iplLocations: IplLocationsSelect<false> | IplLocationsSelect<true>;
     iplLanguages: IplLanguagesSelect<false> | IplLanguagesSelect<true>;
-    iconOfMonth: IconOfMonthSelect<false> | IconOfMonthSelect<true>;
-    'icon-month-categories': IconMonthCategoriesSelect<false> | IconMonthCategoriesSelect<true>;
     'whats-ap-chennai': WhatsApChennaiSelect<false> | WhatsApChennaiSelect<true>;
     'whatsapp-chennai-locations': WhatsappChennaiLocationsSelect<false> | WhatsappChennaiLocationsSelect<true>;
     'golu-submissions': GoluSubmissionsSelect<false> | GoluSubmissionsSelect<true>;
@@ -232,7 +218,6 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
-    iconOfMonthLandingPage: IconOfMonthLandingPage;
     articlesLandingPage: ArticlesLandingPage;
     settings: Setting;
     'golu-contest-settings': GoluContestSetting;
@@ -241,7 +226,6 @@ export interface Config {
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
-    iconOfMonthLandingPage: IconOfMonthLandingPageSelect<false> | IconOfMonthLandingPageSelect<true>;
     articlesLandingPage: ArticlesLandingPageSelect<false> | ArticlesLandingPageSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
     'golu-contest-settings': GoluContestSettingsSelect<false> | GoluContestSettingsSelect<true>;
@@ -374,7 +358,6 @@ export interface Page {
                */
               place: string;
               image: number | Media;
-              page?: (number | null) | Visit;
               /**
                * This will override the selected page link if provided.
                */
@@ -666,11 +649,11 @@ export interface Page {
               description: string;
               image: number | Media;
               /**
-               * 📄 Select the Visits page to link to. This will be used in the URL.
+               * 📄 Select the visit page to link to. This will be used in the URL.
                */
               page?: (number | null) | Visit;
               /**
-               * 🔗 This will scroll to a section within the selected page. Must exactly match a title in the "featureSectionSplit" block of that page. Final URL becomes: /visits/[page]/#[FoodTitle]
+               * 🔗 This will scroll to a section within the selected page. Must exactly match a title in the "featureSectionSplit" block of that page. Final URL becomes: /visit/[page]/#[FoodTitle]
                */
               foodSectionTitle?: string | null;
               /**
@@ -2761,33 +2744,66 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visits".
+ * via the `definition` "visit".
  */
 export interface Visit {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
+  hero: {
+    /**
+     * Choose the type of hero banner to display. Select "None" to hide the banner.
+     */
+    type: 'none' | 'Defult';
+    heading?: string | null;
+    image?: (number | null) | Media;
+    backgroundColor?:
+      | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6' | 'gradient-7')
+      | null;
+    links?:
+      | {
+          link: {
+            /**
+             * Upload the header Content image.
+             */
+            contentImage?: (number | null) | Media;
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+            content?:
+              | {
+                  title?: string | null;
+                  desc?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            gallery?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
-  relatedvisits?: (number | Visit)[] | null;
-  categories?: (number | Category)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -2797,13 +2813,6 @@ export interface Visit {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
   slug?: string | null;
   slugLock?: boolean | null;
   updatedAt: string;
@@ -2916,28 +2925,61 @@ export interface ChezquizzBlock {
 export interface Live {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
+  hero: {
+    /**
+     * Choose the type of hero banner to display. Select "None" to hide the banner.
+     */
+    type: 'none' | 'Defult';
+    heading?: string | null;
+    image?: (number | null) | Media;
+    backgroundColor?:
+      | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6' | 'gradient-7')
+      | null;
+    links?:
+      | {
+          link: {
+            /**
+             * Upload the header Content image.
+             */
+            contentImage?: (number | null) | Media;
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+            content?:
+              | {
+                  title?: string | null;
+                  desc?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            gallery?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
-  relatedlive?: (number | Live)[] | null;
-  categories?: (number | Category)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -2947,13 +2989,6 @@ export interface Live {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
   slug?: string | null;
   slugLock?: boolean | null;
   updatedAt: string;
@@ -2967,28 +3002,61 @@ export interface Live {
 export interface Work {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
+  hero: {
+    /**
+     * Choose the type of hero banner to display. Select "None" to hide the banner.
+     */
+    type: 'none' | 'Defult';
+    heading?: string | null;
+    image?: (number | null) | Media;
+    backgroundColor?:
+      | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6' | 'gradient-7')
+      | null;
+    links?:
+      | {
+          link: {
+            /**
+             * Upload the header Content image.
+             */
+            contentImage?: (number | null) | Media;
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+            content?:
+              | {
+                  title?: string | null;
+                  desc?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            gallery?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
-  relatedwork?: (number | Work)[] | null;
-  categories?: (number | Category)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -2998,13 +3066,6 @@ export interface Work {
     description?: string | null;
   };
   publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
   slug?: string | null;
   slugLock?: boolean | null;
   updatedAt: string;
@@ -3459,251 +3520,157 @@ export interface EventsCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "volunteer".
- */
-export interface Volunteer {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
-  image: number | Media;
-  /**
-   * Maximum 100 characters allowed
-   */
-  'Voluenteer title': string;
-  /**
-   * Maximum 400 characters allowed
-   */
-  subtitle?: string | null;
-  /**
-   * Maximum 400 characters allowed
-   */
-  description?: string | null;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  relatedvolunteer?: (number | Volunteer)[] | null;
-  categories?: (number | Category)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "innovate".
  */
 export interface Innovate {
   id: number;
   title: string;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  /**
-   * Maximum 200 characters allowed
-   */
-  innovationTitle: string;
-  /**
-   * Maximum 800 characters allowed
-   */
-  innovationDescription?: string | null;
-  innovationImage?: (number | null) | Media;
-  relatedinnovate?: (number | Innovate)[] | null;
-  categories?: (number | Category)[] | null;
-  meta?: {
-    title?: string | null;
+  hero: {
     /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     * Choose the type of hero banner to display. Select "None" to hide the banner.
      */
+    type: 'none' | 'Defult';
+    heading?: string | null;
     image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visitDetails".
- */
-export interface VisitDetail {
-  id: number;
-  title: string;
-  /**
-   * Select parent Visit category (eg: Food, Nature)
-   */
-  parent: number | Visit;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  relatedlive?: (number | VisitDetail)[] | null;
-  categories?: (number | Category)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "volunteerSlides".
- */
-export interface VolunteerSlide {
-  id: number;
-  title: string;
-  slides?:
-    | {
-        slug: string;
-        image: number | Media;
-        title: string;
-        subtitle?: string | null;
-        description?: string | null;
-        detailedContent?: {
-          root: {
-            type: string;
-            children: {
-              type: string;
-              version: number;
-              [k: string]: unknown;
-            }[];
-            direction: ('ltr' | 'rtl') | null;
-            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-            indent: number;
-            version: number;
+    backgroundColor?:
+      | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6' | 'gradient-7')
+      | null;
+    links?:
+      | {
+          link: {
+            /**
+             * Upload the header Content image.
+             */
+            contentImage?: (number | null) | Media;
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+            content?:
+              | {
+                  title?: string | null;
+                  desc?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            gallery?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
           };
-          [k: string]: unknown;
-        } | null;
-        video?: string | null;
-        faq?:
-          | {
-              question?: string | null;
-              answer?: string | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Add custom content for this volunteer slide.
-   */
-  content?: string | null;
-  /**
-   * SEO metadata for the volunteer slide.
-   */
-  seo?: {
-    metaTitle?: string | null;
-    metaDescription?: string | null;
-    metaKeywords?: string | null;
-    canonicalUrl?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social-reels".
+ * via the `definition` "invest".
  */
-export interface SocialReel {
+export interface Invest {
   id: number;
   title: string;
-  reels?:
-    | {
-        thumbnail: number | Media;
-        link: string;
-        id?: string | null;
-      }[]
-    | null;
+  hero: {
+    /**
+     * Choose the type of hero banner to display. Select "None" to hide the banner.
+     */
+    type: 'none' | 'Defult';
+    heading?: string | null;
+    image?: (number | null) | Media;
+    backgroundColor?:
+      | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6' | 'gradient-7')
+      | null;
+    links?:
+      | {
+          link: {
+            /**
+             * Upload the header Content image.
+             */
+            contentImage?: (number | null) | Media;
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: number | Page;
+                } | null)
+              | ({
+                  relationTo: 'posts';
+                  value: number | Post;
+                } | null);
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+            content?:
+              | {
+                  title?: string | null;
+                  desc?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            gallery?:
+              | {
+                  image: number | Media;
+                  caption?: string | null;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+  };
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  publishedAt?: string | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3717,25 +3684,6 @@ export interface InvestmentCategory {
         title: string;
         description?: string | null;
         image?: (number | null) | Media;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visitGroups".
- */
-export interface VisitGroup {
-  id: number;
-  title: string;
-  description?: string | null;
-  items?:
-    | {
-        label: string;
-        description?: string | null;
-        image: number | Media;
         id?: string | null;
       }[]
     | null;
@@ -4205,51 +4153,6 @@ export interface ContactMessage {
   publishedAt?: string | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "superchennaiContests".
- */
-export interface SuperchennaiContest {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -5549,103 +5452,6 @@ export interface IplCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "iconOfMonth".
- */
-export interface IconOfMonth {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  personName: string;
-  designation: string;
-  profileImage: number | Media;
-  coverImage?: (number | null) | Media;
-  month:
-    | 'january'
-    | 'february'
-    | 'march'
-    | 'april'
-    | 'may'
-    | 'june'
-    | 'july'
-    | 'august'
-    | 'september'
-    | 'october'
-    | 'november'
-    | 'december';
-  year: number;
-  category: number | IconMonthCategory;
-  shortDescription: string;
-  quote?: string | null;
-  achievements?:
-    | {
-        achievement: string;
-        id?: string | null;
-      }[]
-    | null;
-  socialLinks?: {
-    website?: string | null;
-    linkedin?: string | null;
-    twitter?: string | null;
-    instagram?: string | null;
-  };
-  featured?: boolean | null;
-  ranking?: number | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "icon-month-categories".
- */
-export interface IconMonthCategory {
-  id: number;
-  title: string;
-  slug: string;
-  description?: string | null;
-  icon?: (number | null) | Media;
-  /**
-   * Hex color (#FF5722)
-   */
-  color?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "whats-ap-chennai".
  */
 export interface WhatsApChennai {
@@ -6461,14 +6267,6 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
-        relationTo: 'visits';
-        value: number | Visit;
-      } | null)
-    | ({
-        relationTo: 'work';
-        value: number | Work;
-      } | null)
-    | ({
         relationTo: 'events';
         value: number | Event;
       } | null)
@@ -6481,32 +6279,24 @@ export interface PayloadLockedDocument {
         value: number | Live;
       } | null)
     | ({
-        relationTo: 'volunteer';
-        value: number | Volunteer;
-      } | null)
-    | ({
         relationTo: 'innovate';
         value: number | Innovate;
       } | null)
     | ({
-        relationTo: 'visitDetails';
-        value: number | VisitDetail;
+        relationTo: 'visit';
+        value: number | Visit;
       } | null)
     | ({
-        relationTo: 'volunteerSlides';
-        value: number | VolunteerSlide;
+        relationTo: 'work';
+        value: number | Work;
       } | null)
     | ({
-        relationTo: 'social-reels';
-        value: number | SocialReel;
+        relationTo: 'invest';
+        value: number | Invest;
       } | null)
     | ({
         relationTo: 'investment-categories';
         value: number | InvestmentCategory;
-      } | null)
-    | ({
-        relationTo: 'visitGroups';
-        value: number | VisitGroup;
       } | null)
     | ({
         relationTo: 'properties';
@@ -6539,10 +6329,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'eventsCategories';
         value: number | EventsCategory;
-      } | null)
-    | ({
-        relationTo: 'superchennaiContests';
-        value: number | SuperchennaiContest;
       } | null)
     | ({
         relationTo: 'contest';
@@ -6639,14 +6425,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'iplLanguages';
         value: number | IplLanguage;
-      } | null)
-    | ({
-        relationTo: 'iconOfMonth';
-        value: number | IconOfMonth;
-      } | null)
-    | ({
-        relationTo: 'icon-month-categories';
-        value: number | IconMonthCategory;
       } | null)
     | ({
         relationTo: 'whats-ap-chennai';
@@ -6814,7 +6592,6 @@ export interface PagesSelect<T extends boolean = true> {
                     title?: T;
                     place?: T;
                     image?: T;
-                    page?: T;
                     customLink?: T;
                     id?: T;
                   };
@@ -9133,70 +8910,6 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visits_select".
- */
-export interface VisitsSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  FeaturedImage?: T;
-  content?: T;
-  relatedvisits?: T;
-  categories?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "work_select".
- */
-export interface WorkSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  FeaturedImage?: T;
-  content?: T;
-  relatedwork?: T;
-  categories?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
@@ -9314,11 +9027,46 @@ export interface InvestmentsSelect<T extends boolean = true> {
  */
 export interface LiveSelect<T extends boolean = true> {
   title?: T;
-  heroImage?: T;
-  FeaturedImage?: T;
-  content?: T;
-  relatedlive?: T;
-  categories?: T;
+  hero?:
+    | T
+    | {
+        type?: T;
+        heading?: T;
+        image?: T;
+        backgroundColor?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    contentImage?: T;
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    content?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
+      };
   meta?:
     | T
     | {
@@ -9327,48 +9075,6 @@ export interface LiveSelect<T extends boolean = true> {
         description?: T;
       };
   publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "volunteer_select".
- */
-export interface VolunteerSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  image?: T;
-  'Voluenteer title'?: T;
-  subtitle?: T;
-  description?: T;
-  content?: T;
-  relatedvolunteer?: T;
-  categories?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
   slug?: T;
   slugLock?: T;
   updatedAt?: T;
@@ -9381,120 +9087,239 @@ export interface VolunteerSelect<T extends boolean = true> {
  */
 export interface InnovateSelect<T extends boolean = true> {
   title?: T;
-  heroImage?: T;
-  FeaturedImage?: T;
-  content?: T;
-  innovationTitle?: T;
-  innovationDescription?: T;
-  innovationImage?: T;
-  relatedinnovate?: T;
-  categories?: T;
-  meta?:
+  hero?:
     | T
     | {
-        title?: T;
+        type?: T;
+        heading?: T;
         image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visitDetails_select".
- */
-export interface VisitDetailsSelect<T extends boolean = true> {
-  title?: T;
-  parent?: T;
-  heroImage?: T;
-  FeaturedImage?: T;
-  content?: T;
-  relatedlive?: T;
-  categories?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "volunteerSlides_select".
- */
-export interface VolunteerSlidesSelect<T extends boolean = true> {
-  title?: T;
-  slides?:
-    | T
-    | {
-        slug?: T;
-        image?: T;
-        title?: T;
-        subtitle?: T;
-        description?: T;
-        detailedContent?: T;
-        video?: T;
-        faq?:
+        backgroundColor?: T;
+        links?:
           | T
           | {
-              question?: T;
-              answer?: T;
+              link?:
+                | T
+                | {
+                    contentImage?: T;
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    content?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                  };
               id?: T;
             };
-        id?: T;
       };
-  content?: T;
-  seo?:
+  meta?:
     | T
     | {
-        metaTitle?: T;
-        metaDescription?: T;
-        metaKeywords?: T;
-        canonicalUrl?: T;
+        title?: T;
+        image?: T;
+        description?: T;
       };
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social-reels_select".
+ * via the `definition` "visit_select".
  */
-export interface SocialReelsSelect<T extends boolean = true> {
+export interface VisitSelect<T extends boolean = true> {
   title?: T;
-  reels?:
+  hero?:
     | T
     | {
-        thumbnail?: T;
-        link?: T;
-        id?: T;
+        type?: T;
+        heading?: T;
+        image?: T;
+        backgroundColor?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    contentImage?: T;
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    content?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
       };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work_select".
+ */
+export interface WorkSelect<T extends boolean = true> {
+  title?: T;
+  hero?:
+    | T
+    | {
+        type?: T;
+        heading?: T;
+        image?: T;
+        backgroundColor?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    contentImage?: T;
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    content?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "invest_select".
+ */
+export interface InvestSelect<T extends boolean = true> {
+  title?: T;
+  hero?:
+    | T
+    | {
+        type?: T;
+        heading?: T;
+        image?: T;
+        backgroundColor?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    contentImage?: T;
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                    content?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    gallery?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                  };
+              id?: T;
+            };
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  publishedAt?: T;
+  slug?: T;
+  slugLock?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -9506,24 +9331,6 @@ export interface InvestmentCategoriesSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
-        description?: T;
-        image?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "visitGroups_select".
- */
-export interface VisitGroupsSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  items?:
-    | T
-    | {
-        label?: T;
         description?: T;
         image?: T;
         id?: T;
@@ -9917,35 +9724,6 @@ export interface EventsCategoriesSelect<T extends boolean = true> {
   description?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "superchennaiContests_select".
- */
-export interface SuperchennaiContestsSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  content?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10750,73 +10528,6 @@ export interface IplLanguagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "iconOfMonth_select".
- */
-export interface IconOfMonthSelect<T extends boolean = true> {
-  title?: T;
-  heroImage?: T;
-  content?: T;
-  personName?: T;
-  designation?: T;
-  profileImage?: T;
-  coverImage?: T;
-  month?: T;
-  year?: T;
-  category?: T;
-  shortDescription?: T;
-  quote?: T;
-  achievements?:
-    | T
-    | {
-        achievement?: T;
-        id?: T;
-      };
-  socialLinks?:
-    | T
-    | {
-        website?: T;
-        linkedin?: T;
-        twitter?: T;
-        instagram?: T;
-      };
-  featured?: T;
-  ranking?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        image?: T;
-        description?: T;
-      };
-  publishedAt?: T;
-  authors?: T;
-  populatedAuthors?:
-    | T
-    | {
-        id?: T;
-        name?: T;
-      };
-  slug?: T;
-  slugLock?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "icon-month-categories_select".
- */
-export interface IconMonthCategoriesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  description?: T;
-  icon?: T;
-  color?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "whats-ap-chennai_select".
  */
 export interface WhatsApChennaiSelect<T extends boolean = true> {
@@ -11441,33 +11152,6 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "iconOfMonthLandingPage".
- */
-export interface IconOfMonthLandingPage {
-  id: number;
-  title: string;
-  desktopImage?: (number | null) | Media;
-  mobileImage?: (number | null) | Media;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "articlesLandingPage".
  */
 export interface ArticlesLandingPage {
@@ -11765,19 +11449,6 @@ export interface FooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "iconOfMonthLandingPage_select".
- */
-export interface IconOfMonthLandingPageSelect<T extends boolean = true> {
-  title?: T;
-  desktopImage?: T;
-  mobileImage?: T;
-  content?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "articlesLandingPage_select".
  */
 export interface ArticlesLandingPageSelect<T extends boolean = true> {
@@ -11870,14 +11541,6 @@ export interface TaskSchedulePublish {
           value: number | Post;
         } | null)
       | ({
-          relationTo: 'visits';
-          value: number | Visit;
-        } | null)
-      | ({
-          relationTo: 'work';
-          value: number | Work;
-        } | null)
-      | ({
           relationTo: 'events';
           value: number | Event;
         } | null)
@@ -11890,24 +11553,24 @@ export interface TaskSchedulePublish {
           value: number | Live;
         } | null)
       | ({
-          relationTo: 'volunteer';
-          value: number | Volunteer;
-        } | null)
-      | ({
           relationTo: 'innovate';
           value: number | Innovate;
         } | null)
       | ({
-          relationTo: 'visitDetails';
-          value: number | VisitDetail;
+          relationTo: 'visit';
+          value: number | Visit;
+        } | null)
+      | ({
+          relationTo: 'work';
+          value: number | Work;
+        } | null)
+      | ({
+          relationTo: 'invest';
+          value: number | Invest;
         } | null)
       | ({
           relationTo: 'properties';
           value: number | Property;
-        } | null)
-      | ({
-          relationTo: 'superchennaiContests';
-          value: number | SuperchennaiContest;
         } | null)
       | ({
           relationTo: 'contest';
@@ -11932,10 +11595,6 @@ export interface TaskSchedulePublish {
       | ({
           relationTo: 'cricketScore';
           value: number | CricketScore;
-        } | null)
-      | ({
-          relationTo: 'iconOfMonth';
-          value: number | IconOfMonth;
         } | null)
       | ({
           relationTo: 'whats-ap-chennai';

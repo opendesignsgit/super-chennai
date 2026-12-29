@@ -1,12 +1,4 @@
 import { renderText } from './renderText'
-
-import AwardsBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/AwardsBlock/Component'
-import IconOfMonthDetails from '@/app/(frontend)/icon-of-the-month/blocks/EventsDetails/Component'
-import FeatureListBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/FeatureListBlock/Component'
-import GallerySliderComponent from '@/app/(frontend)/icon-of-the-month/blocks/GallerySliderBlock/Component'
-import InspiresBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/InspiresBlock/Component'
-import IntroTextLisingPage from '@/app/(frontend)/icon-of-the-month/blocks/IntroSection/Component'
-import NaturalsBlockComponent from '@/app/(frontend)/icon-of-the-month/blocks/NaturalsSection/Component'
 import EventQuickDetailsComponent from '@/blocks/EventQuickDetails/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { ContentZoneCarousel } from '@/blocks/HomePage/ContentZoneCarousel/Component'

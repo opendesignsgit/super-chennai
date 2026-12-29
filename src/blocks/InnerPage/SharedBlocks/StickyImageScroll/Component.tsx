@@ -87,7 +87,7 @@ export default function StickyImageScroll({
         <div className="clcscrlCol clcscrlRight padbtm">
           <div className="clcscrlinRBox MainSectionHovered">
             {cards?.map((card, index) => {
-              const link = card.customLink || (card.page?.slug ? `/visits/${card.page.slug}` : null)
+              const link = card.customLink || (card.page?.slug ? `/visit/${card.page.slug}` : null)
               const isSVG = card.image.url.toLowerCase().endsWith('.svg')
               const imageClass = isSVG ? 'clcboxIImg' : 'clcboxIImg2'
 
