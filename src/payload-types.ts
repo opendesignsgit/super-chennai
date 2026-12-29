@@ -2491,21 +2491,6 @@ export interface Page {
           }
       )[]
     | null;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   meta?: {
     title?: string | null;
     /**
@@ -2804,6 +2789,521 @@ export interface Visit {
         }[]
       | null;
   };
+  layout?:
+    | (
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
+            bannerImage: number | Media;
+            /**
+             * If left empty, the desktop image will be used on mobile screens as fallback.
+             */
+            mobileBannerImage?: (number | null) | Media;
+            title?: string | null;
+            smallTitleText?: string | null;
+            /**
+             * Leave empty if the banner should not be clickable.
+             */
+            bannerLink?: string | null;
+            /**
+             * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+             */
+            openInNewTab?: boolean | null;
+            breadcrumbs?:
+              | {
+                  label: string;
+                  url: string;
+                  /**
+                   * Optional small tag inside breadcrumb link e.g. "s" for FAQ<small>s</small>
+                   */
+                  smallText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            enableSearch?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageHeroBannerBlock';
+          }
+        | InnerPageHeroBannerAltBlockType
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            slides?:
+              | {
+                  title: string;
+                  link: string;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            image?: (number | null) | Media;
+            imageAlt?: string | null;
+            themePattern?: ('pattern-a' | 'pattern-b') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LImgRSecBlock';
+          }
+        | {
+            backgroundWatermarkText?: string | null;
+            title: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'IntroPinkTextWithContentBlock';
+          }
+        | {
+            benefitSections?:
+              | {
+                  sectionTitleLine1?: string | null;
+                  sectionTitleLine2?: string | null;
+                  sectionDesc?: string | null;
+                  label?: string | null;
+                  image: number | Media;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        linkUrl?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BenefitSectionsBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
+            /**
+             * Maximum 200 characters allowed
+             */
+            sectionTitle: string;
+            /**
+             * Maximum 600 characters allowed
+             */
+            sectionDescription: string;
+            buttonText: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description?: string | null;
+            items?:
+              | {
+                  /**
+                   * Maximum 200 characters allowed
+                   */
+                  label: string;
+                  /**
+                   * Maximum 800 characters allowed
+                   */
+                  description?: string | null;
+                  image: number | Media;
+                  page?: (number | null) | Visit;
+                  /**
+                   * This will override the selected page link if provided.
+                   */
+                  customLink?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'visitcategory';
+          }
+        | VisitDetailSectionsBlockType
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  tenantSections?:
+                    | {
+                        points?:
+                          | {
+                              title: string;
+                              para?: string | null;
+                              imgs?: (number | null) | Media;
+                              imgAlt?: string | null;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'VisitImageListBlock';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  tenants?:
+                    | {
+                        points?:
+                          | {
+                              title: string;
+                              imgs?: (number | null) | Media;
+                              imgAlt?: string | null;
+                              link?: string | null;
+                              listItems?:
+                                | {
+                                    boldText?: string | null;
+                                    text?: string | null;
+                                    id?: string | null;
+                                  }[]
+                                | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'visitWellnessBlock';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  tenants?:
+                    | {
+                        points?:
+                          | {
+                              title: string;
+                              para?: string | null;
+                              imgs?: (number | null) | Media;
+                              imgAlt?: string | null;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'thingstodoPage';
+          }
+        | RestaurantsBlockType
+        | {
+            sections: {
+              title: string;
+              description: string;
+              image: number | Media;
+              linkUrl?: string | null;
+              linkText?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ZigZagContent';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        imgAlt?: string | null;
+                        link?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiNeighbourhoodBlock';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -2818,6 +3318,162 @@ export interface Visit {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "InnerPageHeroBannerAltBlockType".
+ */
+export interface InnerPageHeroBannerAltBlockType {
+  bannerImage: number | Media;
+  /**
+   * If left empty, the desktop image will be used on mobile screens as fallback.
+   */
+  mobileBannerImage?: (number | null) | Media;
+  /**
+   * Leave empty if the banner should not be clickable.
+   */
+  bannerLink?: string | null;
+  /**
+   * Select Section 1-20 to scroll down on banner click without using manual IDs. Overrides Banner Click URL.
+   */
+  scrollToSection?:
+    | (
+        | '1'
+        | '2'
+        | '3'
+        | '4'
+        | '5'
+        | '6'
+        | '7'
+        | '8'
+        | '9'
+        | '10'
+        | '11'
+        | '12'
+        | '13'
+        | '14'
+        | '15'
+        | '16'
+        | '17'
+        | '18'
+        | '19'
+        | '20'
+      )
+    | null;
+  /**
+   * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+   */
+  openInNewTab?: boolean | null;
+  enableSearch?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'innerPageHeroBannerAlt';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BecomeVolunteerAltBlockType".
+ */
+export interface BecomeVolunteerAltBlockType {
+  runningTextLine1?: string | null;
+  runningTextLine2?: string | null;
+  headingSmall?: string | null;
+  headingMain: string;
+  description?: string | null;
+  slides?:
+    | {
+        image: number | Media;
+        altTag?: string | null;
+        title: string;
+        subtitle?: string | null;
+        description?: string | null;
+        ctaLabel?: string | null;
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'becomeVolunteerAlt';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ModalFormPopupBlockType".
+ */
+export interface ModalFormPopupBlockType {
+  eyebrowText?: string | null;
+  heading: string;
+  eventDate?: string | null;
+  buttonText: string;
+  modalHeading: string;
+  submitButtonText?: string | null;
+  enableOtp?: boolean | null;
+  /**
+   * Backend API URL to submit the registration form.
+   */
+  apiEndpoint?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'modalFormPopupBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VisitDetailSectionsBlockType".
+ */
+export interface VisitDetailSectionsBlockType {
+  backgroundText?: string | null;
+  introHeading: string;
+  introDescription?: string | null;
+  detailSections?:
+    | {
+        title: string;
+        image?: (number | null) | Media;
+        rating?: number | null;
+        knowMoreLabel?: string | null;
+        link1?: string | null;
+        viewLocationLabel?: string | null;
+        link2?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'visitDetailSections';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantsBlockType".
+ */
+export interface RestaurantsBlockType {
+  heading?: string | null;
+  /**
+   * Points with a date within these many days will show the NEW badge.
+   */
+  newBatchDays?: number | null;
+  sections?:
+    | {
+        title?: string | null;
+        points?:
+          | {
+              name?: string | null;
+              date?: string | null;
+              description?: string | null;
+              subDescription?: string | null;
+              locations?:
+                | {
+                    label?: string | null;
+                    link?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'restaurantsBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2980,6 +3636,676 @@ export interface Live {
         }[]
       | null;
   };
+  layout?:
+    | (
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
+            bannerImage: number | Media;
+            /**
+             * If left empty, the desktop image will be used on mobile screens as fallback.
+             */
+            mobileBannerImage?: (number | null) | Media;
+            title?: string | null;
+            smallTitleText?: string | null;
+            /**
+             * Leave empty if the banner should not be clickable.
+             */
+            bannerLink?: string | null;
+            /**
+             * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+             */
+            openInNewTab?: boolean | null;
+            breadcrumbs?:
+              | {
+                  label: string;
+                  url: string;
+                  /**
+                   * Optional small tag inside breadcrumb link e.g. "s" for FAQ<small>s</small>
+                   */
+                  smallText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            enableSearch?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageHeroBannerBlock';
+          }
+        | InnerPageHeroBannerAltBlockType
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            slides?:
+              | {
+                  title: string;
+                  link: string;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            image?: (number | null) | Media;
+            imageAlt?: string | null;
+            themePattern?: ('pattern-a' | 'pattern-b') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LImgRSecBlock';
+          }
+        | {
+            backgroundWatermarkText?: string | null;
+            title: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'IntroPinkTextWithContentBlock';
+          }
+        | {
+            benefitSections?:
+              | {
+                  sectionTitleLine1?: string | null;
+                  sectionTitleLine2?: string | null;
+                  sectionDesc?: string | null;
+                  label?: string | null;
+                  image: number | Media;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        linkUrl?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BenefitSectionsBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
+            /**
+             * Maximum 200 characters allowed
+             */
+            sectionTitle: string;
+            /**
+             * Maximum 600 characters allowed
+             */
+            sectionDescription: string;
+            buttonText: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            imagePosition: 'left' | 'right';
+            image: number | Media;
+            /**
+             * Maximum 500 characters allowed
+             */
+            paraZeroLiveSection: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            paraoneLiveSection: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            paraTwoLiveSection: string;
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 200 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'liveIntrorSection';
+          }
+        | {
+            /**
+             * Maximum 15 characters allowed
+             */
+            heading: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            description: string;
+            essentials?:
+              | {
+                  /**
+                   * Maximum 500 characters allowed
+                   */
+                  text: string;
+                  page?: (number | null) | Live;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiLifeEssentials';
+          }
+        | {
+            imgSecs?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imageAlt?: string | null;
+                  tntSecs?:
+                    | {
+                        points?:
+                          | {
+                              title: string;
+                              para?: string | null;
+                              imgs?: (number | null) | Media;
+                              altTitle?: string | null;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            dtlSecs?:
+              | {
+                  title?: string | null;
+                  points?:
+                    | {
+                        name: string;
+                        description?: string | null;
+                        subDescription?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chnLivBlock';
+          }
+        | {
+            sectionTitle: string;
+            points: {
+              title: string;
+              desc?: string | null;
+              imgs: number | Media;
+              para?: string | null;
+              location?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'liveDetailImg';
+          }
+        | {
+            mainTabs?:
+              | {
+                  tabTitle: string;
+                  regions?:
+                    | {
+                        regionName: string;
+                        heroImage?: (number | null) | Media;
+                        contentLayout?:
+                          | (
+                              | {
+                                  sectionTitle: string;
+                                  image: number | Media;
+                                  imgAlt?: string | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'imageTitleBlock';
+                                }
+                              | {
+                                  title: string;
+                                  icon?: (number | null) | Media;
+                                  /**
+                                   * Supports HTML tags like <strong>bold text</strong> and <br/> for line breaks.
+                                   */
+                                  description?: string | null;
+                                  points?:
+                                    | {
+                                        /**
+                                         * Supports HTML tags like <strong>bold text</strong> and <br/> for line breaks.
+                                         */
+                                        point?: string | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'infoSectionBlock';
+                                }
+                              | {
+                                  tableTitle: string;
+                                  headers?:
+                                    | {
+                                        headerName?: string | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  rows?:
+                                    | {
+                                        cells?:
+                                          | {
+                                              value?: string | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'tableBlock';
+                                }
+                              | {
+                                  categoryName: string;
+                                  categoryDesc?: string | null;
+                                  items?:
+                                    | {
+                                        name: string;
+                                        desc?: string | null;
+                                        locations?:
+                                          | {
+                                              name: string;
+                                              link?: string | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'categoryBlock';
+                                }
+                            )[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'llpBlock';
+          }
+        | {
+            sections?:
+              | {
+                  title: string;
+                  title1?: string | null;
+                  description: string;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  buttonText?: string | null;
+                  buttonLink?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'qualityOfLifeBlock';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        imgAlt?: string | null;
+                        link?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiNeighbourhoodBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            categories?:
+              | {
+                  category: string;
+                  categoryParaGraph?: string | null;
+                  places?:
+                    | {
+                        name: string;
+                        desc?: string | null;
+                        locations?:
+                          | {
+                              name: string;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'HealthCareHospitalsBlock';
+          }
+        | RestaurantsBlockType
+        | {
+            sections: {
+              title: string;
+              description: string;
+              image: number | Media;
+              linkUrl?: string | null;
+              linkText?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ZigZagContent';
+          }
+        | {
+            regions?:
+              | {
+                  regionName: string;
+                  heroImage?: (number | null) | Media;
+                  categories?:
+                    | {
+                        categoryName: string;
+                        categoryDesc?: string | null;
+                        places?:
+                          | {
+                              name: string;
+                              desc?: string | null;
+                              locations?:
+                                | {
+                                    name: string;
+                                    link?: string | null;
+                                    id?: string | null;
+                                  }[]
+                                | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'placesSectionBlock';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -3057,6 +4383,504 @@ export interface Work {
         }[]
       | null;
   };
+  layout?:
+    | (
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
+            bannerImage: number | Media;
+            /**
+             * If left empty, the desktop image will be used on mobile screens as fallback.
+             */
+            mobileBannerImage?: (number | null) | Media;
+            title?: string | null;
+            smallTitleText?: string | null;
+            /**
+             * Leave empty if the banner should not be clickable.
+             */
+            bannerLink?: string | null;
+            /**
+             * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+             */
+            openInNewTab?: boolean | null;
+            breadcrumbs?:
+              | {
+                  label: string;
+                  url: string;
+                  /**
+                   * Optional small tag inside breadcrumb link e.g. "s" for FAQ<small>s</small>
+                   */
+                  smallText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            enableSearch?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageHeroBannerBlock';
+          }
+        | InnerPageHeroBannerAltBlockType
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            slides?:
+              | {
+                  title: string;
+                  link: string;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            image?: (number | null) | Media;
+            imageAlt?: string | null;
+            themePattern?: ('pattern-a' | 'pattern-b') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LImgRSecBlock';
+          }
+        | {
+            backgroundWatermarkText?: string | null;
+            title: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'IntroPinkTextWithContentBlock';
+          }
+        | {
+            benefitSections?:
+              | {
+                  sectionTitleLine1?: string | null;
+                  sectionTitleLine2?: string | null;
+                  sectionDesc?: string | null;
+                  label?: string | null;
+                  image: number | Media;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        linkUrl?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BenefitSectionsBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
+            /**
+             * Maximum 200 characters allowed
+             */
+            sectionTitle: string;
+            /**
+             * Maximum 600 characters allowed
+             */
+            sectionDescription: string;
+            buttonText: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            title: string;
+            items: {
+              /**
+               * Maximum 100 characters allowed
+               */
+              label: string;
+              page?: (number | null) | Work;
+              /**
+               * This will override the selected page link if provided.
+               */
+              customLink?: string | null;
+              image: number | Media;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textHoverImageSection';
+          }
+        | {
+            mainTitle?: string | null;
+            networkData?:
+              | {
+                  category: string;
+                  places?:
+                    | {
+                        name: string;
+                        desc?: string | null;
+                        locations?:
+                          | {
+                              name: string;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'WorkNetworkSectionBlock';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  points?:
+                    | {
+                        title: string;
+                        desc?: string | null;
+                        para?:
+                          | {
+                              point: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        imgs?: (number | null) | Media;
+                        imgAlt?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'WorkPageImageSectionBlock';
+          }
+        | {
+            eventsCards2026?:
+              | {
+                  title: string;
+                  linkUrl: string;
+                  cardMedia: number | Media;
+                  altText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'EventsList2026Block';
+          }
+        | {
+            badgeText: string;
+            title: string;
+            description: string;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            bgDecorationImage?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'EventClosedNoticeBlock';
+          }
+        | {
+            eventTitle: string;
+            bannerImage: number | Media;
+            aboutContent?: {
+              root: {
+                type: string;
+                children: {
+                  type: string;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            poweredByLogo?: (number | null) | Media;
+            sidebarDetails?: {
+              dateLabel?: string | null;
+              timeLabel?: string | null;
+              locationLabel?: string | null;
+              hostLabel?: string | null;
+              teamsLabel?: string | null;
+              feeLabel?: string | null;
+              registerRoute?: string | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'SuperChennaiQuizBlock';
+          }
+        | {
+            sections: {
+              title: string;
+              description: string;
+              image: number | Media;
+              linkUrl?: string | null;
+              linkText?: string | null;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ZigZagContent';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -3071,162 +4895,6 @@ export interface Work {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "InnerPageHeroBannerAltBlockType".
- */
-export interface InnerPageHeroBannerAltBlockType {
-  bannerImage: number | Media;
-  /**
-   * If left empty, the desktop image will be used on mobile screens as fallback.
-   */
-  mobileBannerImage?: (number | null) | Media;
-  /**
-   * Leave empty if the banner should not be clickable.
-   */
-  bannerLink?: string | null;
-  /**
-   * Select Section 1-20 to scroll down on banner click without using manual IDs. Overrides Banner Click URL.
-   */
-  scrollToSection?:
-    | (
-        | '1'
-        | '2'
-        | '3'
-        | '4'
-        | '5'
-        | '6'
-        | '7'
-        | '8'
-        | '9'
-        | '10'
-        | '11'
-        | '12'
-        | '13'
-        | '14'
-        | '15'
-        | '16'
-        | '17'
-        | '18'
-        | '19'
-        | '20'
-      )
-    | null;
-  /**
-   * Check this box to open the link in a new tab. Unchecked opens in the same tab.
-   */
-  openInNewTab?: boolean | null;
-  enableSearch?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'innerPageHeroBannerAlt';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RestaurantsBlockType".
- */
-export interface RestaurantsBlockType {
-  heading?: string | null;
-  /**
-   * Points with a date within these many days will show the NEW badge.
-   */
-  newBatchDays?: number | null;
-  sections?:
-    | {
-        title?: string | null;
-        points?:
-          | {
-              name?: string | null;
-              date?: string | null;
-              description?: string | null;
-              subDescription?: string | null;
-              locations?:
-                | {
-                    label?: string | null;
-                    link?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'restaurantsBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ModalFormPopupBlockType".
- */
-export interface ModalFormPopupBlockType {
-  eyebrowText?: string | null;
-  heading: string;
-  eventDate?: string | null;
-  buttonText: string;
-  modalHeading: string;
-  submitButtonText?: string | null;
-  enableOtp?: boolean | null;
-  /**
-   * Backend API URL to submit the registration form.
-   */
-  apiEndpoint?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'modalFormPopupBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "VisitDetailSectionsBlockType".
- */
-export interface VisitDetailSectionsBlockType {
-  backgroundText?: string | null;
-  introHeading: string;
-  introDescription?: string | null;
-  detailSections?:
-    | {
-        title: string;
-        image?: (number | null) | Media;
-        rating?: number | null;
-        knowMoreLabel?: string | null;
-        link1?: string | null;
-        viewLocationLabel?: string | null;
-        link2?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'visitDetailSections';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "BecomeVolunteerAltBlockType".
- */
-export interface BecomeVolunteerAltBlockType {
-  runningTextLine1?: string | null;
-  runningTextLine2?: string | null;
-  headingSmall?: string | null;
-  headingMain: string;
-  description?: string | null;
-  slides?:
-    | {
-        image: number | Media;
-        altTag?: string | null;
-        title: string;
-        subtitle?: string | null;
-        description?: string | null;
-        ctaLabel?: string | null;
-        link?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'becomeVolunteerAlt';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3580,6 +5248,463 @@ export interface Innovate {
         }[]
       | null;
   };
+  layout?:
+    | (
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
+            bannerImage: number | Media;
+            /**
+             * If left empty, the desktop image will be used on mobile screens as fallback.
+             */
+            mobileBannerImage?: (number | null) | Media;
+            title?: string | null;
+            smallTitleText?: string | null;
+            /**
+             * Leave empty if the banner should not be clickable.
+             */
+            bannerLink?: string | null;
+            /**
+             * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+             */
+            openInNewTab?: boolean | null;
+            breadcrumbs?:
+              | {
+                  label: string;
+                  url: string;
+                  /**
+                   * Optional small tag inside breadcrumb link e.g. "s" for FAQ<small>s</small>
+                   */
+                  smallText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            enableSearch?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageHeroBannerBlock';
+          }
+        | InnerPageHeroBannerAltBlockType
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            slides?:
+              | {
+                  title: string;
+                  link: string;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            image?: (number | null) | Media;
+            imageAlt?: string | null;
+            themePattern?: ('pattern-a' | 'pattern-b') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LImgRSecBlock';
+          }
+        | {
+            backgroundWatermarkText?: string | null;
+            title: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'IntroPinkTextWithContentBlock';
+          }
+        | {
+            benefitSections?:
+              | {
+                  sectionTitleLine1?: string | null;
+                  sectionTitleLine2?: string | null;
+                  sectionDesc?: string | null;
+                  label?: string | null;
+                  image: number | Media;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        linkUrl?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BenefitSectionsBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
+            /**
+             * Maximum 200 characters allowed
+             */
+            sectionTitle: string;
+            /**
+             * Maximum 600 characters allowed
+             */
+            sectionDescription: string;
+            buttonText: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            slides?:
+              | {
+                  title: string;
+                  content: string;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  link: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnovatePageSliderBlock';
+          }
+        | {
+            eventsCards2026?:
+              | {
+                  title: string;
+                  linkUrl: string;
+                  cardMedia: number | Media;
+                  altText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'EventsList2026Block';
+          }
+        | {
+            mainTitle?: string | null;
+            networkData?:
+              | {
+                  category: string;
+                  places?:
+                    | {
+                        name: string;
+                        desc?: string | null;
+                        locations?:
+                          | {
+                              name: string;
+                              link?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'WorkNetworkSectionBlock';
+          }
+        | {
+            sections?:
+              | {
+                  sectionTitle: string;
+                  sectionDesc?: string | null;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  points?:
+                    | {
+                        title: string;
+                        desc?: string | null;
+                        para?:
+                          | {
+                              point: string;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        imgs?: (number | null) | Media;
+                        imgAlt?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'WorkPageImageSectionBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            title: string;
+            items: {
+              /**
+               * Maximum 100 characters allowed
+               */
+              label: string;
+              page?: (number | null) | Work;
+              /**
+               * This will override the selected page link if provided.
+               */
+              customLink?: string | null;
+              image: number | Media;
+              id?: string | null;
+            }[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'textHoverImageSection';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -3657,6 +5782,457 @@ export interface Invest {
         }[]
       | null;
   };
+  layout?:
+    | (
+        | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
+            bannerImage: number | Media;
+            /**
+             * If left empty, the desktop image will be used on mobile screens as fallback.
+             */
+            mobileBannerImage?: (number | null) | Media;
+            title?: string | null;
+            smallTitleText?: string | null;
+            /**
+             * Leave empty if the banner should not be clickable.
+             */
+            bannerLink?: string | null;
+            /**
+             * Check this box to open the link in a new tab. Unchecked opens in the same tab.
+             */
+            openInNewTab?: boolean | null;
+            breadcrumbs?:
+              | {
+                  label: string;
+                  url: string;
+                  /**
+                   * Optional small tag inside breadcrumb link e.g. "s" for FAQ<small>s</small>
+                   */
+                  smallText?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            enableSearch?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageHeroBannerBlock';
+          }
+        | InnerPageHeroBannerAltBlockType
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            slides?:
+              | {
+                  title: string;
+                  link: string;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
+          }
+        | {
+            title?: string | null;
+            description?: string | null;
+            image?: (number | null) | Media;
+            imageAlt?: string | null;
+            themePattern?: ('pattern-a' | 'pattern-b') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LImgRSecBlock';
+          }
+        | {
+            backgroundWatermarkText?: string | null;
+            title: string;
+            paragraphs?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'IntroPinkTextWithContentBlock';
+          }
+        | {
+            benefitSections?:
+              | {
+                  sectionTitleLine1?: string | null;
+                  sectionTitleLine2?: string | null;
+                  sectionDesc?: string | null;
+                  label?: string | null;
+                  image: number | Media;
+                  benefits?:
+                    | {
+                        title: string;
+                        para?: string | null;
+                        imgs?: (number | null) | Media;
+                        linkUrl?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BenefitSectionsBlock';
+          }
+        | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
+            /**
+             * Maximum 200 characters allowed
+             */
+            sectionTitle: string;
+            /**
+             * Maximum 600 characters allowed
+             */
+            sectionDescription: string;
+            buttonText: string;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            items: {
+              /**
+               * Maximum 30 characters allowed
+               */
+              title: string;
+              /**
+               * Maximum 30 characters allowed
+               */
+              subtitle?: string | null;
+              /**
+               * Maximum 400 characters allowed
+               */
+              description?: string | null;
+              /**
+               * Upload an SVG file only.
+               */
+              image?: (number | null) | Media;
+              link?: string | null;
+              id?: string | null;
+            }[];
+            backgroundImage?: (number | null) | Media;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'investmentCategoryList';
+          }
+        | {
+            tenantInfoSections?:
+              | {
+                  title: string;
+                  iconImage: number | Media;
+                  imgAlt?: string | null;
+                  points?:
+                    | {
+                        text: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InvestPageBorderSection';
+          }
+        | {
+            tabs?:
+              | {
+                  tabTitle: string;
+                  icon: number | Media;
+                  heading: string;
+                  description: string;
+                  buttonText?: string | null;
+                  buttonLink: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InvestPageTabBlock';
+          }
+        | {
+            slides?:
+              | {
+                  title: string;
+                  category?: string | null;
+                  description: string;
+                  image: number | Media;
+                  imgAlt?: string | null;
+                  link: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'InvestPageSliderBlock';
+          }
+        | InvReasonsBlockType
+        | {
+            categories?:
+              | {
+                  categoryTabLabel: string;
+                  categoryHeadingTitle: string;
+                  categorySummaryText: string;
+                  investCards2026?:
+                    | {
+                        cardTitle: string;
+                        cardDescription: string;
+                        cardMedia: number | Media;
+                        cardMediaAltText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ChenzInvest2026Block';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -8548,7 +11124,6 @@ export interface PagesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
-  content?: T;
   meta?:
     | T
     | {
@@ -9067,6 +11642,618 @@ export interface LiveSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  layout?:
+    | T
+    | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InnerPageHeroBannerBlock?:
+          | T
+          | {
+              bannerImage?: T;
+              mobileBannerImage?: T;
+              title?: T;
+              smallTitleText?: T;
+              bannerLink?: T;
+              openInNewTab?: T;
+              breadcrumbs?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    smallText?: T;
+                    id?: T;
+                  };
+              enableSearch?: T;
+              id?: T;
+              blockName?: T;
+            };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
+        InnerPageSliderBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    link?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        LImgRSecBlock?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              themePattern?: T;
+              id?: T;
+              blockName?: T;
+            };
+        IntroPinkTextWithContentBlock?:
+          | T
+          | {
+              backgroundWatermarkText?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        BenefitSectionsBlock?:
+          | T
+          | {
+              benefitSections?:
+                | T
+                | {
+                    sectionTitleLine1?: T;
+                    sectionTitleLine2?: T;
+                    sectionDesc?: T;
+                    label?: T;
+                    image?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          linkUrl?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        volunteerBecameSection?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionDescription?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        liveIntrorSection?:
+          | T
+          | {
+              heading?: T;
+              imagePosition?: T;
+              image?: T;
+              paraZeroLiveSection?: T;
+              paraoneLiveSection?: T;
+              paraTwoLiveSection?: T;
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              id?: T;
+              blockName?: T;
+            };
+        chennaiLifeEssentials?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              essentials?:
+                | T
+                | {
+                    text?: T;
+                    page?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        chnLivBlock?:
+          | T
+          | {
+              imgSecs?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imageAlt?: T;
+                    tntSecs?:
+                      | T
+                      | {
+                          points?:
+                            | T
+                            | {
+                                title?: T;
+                                para?: T;
+                                imgs?: T;
+                                altTitle?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              dtlSecs?:
+                | T
+                | {
+                    title?: T;
+                    points?:
+                      | T
+                      | {
+                          name?: T;
+                          description?: T;
+                          subDescription?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        liveDetailImg?:
+          | T
+          | {
+              sectionTitle?: T;
+              points?:
+                | T
+                | {
+                    title?: T;
+                    desc?: T;
+                    imgs?: T;
+                    para?: T;
+                    location?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        llpBlock?:
+          | T
+          | {
+              mainTabs?:
+                | T
+                | {
+                    tabTitle?: T;
+                    regions?:
+                      | T
+                      | {
+                          regionName?: T;
+                          heroImage?: T;
+                          contentLayout?:
+                            | T
+                            | {
+                                imageTitleBlock?:
+                                  | T
+                                  | {
+                                      sectionTitle?: T;
+                                      image?: T;
+                                      imgAlt?: T;
+                                      id?: T;
+                                      blockName?: T;
+                                    };
+                                infoSectionBlock?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      icon?: T;
+                                      description?: T;
+                                      points?:
+                                        | T
+                                        | {
+                                            point?: T;
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                      blockName?: T;
+                                    };
+                                tableBlock?:
+                                  | T
+                                  | {
+                                      tableTitle?: T;
+                                      headers?:
+                                        | T
+                                        | {
+                                            headerName?: T;
+                                            id?: T;
+                                          };
+                                      rows?:
+                                        | T
+                                        | {
+                                            cells?:
+                                              | T
+                                              | {
+                                                  value?: T;
+                                                  id?: T;
+                                                };
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                      blockName?: T;
+                                    };
+                                categoryBlock?:
+                                  | T
+                                  | {
+                                      categoryName?: T;
+                                      categoryDesc?: T;
+                                      items?:
+                                        | T
+                                        | {
+                                            name?: T;
+                                            desc?: T;
+                                            locations?:
+                                              | T
+                                              | {
+                                                  name?: T;
+                                                  link?: T;
+                                                  id?: T;
+                                                };
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                      blockName?: T;
+                                    };
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        qualityOfLifeBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    title1?: T;
+                    description?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    buttonText?: T;
+                    buttonLink?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        chennaiNeighbourhoodBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          imgAlt?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        HealthCareHospitalsBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              categories?:
+                | T
+                | {
+                    category?: T;
+                    categoryParaGraph?: T;
+                    places?:
+                      | T
+                      | {
+                          name?: T;
+                          desc?: T;
+                          locations?:
+                            | T
+                            | {
+                                name?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        restaurantsBlock?: T | RestaurantsBlockTypeSelect<T>;
+        ZigZagContent?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkUrl?: T;
+                    linkText?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        placesSectionBlock?:
+          | T
+          | {
+              regions?:
+                | T
+                | {
+                    regionName?: T;
+                    heroImage?: T;
+                    categories?:
+                      | T
+                      | {
+                          categoryName?: T;
+                          categoryDesc?: T;
+                          places?:
+                            | T
+                            | {
+                                name?: T;
+                                desc?: T;
+                                locations?:
+                                  | T
+                                  | {
+                                      name?: T;
+                                      link?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
   meta?:
     | T
     | {
@@ -9125,6 +12312,415 @@ export interface InnovateSelect<T extends boolean = true> {
                         };
                   };
               id?: T;
+            };
+      };
+  layout?:
+    | T
+    | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InnerPageHeroBannerBlock?:
+          | T
+          | {
+              bannerImage?: T;
+              mobileBannerImage?: T;
+              title?: T;
+              smallTitleText?: T;
+              bannerLink?: T;
+              openInNewTab?: T;
+              breadcrumbs?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    smallText?: T;
+                    id?: T;
+                  };
+              enableSearch?: T;
+              id?: T;
+              blockName?: T;
+            };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
+        InnerPageSliderBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    link?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        LImgRSecBlock?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              themePattern?: T;
+              id?: T;
+              blockName?: T;
+            };
+        IntroPinkTextWithContentBlock?:
+          | T
+          | {
+              backgroundWatermarkText?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        BenefitSectionsBlock?:
+          | T
+          | {
+              benefitSections?:
+                | T
+                | {
+                    sectionTitleLine1?: T;
+                    sectionTitleLine2?: T;
+                    sectionDesc?: T;
+                    label?: T;
+                    image?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          linkUrl?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        volunteerBecameSection?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionDescription?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        InnovatePageSliderBlock?:
+          | T
+          | {
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    content?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        EventsList2026Block?:
+          | T
+          | {
+              eventsCards2026?:
+                | T
+                | {
+                    title?: T;
+                    linkUrl?: T;
+                    cardMedia?: T;
+                    altText?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        WorkNetworkSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              networkData?:
+                | T
+                | {
+                    category?: T;
+                    places?:
+                      | T
+                      | {
+                          name?: T;
+                          desc?: T;
+                          locations?:
+                            | T
+                            | {
+                                name?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        WorkPageImageSectionBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    points?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          para?:
+                            | T
+                            | {
+                                point?: T;
+                                id?: T;
+                              };
+                          imgs?: T;
+                          imgAlt?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        textHoverImageSection?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    page?: T;
+                    customLink?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
             };
       };
   meta?:
@@ -9187,6 +12783,468 @@ export interface VisitSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  layout?:
+    | T
+    | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InnerPageHeroBannerBlock?:
+          | T
+          | {
+              bannerImage?: T;
+              mobileBannerImage?: T;
+              title?: T;
+              smallTitleText?: T;
+              bannerLink?: T;
+              openInNewTab?: T;
+              breadcrumbs?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    smallText?: T;
+                    id?: T;
+                  };
+              enableSearch?: T;
+              id?: T;
+              blockName?: T;
+            };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
+        InnerPageSliderBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    link?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        LImgRSecBlock?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              themePattern?: T;
+              id?: T;
+              blockName?: T;
+            };
+        IntroPinkTextWithContentBlock?:
+          | T
+          | {
+              backgroundWatermarkText?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        BenefitSectionsBlock?:
+          | T
+          | {
+              benefitSections?:
+                | T
+                | {
+                    sectionTitleLine1?: T;
+                    sectionTitleLine2?: T;
+                    sectionDesc?: T;
+                    label?: T;
+                    image?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          linkUrl?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        volunteerBecameSection?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionDescription?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        visitcategory?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    description?: T;
+                    image?: T;
+                    page?: T;
+                    customLink?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        visitDetailSections?: T | VisitDetailSectionsBlockTypeSelect<T>;
+        VisitImageListBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    tenantSections?:
+                      | T
+                      | {
+                          points?:
+                            | T
+                            | {
+                                title?: T;
+                                para?: T;
+                                imgs?: T;
+                                imgAlt?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        visitWellnessBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    tenants?:
+                      | T
+                      | {
+                          points?:
+                            | T
+                            | {
+                                title?: T;
+                                imgs?: T;
+                                imgAlt?: T;
+                                link?: T;
+                                listItems?:
+                                  | T
+                                  | {
+                                      boldText?: T;
+                                      text?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        thingstodoPage?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    tenants?:
+                      | T
+                      | {
+                          points?:
+                            | T
+                            | {
+                                title?: T;
+                                para?: T;
+                                imgs?: T;
+                                imgAlt?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        restaurantsBlock?: T | RestaurantsBlockTypeSelect<T>;
+        ZigZagContent?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkUrl?: T;
+                    linkText?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        chennaiNeighbourhoodBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          imgAlt?: T;
+                          link?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
   meta?:
     | T
     | {
@@ -9247,6 +13305,448 @@ export interface WorkSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  layout?:
+    | T
+    | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InnerPageHeroBannerBlock?:
+          | T
+          | {
+              bannerImage?: T;
+              mobileBannerImage?: T;
+              title?: T;
+              smallTitleText?: T;
+              bannerLink?: T;
+              openInNewTab?: T;
+              breadcrumbs?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    smallText?: T;
+                    id?: T;
+                  };
+              enableSearch?: T;
+              id?: T;
+              blockName?: T;
+            };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
+        InnerPageSliderBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    link?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        LImgRSecBlock?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              themePattern?: T;
+              id?: T;
+              blockName?: T;
+            };
+        IntroPinkTextWithContentBlock?:
+          | T
+          | {
+              backgroundWatermarkText?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        BenefitSectionsBlock?:
+          | T
+          | {
+              benefitSections?:
+                | T
+                | {
+                    sectionTitleLine1?: T;
+                    sectionTitleLine2?: T;
+                    sectionDesc?: T;
+                    label?: T;
+                    image?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          linkUrl?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        volunteerBecameSection?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionDescription?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        textHoverImageSection?:
+          | T
+          | {
+              title?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    page?: T;
+                    customLink?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        WorkNetworkSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              networkData?:
+                | T
+                | {
+                    category?: T;
+                    places?:
+                      | T
+                      | {
+                          name?: T;
+                          desc?: T;
+                          locations?:
+                            | T
+                            | {
+                                name?: T;
+                                link?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        WorkPageImageSectionBlock?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    sectionTitle?: T;
+                    sectionDesc?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    points?:
+                      | T
+                      | {
+                          title?: T;
+                          desc?: T;
+                          para?:
+                            | T
+                            | {
+                                point?: T;
+                                id?: T;
+                              };
+                          imgs?: T;
+                          imgAlt?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        EventsList2026Block?:
+          | T
+          | {
+              eventsCards2026?:
+                | T
+                | {
+                    title?: T;
+                    linkUrl?: T;
+                    cardMedia?: T;
+                    altText?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        EventClosedNoticeBlock?:
+          | T
+          | {
+              badgeText?: T;
+              title?: T;
+              description?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              bgDecorationImage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        SuperChennaiQuizBlock?:
+          | T
+          | {
+              eventTitle?: T;
+              bannerImage?: T;
+              aboutContent?: T;
+              poweredByLogo?: T;
+              sidebarDetails?:
+                | T
+                | {
+                    dateLabel?: T;
+                    timeLabel?: T;
+                    locationLabel?: T;
+                    hostLabel?: T;
+                    teamsLabel?: T;
+                    feeLabel?: T;
+                    registerRoute?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ZigZagContent?:
+          | T
+          | {
+              sections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkUrl?: T;
+                    linkText?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
   meta?:
     | T
     | {
@@ -9305,6 +13805,406 @@ export interface InvestSelect<T extends boolean = true> {
                         };
                   };
               id?: T;
+            };
+      };
+  layout?:
+    | T
+    | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InnerPageHeroBannerBlock?:
+          | T
+          | {
+              bannerImage?: T;
+              mobileBannerImage?: T;
+              title?: T;
+              smallTitleText?: T;
+              bannerLink?: T;
+              openInNewTab?: T;
+              breadcrumbs?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    smallText?: T;
+                    id?: T;
+                  };
+              enableSearch?: T;
+              id?: T;
+              blockName?: T;
+            };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
+        InnerPageSliderBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    link?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        LImgRSecBlock?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              image?: T;
+              imageAlt?: T;
+              themePattern?: T;
+              id?: T;
+              blockName?: T;
+            };
+        IntroPinkTextWithContentBlock?:
+          | T
+          | {
+              backgroundWatermarkText?: T;
+              title?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        BenefitSectionsBlock?:
+          | T
+          | {
+              benefitSections?:
+                | T
+                | {
+                    sectionTitleLine1?: T;
+                    sectionTitleLine2?: T;
+                    sectionDesc?: T;
+                    label?: T;
+                    image?: T;
+                    benefits?:
+                      | T
+                      | {
+                          title?: T;
+                          para?: T;
+                          imgs?: T;
+                          linkUrl?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
+        volunteerBecameSection?:
+          | T
+          | {
+              sectionTitle?: T;
+              sectionDescription?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        investmentCategoryList?:
+          | T
+          | {
+              items?:
+                | T
+                | {
+                    title?: T;
+                    subtitle?: T;
+                    description?: T;
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              backgroundImage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        InvestPageBorderSection?:
+          | T
+          | {
+              tenantInfoSections?:
+                | T
+                | {
+                    title?: T;
+                    iconImage?: T;
+                    imgAlt?: T;
+                    points?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        InvestPageTabBlock?:
+          | T
+          | {
+              tabs?:
+                | T
+                | {
+                    tabTitle?: T;
+                    icon?: T;
+                    heading?: T;
+                    description?: T;
+                    buttonText?: T;
+                    buttonLink?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        InvestPageSliderBlock?:
+          | T
+          | {
+              slides?:
+                | T
+                | {
+                    title?: T;
+                    category?: T;
+                    description?: T;
+                    image?: T;
+                    imgAlt?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        invReasons?: T | InvReasonsBlockTypeSelect<T>;
+        ChenzInvest2026Block?:
+          | T
+          | {
+              categories?:
+                | T
+                | {
+                    categoryTabLabel?: T;
+                    categoryHeadingTitle?: T;
+                    categorySummaryText?: T;
+                    investCards2026?:
+                      | T
+                      | {
+                          cardTitle?: T;
+                          cardDescription?: T;
+                          cardMedia?: T;
+                          cardMediaAltText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
             };
       };
   meta?:
@@ -11611,25 +16511,6 @@ export interface TaskSchedulePublish {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "VideoBlock".
- */
-export interface VideoBlock {
-  source: 'youtube' | 'instagram' | 'mp4';
-  /**
-   * Paste YouTube / Instagram / mp4 URL
-   */
-  url: string;
-  autoplay?: boolean | null;
-  /**
-   * Optional: Add a cover image for Instagram posts
-   */
-  thumbnail?: (number | null) | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'videoBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "BannerBlock".
  */
 export interface BannerBlock {
@@ -11681,6 +16562,25 @@ export interface MediaBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoBlock".
+ */
+export interface VideoBlock {
+  source: 'youtube' | 'instagram' | 'mp4';
+  /**
+   * Paste YouTube / Instagram / mp4 URL
+   */
+  url: string;
+  autoplay?: boolean | null;
+  /**
+   * Optional: Add a cover image for Instagram posts
+   */
+  thumbnail?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'videoBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
