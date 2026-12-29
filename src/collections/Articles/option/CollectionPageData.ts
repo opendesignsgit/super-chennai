@@ -1,5 +1,6 @@
+import IntroTextListingPage from '@/blocks/icon-of-the-month/IntroSection/config'
 import introTextBlock from '@/blocks/InnerPage/SharedBlocks/IntroText/config'
-import IntroTextListingPage from '@/app/(frontend)/icon-of-the-month/blocks/IntroSection/config' 
+// import IntroTextListingPage from '@/app/(frontend)/icon-of-the-month/blocks/IntroSection/config' 
 import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { GlobalConfig } from 'payload'
 
