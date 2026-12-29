@@ -1228,3 +1228,52 @@ export const Pages: CollectionConfig<'pages'> = {
     maxPerDoc: 50,
   },
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+@'
+const fs = require('fs');
+for (const f of ['.env.local', '.env']) {
+  if (fs.existsSync(f)) require('dotenv').config({ path: f, override: false });
+}
+const { Client } = require('pg');
+
+(async () => {
+  const uri = process.env.DATABASE_URI || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!uri) throw new Error('No DATABASE_URI / DATABASE_URL / POSTGRES_URL found');
+  const c = new Client({ connectionString: uri });
+  await c.connect();
+
+  const tables = await c.query(`
+    SELECT tablename
+    FROM pg_tables
+    WHERE schemaname = 'public'
+      AND (tablename = 'invest' OR tablename LIKE 'invest\_%' ESCAPE '\' OR tablename LIKE '\_invest\_v%' ESCAPE '\')
+    ORDER BY tablename;
+  `);
+  console.log('TABLES:', tables.rows.map(r => r.tablename));
+
+  const enums = await c.query(`
+    SELECT t.typname
+    FROM pg_type t
+    JOIN pg_namespace n ON n.oid = t.typnamespace
+    WHERE n.nspname = 'public'
+      AND t.typtype = 'e'
+      AND (t.typname LIKE '%invest%' OR t.typname LIKE '%\_invest\_%')
+    ORDER BY t.typname;
+  `);
+  console.log('ENUMS:', enums.rows.map(r => r.typname));
+
+  await c.end();
+})().catch(e => { console.error(e); process.exit(1); });
+'@ | node

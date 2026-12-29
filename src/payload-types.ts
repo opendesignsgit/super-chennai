@@ -1531,7 +1531,6 @@ export interface Page {
         | VisitDetailSectionsBlockType
         | BecomeVolunteerAltBlockType
         | InvReasonsBlockType
-        | ChennaiMapModalBlockType
         | {
             imgSecs?:
               | {
@@ -4919,19 +4918,6 @@ export interface InvReasonsBlockType {
   id?: string | null;
   blockName?: string | null;
   blockType: 'invReasons';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ChennaiMapModalBlockType".
- */
-export interface ChennaiMapModalBlockType {
-  image: number | Media;
-  altTag?: string | null;
-  closeIcon?: (number | null) | Media;
-  caption?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'chennaiMapModal';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -10158,7 +10144,6 @@ export interface PagesSelect<T extends boolean = true> {
         visitDetailSections?: T | VisitDetailSectionsBlockTypeSelect<T>;
         becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
         invReasons?: T | InvReasonsBlockTypeSelect<T>;
-        chennaiMapModal?: T | ChennaiMapModalBlockTypeSelect<T>;
         chnLivBlock?:
           | T
           | {
@@ -11289,18 +11274,6 @@ export interface InvReasonsBlockTypeSelect<T extends boolean = true> {
             };
         id?: T;
       };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ChennaiMapModalBlockType_select".
- */
-export interface ChennaiMapModalBlockTypeSelect<T extends boolean = true> {
-  image?: T;
-  altTag?: T;
-  closeIcon?: T;
-  caption?: T;
   id?: T;
   blockName?: T;
 }
