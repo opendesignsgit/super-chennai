@@ -12,7 +12,7 @@ export const InvestChennaiReasonsAltBlock: Block = {
     group: 'Common Blocks',
   },
 
-  imageURL: '/images/section-images/invest-section.jpg',
+  imageURL: '/images/sections-image/whychennaiinvest.jpg',
   fields: [
     {
       name: 'sectionHeading',
