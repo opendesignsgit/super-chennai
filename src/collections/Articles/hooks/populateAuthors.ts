@@ -11,18 +11,17 @@ export const populateAuthors: CollectionAfterReadHook = async ({ doc, req: { pay
       const authorDoc = await payload.findByID({
         id: typeof author === 'object' ? author?.id : author,
         collection: 'users',
-        depth: 1, // ✅ for profile image
+        depth: 1, 
       })
 
       if (authorDoc) {
         authorDocs.push(authorDoc)
       }
     } catch {
-      // ignore error
+      
     }
   }
 
-  // ✅ Move OUTSIDE loop
   if (authorDocs.length > 0) {
     doc.populatedAuthors = authorDocs.map((authorDoc) => ({
       id: authorDoc.id,

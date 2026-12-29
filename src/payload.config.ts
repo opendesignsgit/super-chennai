@@ -33,9 +33,6 @@ import { GoluLandingPage } from './collections/GoluContest/GoluLandingPage'
 import { GoluSubmissions } from './collections/GoluContest/GoluSubmissions'
 import { GoluUsers } from './collections/GoluContest/GoluUsers'
 import { Participants } from './collections/GoluContest/Participants'
-import { IconOfMonth } from './collections/IconOfTheMonth'
-import { IconOfMonthPage } from './collections/IconOfTheMonth/Options/CollectionPageData'
-import { IconMonthCategories } from './collections/IconOfTheMonth/Options/icon-month-categories'
 import { Innovate } from './collections/Innovate'
 import { Investments } from './collections/Investments'
 import { Live } from './collections/live'
@@ -77,6 +74,7 @@ import Footer from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
+import { Invest } from './collections/Invest/Index'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -125,10 +123,10 @@ export default buildConfig({
     pool: {
       max: 10,
       connectionString: process.env.DATABASE_URI,
-      connectionTimeoutMillis: 120000,
-      idleTimeoutMillis: 120000,
+      connectionTimeoutMillis: 300000,
+      idleTimeoutMillis: 300000,
     },
-    push: false,
+    // push: false,
   }),
 
   collections: [
@@ -137,12 +135,13 @@ export default buildConfig({
     Media,
     Categories,
     Users,
-    Visit,
-    work,
     Events,
     Investments,
     Live,
     Innovate,
+    Visit,
+    work,
+    Invest,
     InvestmentCategoriesCollection,
     Properties,
     BhkTypes,
@@ -176,8 +175,8 @@ export default buildConfig({
     IPLCategories,
     IplLocations,
     IPLLanguages,
-    IconOfMonth,
-    IconMonthCategories,
+    // IconOfMonth,
+    // IconMonthCategories,
     WhatsApChennai,
     WhatsAppChennaiLocations,
     GoluSubmissions,
@@ -219,15 +218,7 @@ export default buildConfig({
     'http://localhost:3000',
     getServerSideURL(),
   ].filter(Boolean),
-  globals: [
-    Header,
-    Footer,
-    IconOfMonthPage,
-    ArticlesLandingPage,
-    Settings,
-    ContestSettings,
-    GoluLandingPage,
-  ],
+  globals: [Header, Footer, ArticlesLandingPage, Settings, ContestSettings, GoluLandingPage],
   blocks: [ChennaiInvestmentsBlock],
   plugins: [...plugins],
   secret: process.env.PAYLOAD_SECRET,

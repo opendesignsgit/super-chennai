@@ -14,7 +14,7 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
-import { SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
+import { WORK_LAYOUT_BLOCKS } from '@/blocks/registry'
 
 export const work: CollectionConfig<'work'> = {
   slug: 'work',
@@ -25,10 +25,10 @@ export const work: CollectionConfig<'work'> = {
     update: authenticated,
   },
 
-  // defaultPopulate: {
-  //   title: true,
-  //   slug: true,
-  // },
+  defaultPopulate: {
+    title: true,
+    slug: true,
+  },
 
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
@@ -70,7 +70,7 @@ export const work: CollectionConfig<'work'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: SHARED_LAYOUT_BLOCKS,
+              blocks: WORK_LAYOUT_BLOCKS,
               admin: { initCollapsed: true },
             },
           ],
