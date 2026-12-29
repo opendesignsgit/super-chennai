@@ -1,11 +1,8 @@
-import type { CollectionConfig } from 'payload'
-import { slugField } from 'src/fields/slug'
-import { hero } from 'src/heros/config'
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { populatePublishedAt } from '../../hooks/populatePublishedAt'
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
-import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
+import { NammaStoriesGenZStageBlock } from '@/blocks/GenzContentCreatorPage/ChennaiThisYourStage/config'
+import { ContactSalesFormBlock } from '@/blocks/GenzContentCreatorPage/ContactSalesFormGenz/config'
+import { HowToJoinTimelineBlock } from '@/blocks/GenzContentCreatorPage/HowToJoinTimelineBlock/config'
+import { WhyJoinSuperChennaiBlock } from '@/blocks/GenzContentCreatorPage/WhyJoinSuperChennaiBlock/config'
+import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
 import { CricketScoreBlock } from '@/blocks/HomePage/CricketScoreBlock/config'
 import { TrendingChennaiSlider } from '@/blocks/HomePage/TrendingChennaiSlider/config'
 import SecondSectionBlock from '@/blocks/HomePage/WelcomeSction/config'
@@ -13,11 +10,6 @@ import { AboutFoundationsBlock } from '@/blocks/InnerPage/AboutPage/AboutFoundat
 import { AboutIntroBlock } from '@/blocks/InnerPage/AboutPage/AboutIntroBlock/config'
 import { AboutNammaChennaiBlock } from '@/blocks/InnerPage/AboutPage/AboutNammaChennaiSection/config'
 import { VisionMissionBlock } from '@/blocks/InnerPage/AboutPage/AboutVissionMisson/config'
-import { NammaStoriesGenZStageBlock } from '@/blocks/GenzContentCreatorPage/ChennaiThisYourStage/config'
-import { ContactSalesFormBlock } from '@/blocks/GenzContentCreatorPage/ContactSalesFormGenz/config'
-import { HowToJoinTimelineBlock } from '@/blocks/GenzContentCreatorPage/HowToJoinTimelineBlock/config'
-import { WhyJoinSuperChennaiBlock } from '@/blocks/GenzContentCreatorPage/WhyJoinSuperChennaiBlock/config'
-import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
 import { AboutWelcomeSuperChennaiBlockNew } from '@/blocks/InnerPage/AboutPage/AboutWelcomeSuperChennai/config'
 import { AboutWhyChennaiBlock } from '@/blocks/InnerPage/AboutPage/AboutWhyChennai/config'
 import { ArrataiContent } from '@/blocks/InnerPage/ArattaiContent/config'
@@ -99,6 +91,7 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
+import type { CollectionConfig } from 'payload'
 import ContentZoneCarousel from 'src/blocks/HomePage/ContentZoneCarousel/config'
 import EventsCalendarBlock from 'src/blocks/HomePage/EventsCalendar/config'
 import { ExploreBlock } from 'src/blocks/HomePage/Explore/config'
@@ -120,63 +113,14 @@ import IntroTextBlock from 'src/blocks/MainPages/SharedBlocks/IntroText/config'
 import VisitCategory from 'src/blocks/MainPages/Visit/VisitCategory/config'
 import volunteerBecameListBlock from 'src/blocks/MainPages/Volunteer/Volunteers/config'
 import HeroSlider from 'src/blocks/PageBanners/Home/config'
-import { ChennaiNeighbourhoodBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiNeighbourhood/config'
-import { QualityOfLifeBlock } from '@/blocks/InnerPage/SharedBlocks/QualityOfLife/config'
-import { VisitWellnessSectionBlock } from '@/blocks/InnerPage/SharedBlocks/VisitWellness/config'
-import { ContactBlock } from '@/blocks/InnerPage/ContactPage/config'
-import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
-import { PlacesSectionBlock } from '@/blocks/InnerPage/SharedBlocks/PlaceofWorship/config'
-import { LearningLivePageBlock } from '@/blocks/InnerPage/SharedBlocks/LearningLivePage/config'
-import { ChenzInvest2026Block } from '@/blocks/InnerPage/SharedBlocks/InvestSliderWithTab/config'
-import { EventsList2026Block } from '@/blocks/InnerPage/SharedBlocks/ContentList/config'
-import { InfraBoom2026Block } from '@/blocks/InnerPage/SharedBlocks/ManifestoReport/config'
-import { TvCommercials2026Block } from '@/blocks/InnerPage/SharedBlocks/TVCommercials/config'
-import { MediaCoverageBlockMainPage } from '@/blocks/InnerPage/SharedBlocks/MediaCoverageBlockMainPage/config'
-import { MetroMadrasBlock } from '@/blocks/InnerPage/SharedBlocks/MetroMadrasBlock/config'
-import { MetroTheDetailsBlock } from '@/blocks/InnerPage/SharedBlocks/MetroTheDetails/config'
-import { MetroExperienceBlock } from '@/blocks/InnerPage/SharedBlocks/MetroExperience/config'
-import { MetroGuidelinesBlock } from '@/blocks/InnerPage/SharedBlocks/MetroGuidelines/config'
-import { MetroRegistrationBlock } from '@/blocks/InnerPage/SharedBlocks/MetroRegistration/config'
-import { ManifestoSectionBlock } from '@/blocks/InnerPage/SharedBlocks/ManifestoSection/config'
-import { KiteFestivalAboutBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalAboutBlock/config'
-import { KiteFestivalHighlightsBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalHighlights/config'
-import { KiteFestivalHeroBlock } from '@/blocks/InnerPage/SharedBlocks/KiteHeader/config'
-import { KiteFestivalNewFaqBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalNewFaq/config'
-import { EventRegistrationFormBlock } from '../RegistrationSettings/blocks/EventRegistrationForm/config'
-import {
-  BlocksFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  HorizontalRuleFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
-import { VideoBlock } from '@/blocks/VideoBlock/config'
-import { NammaStoriesVideosBlock } from '@/blocks/InnerPage/SharedBlocks/NammaStoriesVideos/config'
-import { EventClosedNoticeBlock } from '@/blocks/InnerPage/SharedBlocks/SummerClipsPhtography/SummerClipsEventsClosed/config'
-import { NammaStoriesNewsArticleBlock } from '@/blocks/InnerPage/SharedBlocks/NammaStoriesTabSection/config'
-import { CarRallyBlock } from '@/blocks/InnerPage/CarRallyPage/config'
-import { NammaStoriesGenZStageBlock } from '@/blocks/GenzContentCreatorPage/ChennaiThisYourStage/config'
-import { WhyJoinSuperChennaiBlock } from '@/blocks/GenzContentCreatorPage/WhyJoinSuperChennaiBlock/config'
-import { HowToJoinTimelineBlock } from '@/blocks/GenzContentCreatorPage/HowToJoinTimelineBlock/config'
-import { ContactSalesFormBlock } from '@/blocks/GenzContentCreatorPage/ContactSalesFormGenz/config'
-import { SuperChennaiQuizBlock } from '@/blocks/InnerPage/Chennai-Quiz/config'
-import { MediaHighlightsGalleryBlock } from '@/blocks/InnerPage/SharedBlocks/ContestMediaHighlightsGalleryBlock/config'
-import { AIArtChallengeBlock } from '@/blocks/InnerPage/SharedBlocks/AIArtChallengeBlock/config'
-import { LetsTalkChennaiBlock } from '@/blocks/InnerPage/SharedBlocks/LetsTalkChennai/config'
-import { BecomeAVolunteerBlock } from '@/blocks/InnerPage/SharedBlocks/BecomeAVolunteer/config'
-import { LiveDetailImageBlock } from '@/blocks/InnerPage/SharedBlocks/LiveDetailImageBlock/config'
-import { ArrataiGalleryBlock } from '@/blocks/InnerPage/ArticleImageCarosel/config'
-import { ArrataiContent } from '@/blocks/InnerPage/ArattaiContent/config'
-import { Chezquizz } from '@/blocks/HomePage/Chenzquizz/config'
-import { InnerPageHeroBannerAltBlock } from '@/blocks/InnerPage/SharedBlocks/InnerPageBannerWithLink/config'
-import { RestaurantsBlock } from '@/blocks/InnerPage/SharedBlocks/RestaurantsSection/config'
-import { ModalFormPopupBlock } from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/config'
-import { VisitDetailSectionsBlock } from '@/blocks/InnerPage/SharedBlocks/VisitDetailSections/config'
-import { BecomeVolunteerAltBlock } from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/config'
-import { InvestChennaiReasonsAltBlock } from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/config'
-// import { KiteFestivalFAQBlock } from '@/blocks/InnerPage/SharedBlocks/KiteFestivalFAQSection/config'
-// import { ChennaiAppsBlock } from '@/blocks/InnerPage/ChennaiApps/config'
+import { slugField } from 'src/fields/slug'
+import { hero } from 'src/heros/config'
+import { authenticated } from '../../access/authenticated'
+import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { populatePublishedAt } from '../../hooks/populatePublishedAt'
+import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
+import { ChennaiMapModalBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -358,189 +302,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 initCollapsed: true,
               },
             },
-            {
-              name: 'content',
-              type: 'richText',
-              editor: lexicalEditor({
-                features: ({ rootFeatures }) => {
-                  return [
-                    ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({
-                      blocks: [
-                        VideoBlock,
-                        EventRegistrationFormBlock,
-                        ExploreBlock,
-                        FunChennaiBlock,
-                        StartupChennaiBlock,
-                        ChennaiInvestmentsBlock,
-                        socialReelSlider,
-                        BecameAVolunteerBlock,
-                        EventsCalendarBlock,
-                        HeroSlider,
-                        Chezquizz,
-                        //###### INNER BLOCKS #############
-                        VisitCategory,
-                        HotelsInChennaiBlock,
-                        volunteerBecameListBlock,
-                        // REUSABLE BLOCK
-                        // RESUSABLE BLOCK NEW #####################
-                        mainPageBannerBlock,
-                        IntroTextBlock,
-
-                        Infography,
-                        TwoColumnFeatureBlock,
-                        Utilities,
-                        ContentZoneCarousel,
-                        // SpotlightGallery,
-                        // AllEvents,
-                        liveIntrorSection,
-                        ChennaiLifeEssentialSection,
-                        investmentCategoryListBlock,
-                        // innovateSlider,
-                        TextHoverImageSection,
-                        // TRENDINGCHENNAI@#########
-                        TrendingChennaiSlider,
-                        SecondSectionBlock,
-
-                        CricketScoreBlock,
-                        // Conclave Pages
-                        ConclaveSuperChennaiBlock,
-                        ConclaveAboutBlock,
-                        ConclaveAgendaBlock,
-                        ConclaveSpeakersBlock,
-                        ConclaveFivePillarsBlock,
-                        ConclaveCtaBlock,
-                        ConclavePartnersBlock,
-                        ConclaveGalleryBlock,
-                        // Conclave Pages
-                        // InnerPageBanner,
-                        InnerPageHeroBannerBlock,
-                        InnerPageHeroBannerAltBlock,
-                        // Faq Page
-                        FaqSectionBlock,
-                        // Faq Page
-                        // About Page
-                        AboutIntroBlock,
-                        AboutWelcomeSuperChennaiBlockNew,
-                        // AboutWelcomeSuperChennaiBlock,
-                        VisionMissionBlock,
-                        AboutFoundationsBlock,
-                        AboutNammaChennaiBlock,
-                        AboutWhyChennaiBlock,
-                        // About Page
-                        // InvestPages,
-                        InvestPageBorderSection,
-                        InvestPageTabBlock,
-                        InvestPageSliderBlock,
-                        // InvestPages,
-                        InnovatePageSliderBlock,
-                        InnovateInfoSectionBlock,
-                        ImagewithContent,
-                        ImageWithoutContentBlock,
-                        TableSectionBlock,
-                        InnerPageSliderBlock,
-                        // common blocks
-                        GallerySliderWithPopupBlock,
-                        LeftImageRightSectionBlock,
-                        BenefitSectionsBlock,
-                        // BenefitSectionsRoseBlock,
-                        IntroPinkTextWithContentBlock,
-                        VisitImageListSectionBlock,
-                        WorkNetworkSectionBlock,
-                        WorkPageImageSectionBlock,
-                        // HealthcareInChennaiBlock,
-                        // ChennaiHealthCareSectionBlock,
-                        // EyeHospitalsBlock,
-
-                        // -------------Live Detail Page Section
-                        HealthCareHospitalsBlock,
-                        RestaurantsBlock,
-                        ModalFormPopupBlock,
-                        VisitDetailSectionsBlock,
-                        BecomeVolunteerAltBlock,
-
-                        InvestChennaiReasonsAltBlock,
-
-                        ChennaiMapModalBlock,
-                        ChennaiLivingSectionBlock,
-                        ThingsToDoBlock,
-                        ChennaiNeighbourhoodBlock,
-                        QualityOfLifeBlock,
-                        // -------------Live Detail Page Section
-
-                        // -------------Visit Detail Page Section
-
-                        VisitWellnessSectionBlock,
-                        // -------------Visit Detail Page Section
-
-                        ContactBlock,
-                        // ChennaiAppsBlock,
-                        ChennaiAppsBlock,
-                        PlacesSectionBlock,
-                        LearningLivePageBlock,
-                        ChenzInvest2026Block,
-
-                        // Manifesto Page
-                        InfraBoom2026Block,
-                        ManifestoSectionBlock,
-                        // Manifesto Page
-                        TvCommercials2026Block,
-                        MediaCoverageBlockMainPage,
-                        //------------------Singe Alone Metro page
-                        MetroMadrasBlock,
-                        MetroTheDetailsBlock,
-                        MetroExperienceBlock,
-                        MetroGuidelinesBlock,
-                        MetroRegistrationBlock,
-                        //------------------Singe Alone Metro page
-
-                        //------------------Kite Festival Page
-
-                        KiteFestivalHeroBlock,
-                        KiteFestivalAboutBlock,
-                        KiteFestivalHighlightsBlock,
-                        KiteFestivalNewFaqBlock,
-                        ArrataiContent,
-                        ArrataiGalleryBlock,
-
-                        // contest-sections
-
-                        EventsList2026Block,
-
-                        NammaStoriesVideosBlock,
-                        NammaStoriesNewsArticleBlock,
-                        EventClosedNoticeBlock,
-
-                        CarRallyBlock,
-                        NammaStoriesGenZStageBlock,
-
-                        WhyJoinSuperChennaiBlock,
-                        HowToJoinTimelineBlock,
-                        ContactSalesFormBlock,
-                        SuperChennaiQuizBlock,
-                        MediaHighlightsGalleryBlock,
-
-                        AIArtChallengeBlock,
-
-                        GlobalSearchBlock,
-                        PopupBannerBlock,
-                        FormPopup,
-
-                        LetsTalkChennaiBlock,
-                        BecomeAVolunteerBlock,
-                        LiveDetailImageBlock,
-                      ],
-                    }),
-                    FixedToolbarFeature(),
-                    InlineToolbarFeature(),
-                    HorizontalRuleFeature(),
-                  ]
-                },
-              }),
-              label: false,
-              // required: true,
-            },
+         
           ],
           label: 'Content',
         },
