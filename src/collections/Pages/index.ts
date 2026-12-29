@@ -120,7 +120,7 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
-import { ChennaiMapModalBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/config'
+// import { ChennaiMapModalBlock } from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/config'
 
 export const Pages: CollectionConfig<'pages'> = {
   slug: 'pages',
@@ -241,7 +241,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 VisitDetailSectionsBlock,
                 BecomeVolunteerAltBlock,
                 InvestChennaiReasonsAltBlock,
-                ChennaiMapModalBlock,
+                // ChennaiMapModalBlock,
                 ChennaiLivingSectionBlock,
                 ThingsToDoBlock,
                 ChennaiNeighbourhoodBlock,
