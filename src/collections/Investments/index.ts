@@ -255,18 +255,7 @@ export const Investments: CollectionConfig<'investments'> = {
                       type: 'upload',
                       relationTo: 'media',
                     },
-                    // {
-                    //   name: 'svgIcon',
-                    //   label: 'SVG Icon',
-                    //   type: 'upload',
-                    //   relationTo: 'media',
-                    //   filterOptions: () => ({
-                    //     mimeType: { equals: 'image/svg+xml' },
-                    //   }),
-                    //   admin: {
-                    //     description: 'Upload an SVG file only.',
-                    //   },
-                    // },
+                 
                   ],
                 },
               ],

@@ -8,7 +8,7 @@ import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
 
-import { LIVE_LAYOUT_BLOCKS, SHARED_LAYOUT_BLOCKS } from '@/blocks/registry'
+import { LIVE_LAYOUT_BLOCKS } from '@/blocks/registry'
 import {
   MetaDescriptionField,
   MetaImageField,
