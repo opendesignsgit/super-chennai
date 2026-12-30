@@ -70,7 +70,7 @@ export default async function VisitPage({ params: paramsPromise }: Args) {
         }}
         slug={slug}
       />
-      <RenderBlocks blocks={layout ?? []} />
+      {/* <RenderBlocks blocks={layout ?? []} /> */}
 
      <div>{(page as any).content && <PageBody content={(page as any).content} />}</div>
     </div>

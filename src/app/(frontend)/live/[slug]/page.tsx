@@ -65,7 +65,7 @@ export default async function LiveDetailPage({ params: paramsPromise }: Args) {
         slug={slug}
       />
 
-      <RenderBlocks blocks={layout ?? []} />
+      {/* <RenderBlocks blocks={layout ?? []} /> */}
 
       {/* <div>{content && <PageBody content={content} />}</div> */}
     </div>
