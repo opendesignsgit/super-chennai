@@ -1277,3 +1277,13 @@ const { Client } = require('pg');
   await c.end();
 })().catch(e => { console.error(e); process.exit(1); });
 '@ | node
+
+
+
+
+
+
+Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue
+npx.cmd payload generate:types
+npx.cmd payload generate:importmap
+npm run dev

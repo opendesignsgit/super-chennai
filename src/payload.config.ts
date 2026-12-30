@@ -74,6 +74,7 @@ import Footer from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
+import { invest } from './collections/Invest'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -125,7 +126,7 @@ export default buildConfig({
       connectionTimeoutMillis: 300000,
       idleTimeoutMillis: 300000,
     },
-    // push: false,
+    push: true,
   }),
 
   collections: [
@@ -137,6 +138,7 @@ export default buildConfig({
     Events,
     Investments,
     Live,
+    invest,
     Innovate,
     Visit,
     work,
