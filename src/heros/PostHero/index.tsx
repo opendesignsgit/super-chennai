@@ -1,21 +1,24 @@
 'use client'
-
 import Link from 'next/link'
 import './style.css'
-
 import GlobalSearch from '@/blocks/HomePage/GlobalSearch/Component'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import { Media } from 'src/components/Media'
 import type { Event, Innovate, Investment, Neighbourhood, Post } from 'src/payload-types'
 import AutoShrinkText from '@/components/Text/AutoShrinkText'
-
+type PostHeroDoc = Post | Event | Innovate | Investment | Neighbourhood
+type DocWithHero = PostHeroDoc & {
+  heroImage?: Post['heroImage'] | null
+  title?: string | null
+}
 export const PostHero: React.FC<{
-  post: Post | Event | Innovate | Investment | Neighbourhood
+  post: PostHeroDoc
 }> = ({ post }) => {
-  const { heroImage, title } = post
+  const doc = post as DocWithHero
+  const heroImage = doc.heroImage
+  const title = doc.title
   const pathname = usePathname()
-
   const [parentCrumb, setParentCrumb] = useState<{ name: string; href: string } | null>(null)
   const ignoredSegments = [
     'visit',
@@ -28,16 +31,13 @@ export const PostHero: React.FC<{
     'volunteer',
     'work',
   ]
-
   const pathSegments = pathname
     .split('/')
     .filter((segment) => segment && !ignoredSegments.includes(segment.toLowerCase()))
-
   const breadcrumbLinks = pathSegments.map((segment, index) => {
     const href = '/' + pathSegments.slice(0, index + 1).join('/')
     return { name: segment.replace(/-/g, ' ').toUpperCase(), href }
   })
-
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 20) {
@@ -54,7 +54,6 @@ export const PostHero: React.FC<{
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
-
   useEffect(() => {
     const storedSlug = sessionStorage.getItem('parentSlug')
     if (storedSlug) {
@@ -64,7 +63,6 @@ export const PostHero: React.FC<{
       sessionStorage.removeItem('parentSlug')
     }
   }, [])
-
   return (
     <div className="accaodomationBannerSection relative min-h-[50vh]">
       {heroImage && typeof heroImage !== 'string' && (

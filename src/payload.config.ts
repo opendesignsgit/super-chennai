@@ -121,7 +121,7 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max: 10,
+      max: 5,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 300000,
       idleTimeoutMillis: 300000,
