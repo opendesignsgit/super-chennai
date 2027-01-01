@@ -16,7 +16,7 @@ export async function generateStaticParams() {
   const visits = await payload.find({
     collection: 'visit',
     draft: false,
-    depth: 2,
+    depth: 1,
     limit: 1000,
     overrideAccess: false,
     pagination: false,
@@ -25,13 +25,9 @@ export async function generateStaticParams() {
     },
   })
 
-  const params = visits.docs
-    ?.filter((doc) => Boolean(doc.slug))
-    .map(({ slug }) => {
-      return { slug }
-    })
-
-  return params
+  return visits.docs
+    .filter((doc) => Boolean(doc.slug) && doc.slug !== 'visit')
+    .map(({ slug }) => ({ slug }))
 }
 
 type Args = {
@@ -40,20 +36,18 @@ type Args = {
   }>
 }
 
-export default async function VisitPage({ params: paramsPromise }: Args) {
+export default async function VisitDetailPage({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const url = '/visit/' + slug
 
-  const page: RequiredDataFromCollectionSlug<'visit'> | null = await queryVisitBySlug({
-    slug,
-  })
+  const post = await queryVisitBySlug({ slug })
 
-  if (!page) {
+  if (!post) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, layout } = page
+  const { hero, layout } = post
 
   return (
     <div>
@@ -70,41 +64,38 @@ export default async function VisitPage({ params: paramsPromise }: Args) {
         }}
         slug={slug}
       />
-      {/* <RenderBlocks blocks={layout ?? []} /> */}
 
-     <div>{(page as any).content && <PageBody content={(page as any).content} />}</div>
+      <RenderBlocks blocks={layout ?? []} />
     </div>
   )
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
+  const post = await queryVisitBySlug({ slug })
 
-  const page = await queryVisitBySlug({
-    slug,
-  })
-
-  return generateMeta({ doc: page })
+  return generateMeta({ doc: post })
 }
 
-const queryVisitBySlug = cache(async ({ slug }: { slug: string }) => {
-  const { isEnabled: draft } = await draftMode()
+const queryVisitBySlug = cache(
+  async ({ slug }: { slug: string }): Promise<RequiredDataFromCollectionSlug<'visit'> | null> => {
+    const { isEnabled: draft } = await draftMode()
+    const payload = await getPayload({ config: configPromise })
 
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'visit',
-    draft,
-    depth: 2,
-    limit: 1,
-    pagination: false,
-    overrideAccess: draft,
-    where: {
-      slug: {
-        equals: slug,
+    const result = await payload.find({
+      collection: 'visit',
+      draft,
+      depth: 2,
+      limit: 1,
+      overrideAccess: draft,
+      pagination: false,
+      where: {
+        slug: {
+          equals: slug,
+        },
       },
-    },
-  })
+    })
 
-  return result.docs?.[0] || null
-})
+    return (result.docs?.[0] as RequiredDataFromCollectionSlug<'visit'> | undefined) || null
+  },
+)

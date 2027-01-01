@@ -64,7 +64,7 @@ export default async function WorkDetailPage({ params: paramsPromise }: Args) {
         slug={slug}
       />
 
-      {/* <RenderBlocks blocks={layout ?? []} /> */}
+      <RenderBlocks blocks={layout ?? []} />
     </div>
   )
 }
