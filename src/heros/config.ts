@@ -111,7 +111,7 @@ export const hero: Field = {
       type: 'upload',
       label: 'Banner Image',
       relationTo: 'media',
-      required: true,
+      // required: true,
       admin: {
         condition: isNotNone,
       },

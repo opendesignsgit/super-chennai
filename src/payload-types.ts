@@ -3139,6 +3139,30 @@ export interface Visit {
           }
         | {
             /**
+             * Maximum 15 characters allowed
+             */
+            heading: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            description: string;
+            essentials?:
+              | {
+                  /**
+                   * Maximum 500 characters allowed
+                   */
+                  text: string;
+                  page?: (number | null) | Live;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiLifeEssentials';
+          }
+        | {
+            /**
              * Maximum 100 characters allowed
              */
             title: string;
@@ -3413,165 +3437,6 @@ export interface ModalFormPopupBlockType {
   id?: string | null;
   blockName?: string | null;
   blockType: 'modalFormPopupBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "VisitDetailSectionsBlockType".
- */
-export interface VisitDetailSectionsBlockType {
-  backgroundText?: string | null;
-  introHeading: string;
-  introDescription?: string | null;
-  detailSections?:
-    | {
-        title: string;
-        image?: (number | null) | Media;
-        rating?: number | null;
-        knowMoreLabel?: string | null;
-        link1?: string | null;
-        viewLocationLabel?: string | null;
-        link2?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'visitDetailSections';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RestaurantsBlockType".
- */
-export interface RestaurantsBlockType {
-  heading?: string | null;
-  /**
-   * Points with a date within these many days will show the NEW badge.
-   */
-  newBatchDays?: number | null;
-  sections?:
-    | {
-        title?: string | null;
-        points?:
-          | {
-              name?: string | null;
-              date?: string | null;
-              description?: string | null;
-              subDescription?: string | null;
-              locations?:
-                | {
-                    label?: string | null;
-                    link?: string | null;
-                    id?: string | null;
-                  }[]
-                | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'restaurantsBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "investments".
- */
-export interface Investment {
-  id: number;
-  title: string;
-  heroImage?: (number | null) | Media;
-  /**
-   * This image will be used as the featured image for Slides.
-   */
-  FeaturedImage?: (number | null) | Media;
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: string;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  relatedinvestments?: (number | Investment)[] | null;
-  categories?: (number | Category)[] | null;
-  meta?: {
-    title?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-    description?: string | null;
-  };
-  investments?:
-    | {
-        /**
-         * Maximum 100 characters allowed
-         */
-        sectionTitle: string;
-        /**
-         * Maximum 500 characters allowed
-         */
-        sectionDescription?: string | null;
-        sectionImage?: (number | null) | Media;
-        investmentItems?:
-          | {
-              /**
-               * Maximum 100 characters allowed
-               */
-              title: string;
-              /**
-               * Maximum 500 characters allowed
-               */
-              description?: string | null;
-              image?: (number | null) | Media;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  publishedAt?: string | null;
-  authors?: (number | User)[] | null;
-  populatedAuthors?:
-    | {
-        id?: string | null;
-        name?: string | null;
-      }[]
-    | null;
-  slug?: string | null;
-  slugLock?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ChezquizzBlock".
- */
-export interface ChezquizzBlock {
-  heading: string;
-  paragraphs: {
-    text: string;
-    id?: string | null;
-  }[];
-  buttonLabel: string;
-  buttonLink: string;
-  openInNewTab?: boolean | null;
-  centralSketch?: (number | null) | Media;
-  templeSketch?: (number | null) | Media;
-  lighthouseSketch?: (number | null) | Media;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'chezquizz';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3963,6 +3828,165 @@ export interface Live {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VisitDetailSectionsBlockType".
+ */
+export interface VisitDetailSectionsBlockType {
+  backgroundText?: string | null;
+  introHeading: string;
+  introDescription?: string | null;
+  detailSections?:
+    | {
+        title: string;
+        image?: (number | null) | Media;
+        rating?: number | null;
+        knowMoreLabel?: string | null;
+        link1?: string | null;
+        viewLocationLabel?: string | null;
+        link2?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'visitDetailSections';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantsBlockType".
+ */
+export interface RestaurantsBlockType {
+  heading?: string | null;
+  /**
+   * Points with a date within these many days will show the NEW badge.
+   */
+  newBatchDays?: number | null;
+  sections?:
+    | {
+        title?: string | null;
+        points?:
+          | {
+              name?: string | null;
+              date?: string | null;
+              description?: string | null;
+              subDescription?: string | null;
+              locations?:
+                | {
+                    label?: string | null;
+                    link?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'restaurantsBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "investments".
+ */
+export interface Investment {
+  id: number;
+  title: string;
+  heroImage?: (number | null) | Media;
+  /**
+   * This image will be used as the featured image for Slides.
+   */
+  FeaturedImage?: (number | null) | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedinvestments?: (number | Investment)[] | null;
+  categories?: (number | Category)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  investments?:
+    | {
+        /**
+         * Maximum 100 characters allowed
+         */
+        sectionTitle: string;
+        /**
+         * Maximum 500 characters allowed
+         */
+        sectionDescription?: string | null;
+        sectionImage?: (number | null) | Media;
+        investmentItems?:
+          | {
+              /**
+               * Maximum 100 characters allowed
+               */
+              title: string;
+              /**
+               * Maximum 500 characters allowed
+               */
+              description?: string | null;
+              image?: (number | null) | Media;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  publishedAt?: string | null;
+  authors?: (number | User)[] | null;
+  populatedAuthors?:
+    | {
+        id?: string | null;
+        name?: string | null;
+      }[]
+    | null;
+  slug?: string | null;
+  slugLock?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ChezquizzBlock".
+ */
+export interface ChezquizzBlock {
+  heading: string;
+  paragraphs: {
+    text: string;
+    id?: string | null;
+  }[];
+  buttonLabel: string;
+  buttonLink: string;
+  openInNewTab?: boolean | null;
+  centralSketch?: (number | null) | Media;
+  templeSketch?: (number | null) | Media;
+  lighthouseSketch?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'chezquizz';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "work".
  */
 export interface Work {
@@ -4026,6 +4050,43 @@ export interface Work {
   layout?:
     | (
         | {
+            /**
+             * Maximum 50 characters allowed
+             */
+            heading: string;
+            image: number | Media;
+            backgroundColor?:
+              | ('gradient-1' | 'gradient-2' | 'gradient-3' | 'gradient-4' | 'gradient-5' | 'gradient-6')
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mainPageBanner';
+          }
+        | {
+            showMarquee?: boolean | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            marqueeText?: string | null;
+            marqueeTextSize?: ('sm' | 'lg') | null;
+            /**
+             * Maximum 50 characters allowed
+             */
+            title: string;
+            /**
+             * Maximum 400 characters allowed
+             */
+            highlightedText: string;
+            /**
+             * Maximum 800 characters allowed
+             */
+            description: string;
+            backgroundType: 'none' | 'background';
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'introTextBlock';
+          }
+        | {
             bannerImage: number | Media;
             /**
              * If left empty, the desktop image will be used on mobile screens as fallback.
@@ -4057,6 +4118,7 @@ export interface Work {
             blockName?: string | null;
             blockType: 'InnerPageHeroBannerBlock';
           }
+        | InnerPageHeroBannerAltBlockType
         | {
             mainTitle?: string | null;
             subTitle?: string | null;
@@ -4071,6 +4133,50 @@ export interface Work {
             id?: string | null;
             blockName?: string | null;
             blockType: 'InnerPageSliderBlock';
+          }
+        | {
+            sectionTitle?: string | null;
+            mainImage: number | Media;
+            contentBlocks?:
+              | {
+                  type?: ('paragraph' | 'list') | null;
+                  paragraphText?: string | null;
+                  listItems?:
+                    | {
+                        itemText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImagewithContent';
+          }
+        | {
+            mainTitle?: string | null;
+            paragraphBlocks?:
+              | {
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cards?:
+              | {
+                  cardTitle: string;
+                  bulletPoints?:
+                    | {
+                        pointText?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ImageWithoutContentBlock';
           }
         | {
             title?: string | null;
@@ -4120,6 +4226,108 @@ export interface Work {
             blockType: 'BenefitSectionsBlock';
           }
         | {
+            mainTitle?: string | null;
+            subTitle?: string | null;
+            headers?:
+              | {
+                  title: string;
+                  id?: string | null;
+                }[]
+              | null;
+            rows?:
+              | {
+                  columns?:
+                    | {
+                        text?: string | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'TableSectionBlock';
+          }
+        | {
+            heading: string;
+            images: (number | Media)[];
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'GallerySliderWithPopupBlock';
+          }
+        | {
+            /**
+             * Maximum 100 characters allowed
+             */
+            heading?: string | null;
+            /**
+             * Maximum 400 characters allowed
+             */
+            description?: string | null;
+            /**
+             * Select whether to display videos or images in the slider
+             */
+            contentType: 'video' | 'image';
+            /**
+             * If enabled, videos will be shown as thumbnails only without autoplay/play buttons.
+             */
+            showVideoThumbnailOnly?: boolean | null;
+            /**
+             * Add images with optional links. Shown automatically in the slider if the Instagram Reels API fails or has no matching items.
+             */
+            fallbackImages?:
+              | {
+                  image: number | Media;
+                  link?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'socialReelSlider';
+          }
+        | {
+            /**
+             * Short heading (max 100 characters)
+             */
+            heading?: string | null;
+            /**
+             * Main title (max 100 characters)
+             */
+            title?: string | null;
+            /**
+             * Short description (max 600 characters)
+             */
+            description?: string | null;
+            page?: (number | null) | Page;
+            /**
+             * This will override the selected page link if provided.
+             */
+            customLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'becameAVolunteer';
+          }
+        | {
+            mainTitle: string;
+            mainDescription?: string | null;
+            volunteerSections?:
+              | {
+                  title: string;
+                  description: string;
+                  image: number | Media;
+                  linkText?: string | null;
+                  linkUrl?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'BecomeAVolunteerBlock';
+          }
+        | BecomeVolunteerAltBlockType
+        | {
             /**
              * Maximum 200 characters allowed
              */
@@ -4132,6 +4340,85 @@ export interface Work {
             id?: string | null;
             blockName?: string | null;
             blockType: 'volunteerBecameSection';
+          }
+        | {
+            mainTitleLine1: string;
+            mainTitleLine2: string;
+            description: string;
+            tagline?: string | null;
+            buttonText?: string | null;
+            buttonLink?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'LetsTalkChennaiBlock';
+          }
+        | ModalFormPopupBlockType
+        | {
+            heading: string;
+            description?: string | null;
+            buttonText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formPopup';
+          }
+        | {
+            enablePopup?: boolean | null;
+            isGlobal?: boolean | null;
+            /**
+             * Choose pages where popup should appear
+             */
+            selectedPages?: (number | Page)[] | null;
+            popupImage: number | Media;
+            redirectLink?: string | null;
+            openInNewTab?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'popupBanner';
+          }
+        | {
+            placeholderText: string;
+            buttonText: string;
+            enableFilters?: boolean | null;
+            filters?:
+              | {
+                  label: string;
+                  options?:
+                    | {
+                        value: string;
+                        label: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'globalSearch';
+          }
+        | {
+            /**
+             * Maximum 15 characters allowed
+             */
+            heading: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            description: string;
+            essentials?:
+              | {
+                  /**
+                   * Maximum 500 characters allowed
+                   */
+                  text: string;
+                  page?: (number | null) | Live;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiLifeEssentials';
           }
         | {
             /**
@@ -4986,6 +5273,30 @@ export interface Invest {
             blockType: 'globalSearch';
           }
         | {
+            /**
+             * Maximum 15 characters allowed
+             */
+            heading: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            description: string;
+            essentials?:
+              | {
+                  /**
+                   * Maximum 500 characters allowed
+                   */
+                  text: string;
+                  page?: (number | null) | Live;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiLifeEssentials';
+          }
+        | {
             items: {
               /**
                * Maximum 30 characters allowed
@@ -5512,6 +5823,30 @@ export interface Innovate {
             id?: string | null;
             blockName?: string | null;
             blockType: 'globalSearch';
+          }
+        | {
+            /**
+             * Maximum 15 characters allowed
+             */
+            heading: string;
+            /**
+             * Maximum 500 characters allowed
+             */
+            description: string;
+            essentials?:
+              | {
+                  /**
+                   * Maximum 500 characters allowed
+                   */
+                  text: string;
+                  page?: (number | null) | Live;
+                  image: number | Media;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'chennaiLifeEssentials';
           }
         | {
             slides?:
@@ -11688,6 +12023,22 @@ export interface InvestSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        chennaiLifeEssentials?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              essentials?:
+                | T
+                | {
+                    text?: T;
+                    page?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         investmentCategoryList?:
           | T
           | {
@@ -12143,6 +12494,22 @@ export interface InnovateSelect<T extends boolean = true> {
                           label?: T;
                           id?: T;
                         };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        chennaiLifeEssentials?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              essentials?:
+                | T
+                | {
+                    text?: T;
+                    page?: T;
+                    image?: T;
                     id?: T;
                   };
               id?: T;
@@ -12617,6 +12984,22 @@ export interface VisitSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        chennaiLifeEssentials?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              essentials?:
+                | T
+                | {
+                    text?: T;
+                    page?: T;
+                    image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         visitcategory?:
           | T
           | {
@@ -12838,6 +13221,28 @@ export interface WorkSelect<T extends boolean = true> {
   layout?:
     | T
     | {
+        mainPageBanner?:
+          | T
+          | {
+              heading?: T;
+              image?: T;
+              backgroundColor?: T;
+              id?: T;
+              blockName?: T;
+            };
+        introTextBlock?:
+          | T
+          | {
+              showMarquee?: T;
+              marqueeText?: T;
+              marqueeTextSize?: T;
+              title?: T;
+              highlightedText?: T;
+              description?: T;
+              backgroundType?: T;
+              id?: T;
+              blockName?: T;
+            };
         InnerPageHeroBannerBlock?:
           | T
           | {
@@ -12859,6 +13264,7 @@ export interface WorkSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        innerPageHeroBannerAlt?: T | InnerPageHeroBannerAltBlockTypeSelect<T>;
         InnerPageSliderBlock?:
           | T
           | {
@@ -12870,6 +13276,52 @@ export interface WorkSelect<T extends boolean = true> {
                     title?: T;
                     link?: T;
                     image?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImagewithContent?:
+          | T
+          | {
+              sectionTitle?: T;
+              mainImage?: T;
+              contentBlocks?:
+                | T
+                | {
+                    type?: T;
+                    paragraphText?: T;
+                    listItems?:
+                      | T
+                      | {
+                          itemText?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ImageWithoutContentBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              paragraphBlocks?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              cards?:
+                | T
+                | {
+                    cardTitle?: T;
+                    bulletPoints?:
+                      | T
+                      | {
+                          pointText?: T;
+                          id?: T;
+                        };
                     id?: T;
                   };
               id?: T;
@@ -12925,12 +13377,164 @@ export interface WorkSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        TableSectionBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              subTitle?: T;
+              headers?:
+                | T
+                | {
+                    title?: T;
+                    id?: T;
+                  };
+              rows?:
+                | T
+                | {
+                    columns?:
+                      | T
+                      | {
+                          text?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        GallerySliderWithPopupBlock?:
+          | T
+          | {
+              heading?: T;
+              images?: T;
+              id?: T;
+              blockName?: T;
+            };
+        socialReelSlider?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              contentType?: T;
+              showVideoThumbnailOnly?: T;
+              fallbackImages?:
+                | T
+                | {
+                    image?: T;
+                    link?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becameAVolunteer?:
+          | T
+          | {
+              heading?: T;
+              title?: T;
+              description?: T;
+              page?: T;
+              customLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        BecomeAVolunteerBlock?:
+          | T
+          | {
+              mainTitle?: T;
+              mainDescription?: T;
+              volunteerSections?:
+                | T
+                | {
+                    title?: T;
+                    description?: T;
+                    image?: T;
+                    linkText?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        becomeVolunteerAlt?: T | BecomeVolunteerAltBlockTypeSelect<T>;
         volunteerBecameSection?:
           | T
           | {
               sectionTitle?: T;
               sectionDescription?: T;
               buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        LetsTalkChennaiBlock?:
+          | T
+          | {
+              mainTitleLine1?: T;
+              mainTitleLine2?: T;
+              description?: T;
+              tagline?: T;
+              buttonText?: T;
+              buttonLink?: T;
+              id?: T;
+              blockName?: T;
+            };
+        modalFormPopupBlock?: T | ModalFormPopupBlockTypeSelect<T>;
+        formPopup?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              buttonText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        popupBanner?:
+          | T
+          | {
+              enablePopup?: T;
+              isGlobal?: T;
+              selectedPages?: T;
+              popupImage?: T;
+              redirectLink?: T;
+              openInNewTab?: T;
+              id?: T;
+              blockName?: T;
+            };
+        globalSearch?:
+          | T
+          | {
+              placeholderText?: T;
+              buttonText?: T;
+              enableFilters?: T;
+              filters?:
+                | T
+                | {
+                    label?: T;
+                    options?:
+                      | T
+                      | {
+                          value?: T;
+                          label?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        chennaiLifeEssentials?:
+          | T
+          | {
+              heading?: T;
+              description?: T;
+              essentials?:
+                | T
+                | {
+                    text?: T;
+                    page?: T;
+                    image?: T;
+                    id?: T;
+                  };
               id?: T;
               blockName?: T;
             };

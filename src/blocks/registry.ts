@@ -1,5 +1,5 @@
-import { AboutIntroBlock } from '@/blocks/InnerPage/AboutPage/AboutIntroBlock/config'
 import BecameAVolunteerBlock from '@/blocks/HomePage/Volunteer/config'
+import { AboutIntroBlock } from '@/blocks/InnerPage/AboutPage/AboutIntroBlock/config'
 import { SuperChennaiQuizBlock } from '@/blocks/InnerPage/Chennai-Quiz/config'
 import { BecomeVolunteerAltBlock } from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/config'
 import { BecomeAVolunteerBlock } from '@/blocks/InnerPage/SharedBlocks/BecomeAVolunteer/config'
@@ -19,10 +19,8 @@ import { ChenzInvest2026Block } from '@/blocks/InnerPage/SharedBlocks/InvestSlid
 import { LearningLivePageBlock } from '@/blocks/InnerPage/SharedBlocks/LearningLivePage/config'
 import { LeftImageRightSectionBlock } from '@/blocks/InnerPage/SharedBlocks/LeftImageRightSection/config'
 import { LetsTalkChennaiBlock } from '@/blocks/InnerPage/SharedBlocks/LetsTalkChennai/config'
-import { LiveDetailImageBlock } from '@/blocks/InnerPage/SharedBlocks/LiveDetailImageBlock/config'
 import { ChennaiLivingSectionBlock } from '@/blocks/InnerPage/SharedBlocks/LiveSplitImageFeatureBlock/config'
 import { ModalFormPopupBlock } from '@/blocks/InnerPage/SharedBlocks/ModalFormPopuP/config'
-import { PlacesSectionBlock } from '@/blocks/InnerPage/SharedBlocks/PlaceofWorship/config'
 import { QualityOfLifeBlock } from '@/blocks/InnerPage/SharedBlocks/QualityOfLife/config'
 import { RestaurantsBlock } from '@/blocks/InnerPage/SharedBlocks/RestaurantsSection/config'
 import { EventClosedNoticeBlock } from '@/blocks/InnerPage/SharedBlocks/SummerClipsPhtography/SummerClipsEventsClosed/config'
@@ -44,7 +42,6 @@ import ChennaiLifeEssentialSection from '@/blocks/MainPages/Live/ChennaiLifeEsse
 import mainPageBannerBlock from '@/blocks/MainPages/SharedBlocks/Banner/config'
 import { FormPopup } from '@/blocks/MainPages/SharedBlocks/FormPopup/config'
 import IntroTextBlock from '@/blocks/MainPages/SharedBlocks/IntroText/config'
-import liveIntrorSection from '@/blocks/MainPages/SharedBlocks/IntroTextWithImage/config'
 import VisitCategory from '@/blocks/MainPages/Visit/VisitCategory/config'
 import volunteerBecameListBlock from '@/blocks/MainPages/Volunteer/Volunteers/config'
 import TextHoverImageSection from '@/blocks/MainPages/Work/Works/config'
@@ -88,29 +85,11 @@ const COMMON_INNER_BLOCKS: Block[] = [
   FormPopup,
   PopupBannerBlock,
   GlobalSearchBlock,
+  ChennaiLifeEssentialSection
 ]
 
-const LIVE_COMMON_INNER_BLOCKS: Block[] = dedupeBlocks([
-  InnerPageHeroBannerBlock,
-  InnerPageSliderBlock,
-  LeftImageRightSectionBlock,
-  IntroPinkTextWithContentBlock,
-  BenefitSectionsBlock,
-  volunteerBecameListBlock,
-])
-
-export const WORK_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
-  ...LIVE_COMMON_INNER_BLOCKS,
-  TextHoverImageSection,
-  WorkNetworkSectionBlock,
-  WorkPageImageSectionBlock,
-  EventsList2026Block,
-  EventClosedNoticeBlock,
-  SuperChennaiQuizBlock,
-  HotelsInChennaiBlock,
-])
-
 export const LIVE_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
+  ...COMMON_INNER_BLOCKS,
   InnerPageHeroBannerBlock,
   InnerPageSliderBlock,
   IntroPinkTextWithContentBlock,
@@ -121,6 +100,17 @@ export const LIVE_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
   HealthCareHospitalsBlock,
   AboutIntroBlock,
   ThingsToDoBlock,
+])
+
+export const WORK_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
+  ...COMMON_INNER_BLOCKS,
+  TextHoverImageSection,
+  WorkNetworkSectionBlock,
+  WorkPageImageSectionBlock,
+  EventsList2026Block,
+  EventClosedNoticeBlock,
+  SuperChennaiQuizBlock,
+  HotelsInChennaiBlock,
 ])
 
 export const VISIT_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
