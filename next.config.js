@@ -53,33 +53,54 @@ const nextConfig = {
         source: '/events-in-chennai/:slug',
         destination: '/chennai-events/:slug',
       },
-      // {
-      //   source: '/live/:slug',
-      //   destination: '/:slug',
-      // },
-      // {
-      //   source: '/visit/:slug',
-      //   destination: '/:slug',
-      // },
-      // {
-      //   source: '/invest/:slug',
-      //   destination: '/:slug',
-      // },
-      // {
-      //   source: '/work/:slug',
-      //   destination: '/:slug',
-      // },
-      // {
-      //   source: '/innovate/:slug',
-      //   destination: '/:slug',
-      // },
-
-      // {
-      //   source: '/invest/:slug((?!chennai-events$).*)',
-      //   destination: '/:slug',
-      // },
-
-    
+      {
+        source: '/live-sitemap.xml',
+        destination: '/api/sitemaps/live',
+      },
+      {
+        source: '/visit-sitemap.xml',
+        destination: '/api/sitemaps/visit',
+      },
+      {
+        source: '/work-sitemap.xml',
+        destination: '/api/sitemaps/work',
+      },
+      {
+        source: '/invest-sitemap.xml',
+        destination: '/api/sitemaps/invest',
+      },
+      {
+        source: '/innovate-sitemap.xml',
+        destination: '/api/sitemaps/innovate',
+      },
+      {
+        source: '/voice-of-chennai-sitemap.xml',
+        destination: '/api/sitemaps/voice-of-chennai',
+      },
+      {
+        source: '/neighbourhood-sitemap.xml',
+        destination: '/api/sitemaps/neighbourhood',
+      },
+      {
+        source: '/properties-sitemap.xml',
+        destination: '/api/sitemaps/properties',
+      },
+      {
+        source: '/golu-contest-sitemap.xml',
+        destination: '/api/sitemaps/golu-contest',
+      },
+      {
+        source: '/blog-sitemap.xml',
+        destination: '/api/sitemaps/blog',
+      },
+      {
+        source: '/cricket-score-sitemap.xml',
+        destination: '/api/sitemaps/cricket-score',
+      },
+      {
+        source: '/trending-chennai-sitemap.xml',
+        destination: '/api/sitemaps/trending-chennai',
+      },
     ]
   },
   reactStrictMode: true,

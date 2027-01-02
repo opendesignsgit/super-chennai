@@ -10,22 +10,6 @@ interface PageProps {
   }>
 }
 
-// export async function generateStaticParams() {
-//   try {
-//     const payload = await getPayload({ config })
-//     const contests = await payload.find({
-//       collection: 'golu-contest',
-//       limit: 100,
-//     })
-
-//     return contests.docs.map((doc) => ({
-//       slug: doc.slug,
-//     }))
-//   } catch {
-//     return []
-//   }
-// }
-
 export async function generateStaticParams() {
   try {
     const payload = await getPayload({ config })

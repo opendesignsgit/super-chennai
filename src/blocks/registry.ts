@@ -1,3 +1,4 @@
+import { AboutIntroBlock } from '@/blocks/InnerPage/AboutPage/AboutIntroBlock/config'
 import BecameAVolunteerBlock from '@/blocks/HomePage/Volunteer/config'
 import { SuperChennaiQuizBlock } from '@/blocks/InnerPage/Chennai-Quiz/config'
 import { BecomeVolunteerAltBlock } from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/config'
@@ -62,7 +63,7 @@ const dedupeBlocks = (blocks: Block[]): Block[] =>
   )
 
 /**
- * Common lightweight blocks shared across Work, Live, Visit, Innovate, and Invest
+ * Common lightweight blocks shared across Work, Visit, Innovate, and Invest
  */
 const COMMON_INNER_BLOCKS: Block[] = [
   mainPageBannerBlock,
@@ -89,8 +90,17 @@ const COMMON_INNER_BLOCKS: Block[] = [
   GlobalSearchBlock,
 ]
 
+const LIVE_COMMON_INNER_BLOCKS: Block[] = dedupeBlocks([
+  InnerPageHeroBannerBlock,
+  InnerPageSliderBlock,
+  LeftImageRightSectionBlock,
+  IntroPinkTextWithContentBlock,
+  BenefitSectionsBlock,
+  volunteerBecameListBlock,
+])
+
 export const WORK_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
-  ...COMMON_INNER_BLOCKS,
+  ...LIVE_COMMON_INNER_BLOCKS,
   TextHoverImageSection,
   WorkNetworkSectionBlock,
   WorkPageImageSectionBlock,
@@ -101,21 +111,17 @@ export const WORK_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
 ])
 
 export const LIVE_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
-  ...COMMON_INNER_BLOCKS,
-  liveIntrorSection,
-  ChennaiLifeEssentialSection,
+  InnerPageHeroBannerBlock,
+  InnerPageSliderBlock,
+  IntroPinkTextWithContentBlock,
+  BenefitSectionsBlock,
   ChennaiLivingSectionBlock,
-  LiveDetailImageBlock,
   LearningLivePageBlock,
   QualityOfLifeBlock,
-  ChennaiNeighbourhoodBlock,
   HealthCareHospitalsBlock,
-  RestaurantsBlock,
-  HotelsInChennaiBlock,
-  PlacesSectionBlock,
+  AboutIntroBlock,
+  ThingsToDoBlock,
 ])
-
-// #### LIVE COMPLEATED ##########
 
 export const VISIT_LAYOUT_BLOCKS: Block[] = dedupeBlocks([
   ...COMMON_INNER_BLOCKS,
