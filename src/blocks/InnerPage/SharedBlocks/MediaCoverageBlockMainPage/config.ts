@@ -1,8 +1,8 @@
 import { Block } from 'payload'
 
-export const MediaCoverageBlockMainPage: Block = {
+export const createMediaCoverageBlockMainPage = (dbName = 'media_coverage_main_page'): Block => ({
   slug: 'MediaCoverageBlockMainPage',
-  dbName: 'media_coverage_main_page',
+  dbName,
   labels: {
     singular: 'Media Coverage Section (Main Page)',
     plural: 'Media Coverage Sections (Main Page)',
@@ -26,7 +26,6 @@ export const MediaCoverageBlockMainPage: Block = {
       defaultValue:
         'Stay updated with the latest images, videos, and highlights from SuperChennai’s events, announcements, and developments.',
     },
-    // Tab 1: News Articles (E-Paper)
     {
       name: 'newsArticle',
       type: 'array',
@@ -38,12 +37,7 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Publisher / Publication & Date (e.g. Chennaiglitz | July 24, 2026)',
           required: true,
         },
-        {
-          name: 'EventsCalendarTitle',
-          type: 'text',
-          label: 'Article Title',
-          required: true,
-        },
+        { name: 'EventsCalendarTitle', type: 'text', label: 'Article Title', required: true },
         {
           name: 'image',
           type: 'upload',
@@ -51,15 +45,9 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Thumbnail Image',
           required: true,
         },
-        {
-          name: 'link',
-          type: 'text',
-          label: 'Article URL',
-          required: true,
-        },
+        { name: 'link', type: 'text', label: 'Article URL', required: true },
       ],
     },
-    // Tab 2: Newspaper Clippings (Print Photos)
     {
       name: 'newsPhotos',
       type: 'array',
@@ -77,11 +65,7 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Clipping Title Header',
           required: true,
         },
-        {
-          name: 'title',
-          type: 'text',
-          label: 'Secondary Title (Optional)',
-        },
+        { name: 'title', type: 'text', label: 'Secondary Title (Optional)' },
         {
           name: 'image',
           type: 'upload',
@@ -96,14 +80,9 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Full High-Res Clipping Image (Popup)',
           required: true,
         },
-        {
-          name: 'description',
-          type: 'textarea',
-          label: 'Popup Modal Description',
-        },
+        { name: 'description', type: 'textarea', label: 'Popup Modal Description' },
       ],
     },
-    // Tab 3: Youtube Channels / Coverage
     {
       name: 'youtubeChannel',
       type: 'array',
@@ -121,11 +100,7 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Channel Name / Video Title',
           required: true,
         },
-        {
-          name: 'title',
-          type: 'text',
-          label: 'Secondary Title (Optional)',
-        },
+        { name: 'title', type: 'text', label: 'Secondary Title (Optional)' },
         {
           name: 'image',
           type: 'upload',
@@ -133,13 +108,12 @@ export const MediaCoverageBlockMainPage: Block = {
           label: 'Video Cover / Thumbnail',
           required: true,
         },
-        {
-          name: 'link',
-          type: 'text',
-          label: 'YouTube Video Link',
-          required: true,
-        },
+        { name: 'link', type: 'text', label: 'YouTube Video Link', required: true },
       ],
     },
   ],
-}
+})
+
+export const MediaCoverageBlockMainPage: Block = createMediaCoverageBlockMainPage(
+  'media_coverage_main_page',
+)

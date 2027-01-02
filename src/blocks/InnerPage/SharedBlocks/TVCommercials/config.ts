@@ -1,13 +1,12 @@
 import { Block } from 'payload'
 
-export const TvCommercials2026Block: Block = {
+export const createTvCommercials2026Block = (dbName = 'tvc_2026'): Block => ({
   slug: 'TvCommercials2026Block',
-  dbName: 'tvc_2026',
+  dbName,
   labels: {
     singular: 'TV Commercials 2026 Section',
     plural: 'TV Commercials 2026 Sections',
   },
-
   imageURL: '/images/sections-image/tvcommricalsec.jpg',
   admin: {
     group: 'Media Coverage',
@@ -55,4 +54,6 @@ export const TvCommercials2026Block: Block = {
       ],
     },
   ],
-}
+})
+
+export const TvCommercials2026Block: Block = createTvCommercials2026Block('tvc_2026')
