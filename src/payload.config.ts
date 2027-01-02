@@ -126,7 +126,7 @@ export default buildConfig({
       connectionTimeoutMillis: 300000,
       idleTimeoutMillis: 300000,
     },
-    push: false,
+    push: true,
   }),
 
   collections: [
@@ -175,8 +175,6 @@ export default buildConfig({
     IPLCategories,
     IplLocations,
     IPLLanguages,
-    // IconOfMonth,
-    // IconMonthCategories,
     WhatsApChennai,
     WhatsAppChennaiLocations,
     GoluSubmissions,
