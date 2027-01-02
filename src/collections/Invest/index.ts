@@ -1,6 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import { authenticated } from '../../access/authenticated'
+import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
 
-import { INVEST_LAYOUT_BLOCKS } from '@/blocks/registry'
 import {
   MetaDescriptionField,
   MetaImageField,
@@ -9,14 +12,11 @@ import {
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
 import { slugField } from 'src/fields/slug'
-import { hero } from 'src/heros/config'
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
-import { populateAuthors } from './hooks/populateAuthors'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { INVEST_LAYOUT_BLOCKS } from '@/blocks/registry'
+import { hero } from '@/heros/config'
+import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 
-export const Invest: CollectionConfig<'invest'> = {
+export const invest: CollectionConfig<'invest'> = {
   slug: 'invest',
   access: {
     create: authenticated,
@@ -24,10 +24,14 @@ export const Invest: CollectionConfig<'invest'> = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
-
+  defaultPopulate: {
+    title: true,
+    slug: true,
+  },
   admin: {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     group: '🏙️ Chennai Content',
+
     livePreview: {
       url: ({ data, req }) => {
         const path = generatePreviewPath({
@@ -39,6 +43,7 @@ export const Invest: CollectionConfig<'invest'> = {
         return path
       },
     },
+
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: typeof data?.slug === 'string' ? data.slug : '',
@@ -107,7 +112,7 @@ export const Invest: CollectionConfig<'invest'> = {
   ],
   hooks: {
     afterChange: [revalidatePost],
-    afterRead: [populateAuthors],
+    beforeChange: [populatePublishedAt],
     afterDelete: [revalidateDelete],
   },
   versions: {

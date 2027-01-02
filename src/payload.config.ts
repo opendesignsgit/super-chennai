@@ -74,7 +74,7 @@ import Footer from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { getServerSideURL } from './utilities/getURL'
-import { Invest } from './collections/Invest/Index'
+import { invest } from './collections/Invest'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -121,12 +121,12 @@ export default buildConfig({
   editor: defaultLexical,
   db: postgresAdapter({
     pool: {
-      max: 10,
+      max: 5,
       connectionString: process.env.DATABASE_URI,
       connectionTimeoutMillis: 300000,
       idleTimeoutMillis: 300000,
     },
-    // push: false,
+    push: false,
   }),
 
   collections: [
@@ -138,10 +138,10 @@ export default buildConfig({
     Events,
     Investments,
     Live,
+    invest,
     Innovate,
     Visit,
     work,
-    Invest,
     InvestmentCategoriesCollection,
     Properties,
     BhkTypes,

@@ -122,6 +122,12 @@ import VisitDetailSectionsComponent from '@/blocks/InnerPage/SharedBlocks/VisitD
 import BecomeVolunteerAltComponent from '@/blocks/InnerPage/SharedBlocks/BecameAVounteer/component'
 import InvestChennaiReasonsAltComponent from '@/blocks/InnerPage/SharedBlocks/InvestChennaiReasonsAlt/component'
 import ChennaiMapModalComponent from '@/blocks/InnerPage/SharedBlocks/ChennaiMapModal/component'
+import IconOfMonthDetails from '@/blocks/icon-of-the-month/EventsDetails/Component'
+import IntroTextLisingPage from '@/blocks/icon-of-the-month/IntroSection/Component'
+import AwardsBlockComponent from '@/blocks/icon-of-the-month/AwardsBlock/Component'
+import InspiresBlockComponent from '@/blocks/icon-of-the-month/InspiresBlock/Component'
+import NaturalsBlockComponent from '@/blocks/icon-of-the-month/NaturalsSection/Component'
+import GallerySliderComponent from '@/blocks/icon-of-the-month/GallerySliderBlock/Component'
 
 export function renderNode(node: any, idx: number, arattaiData?: any): React.ReactNode {
   /* ------------------------------------------------
@@ -229,9 +235,9 @@ export function renderNode(node: any, idx: number, arattaiData?: any): React.Rea
         return <BecameAVolunteer key={idx} {...node.fields} />
       }
 
-      if (blockType === 'featureListBlock') {
-        return <FeatureListBlockComponent key={idx} {...node.fields} />
-      }
+      // if (blockType === 'featureListBlock') {
+      //   return <FeatureListBlockComponent key={idx} {...node.fields} />
+      // }
 
       if (blockType === 'naturals-block') {
         return <NaturalsBlockComponent key={idx} {...node.fields} />

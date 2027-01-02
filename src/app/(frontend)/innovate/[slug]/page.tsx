@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
-
-import { PayloadRedirects } from 'src/components/PayloadRedirects'
-import RichText from 'src/components/RichText'
-import configPromise from 'src/payload.config'
 import { draftMode } from 'next/headers'
-import { getPayload } from 'payload'
-import { cache, Suspense } from 'react'
-
+import { getPayload, type RequiredDataFromCollectionSlug } from 'payload'
+import { cache } from 'react'
+import { RenderBlocks } from 'src/blocks/RenderBlocks'
 import { LivePreviewListener } from 'src/components/LivePreviewListener'
-import { PostHero } from 'src/heros/PostHero'
+import { PayloadRedirects } from 'src/components/PayloadRedirects'
+import { RenderHero } from 'src/heros/RenderHero'
+import configPromise from 'src/payload.config'
 import { generateMeta } from 'src/utilities/generateMeta'
 import PageClient from './page.client'
 
@@ -17,6 +15,7 @@ export async function generateStaticParams() {
   const innovate = await payload.find({
     collection: 'innovate',
     draft: false,
+    depth: 1,
     limit: 1000,
     overrideAccess: false,
     pagination: false,
@@ -25,11 +24,9 @@ export async function generateStaticParams() {
     },
   })
 
-  const params = innovate.docs.map(({ slug }) => {
-    return { slug }
-  })
-
-  return params
+  return innovate.docs
+    .filter((doc) => Boolean(doc.slug) && doc.slug !== 'innovate')
+    .map(({ slug }) => ({ slug }))
 }
 
 type Args = {
@@ -38,57 +35,70 @@ type Args = {
   }>
 }
 
-export default async function Post({ params: paramsPromise }: Args) {
+export default async function InnovateDetailPage({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const url = '/innovate/' + slug
-  const post = await queryPostBySlug({ slug })
 
-  if (!post) return <PayloadRedirects url={url} />
+  const post = await queryInnovateBySlug({ slug })
+
+  if (!post) {
+    return <PayloadRedirects url={url} />
+  }
+
+  const { hero, layout } = post
 
   return (
     <div>
       <PageClient />
-
       <PayloadRedirects disableNotFound url={url} />
 
       {draft && <LivePreviewListener />}
 
-      <Suspense fallback={null}>
-        <PostHero post={post} />
-      </Suspense>
+      <RenderHero
+        hero={{
+          ...hero,
+          heading: hero?.heading ?? undefined,
+          backgroundColor: hero?.backgroundColor ?? undefined,
+        }}
+        slug={slug}
+      />
 
-      <div>
-        <RichText data={post.content as any} enableGutter={false} />
-      </div>
+      <RenderBlocks blocks={layout ?? []} />
     </div>
   )
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
-  const post = await queryPostBySlug({ slug })
+  const post = await queryInnovateBySlug({ slug })
 
   return generateMeta({ doc: post })
 }
 
-const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
-  const { isEnabled: draft } = await draftMode()
+const queryInnovateBySlug = cache(
+  async ({
+    slug,
+  }: {
+    slug: string
+  }): Promise<RequiredDataFromCollectionSlug<'innovate'> | null> => {
+    const { isEnabled: draft } = await draftMode()
+    const payload = await getPayload({ config: configPromise })
 
-  const payload = await getPayload({ config: configPromise })
-
-  const result = await payload.find({
-    collection: 'innovate',
-    draft,
-    limit: 1,
-    overrideAccess: draft,
-    pagination: false,
-    where: {
-      slug: {
-        equals: slug,
+    const result = await payload.find({
+      collection: 'innovate',
+      draft,
+      depth: 2,
+      limit: 1,
+      overrideAccess: draft,
+      pagination: false,
+      where: {
+        slug: {
+          equals: slug,
+        },
       },
-    },
-  })
+    })
 
-  return result.docs?.[0] || null
-})
+    return (result.docs?.[0] as RequiredDataFromCollectionSlug<'innovate'> | undefined) || null
+  },
+)

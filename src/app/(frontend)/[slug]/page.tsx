@@ -83,7 +83,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       />
       <RenderBlocks blocks={layout ?? []} />
 
-      <div>{page.content && <PageBody content={page.content} />}</div>
+      {/* <div>{page.content && <PageBody content={page.content} />}</div> */}
     </div>
   )
 }

@@ -1228,3 +1228,262 @@ export const Pages: CollectionConfig<'pages'> = {
     maxPerDoc: 50,
   },
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+@'
+const fs = require('fs');
+for (const f of ['.env.local', '.env']) {
+  if (fs.existsSync(f)) require('dotenv').config({ path: f, override: false });
+}
+const { Client } = require('pg');
+
+(async () => {
+  const uri = process.env.DATABASE_URI || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!uri) throw new Error('No DATABASE_URI / DATABASE_URL / POSTGRES_URL found');
+  const c = new Client({ connectionString: uri });
+  await c.connect();
+
+  const tables = await c.query(`
+    SELECT tablename
+    FROM pg_tables
+    WHERE schemaname = 'public'
+      AND (tablename = 'invest' OR tablename LIKE 'invest\_%' ESCAPE '\' OR tablename LIKE '\_invest\_v%' ESCAPE '\')
+    ORDER BY tablename;
+  `);
+  console.log('TABLES:', tables.rows.map(r => r.tablename));
+
+  const enums = await c.query(`
+    SELECT t.typname
+    FROM pg_type t
+    JOIN pg_namespace n ON n.oid = t.typnamespace
+    WHERE n.nspname = 'public'
+      AND t.typtype = 'e'
+      AND (t.typname LIKE '%invest%' OR t.typname LIKE '%\_invest\_%')
+    ORDER BY t.typname;
+  `);
+  console.log('ENUMS:', enums.rows.map(r => r.typname));
+
+  await c.end();
+})().catch(e => { console.error(e); process.exit(1); });
+'@ | node
+
+
+
+
+
+
+Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue
+npx.cmd payload generate:types
+npx.cmd payload generate:importmap
+npm run dev
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-- -- Tables to be dropped
+-- SELECT tablename
+-- FROM pg_tables
+-- WHERE schemaname = 'public'
+--   AND (
+--     tablename IN ('live', 'invest', 'visit', 'work', 'innovate')
+--     OR tablename LIKE 'live\_%' ESCAPE '\'
+--     OR tablename LIKE 'invest\_%' ESCAPE '\'
+--     OR tablename LIKE 'visit\_%' ESCAPE '\'
+--     OR tablename LIKE 'work\_%' ESCAPE '\'
+--     OR tablename LIKE 'innovate\_%' ESCAPE '\'
+--     OR tablename LIKE '\_live\_v%' ESCAPE '\'
+--     OR tablename LIKE '\_invest\_v%' ESCAPE '\'
+--     OR tablename LIKE '\_visit\_v%' ESCAPE '\'
+--     OR tablename LIKE '\_work\_v%' ESCAPE '\'
+--     OR tablename LIKE '\_innovate\_v%' ESCAPE '\'
+--   )
+-- ORDER BY tablename;
+
+-- -- Enums to be dropped
+-- SELECT t.typname
+-- FROM pg_type t
+-- JOIN pg_namespace n ON n.oid = t.typnamespace
+-- WHERE n.nspname = 'public'
+--   AND t.typtype = 'e'
+--   AND (
+--     t.typname LIKE 'enum\_live\_%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_invest\_%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_visit\_%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_work\_%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_innovate\_%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_\_live\_v%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_\_invest\_v%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_\_visit\_v%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_\_work\_v%' ESCAPE '\'
+--     OR t.typname LIKE 'enum\_\_innovate\_v%' ESCAPE '\'
+--   )
+-- ORDER BY t.typname;
+
+
+
+
+-- DO $$
+-- DECLARE
+--   enum_names text[] := ARRAY[
+--     'enum__innovate_v_version_status',
+--     'enum__live_v_blocks_innovate_info_section_block_image_position',
+--     'enum__live_v_blocks_intro_text_block_background_type',
+--     'enum__live_v_blocks_intro_text_block_marquee_text_size',
+--     'enum__live_v_blocks_live_intror_section_image_position',
+--     'enum__live_v_blocks_live_intror_section_marquee_text_size',
+--     'enum__live_v_blocks_main_page_banner_background_color',
+--     'enum__live_v_blocks_metro_madras_block_features_icon_type',
+--     'enum__live_v_blocks_metro_registration_block_status',
+--     'enum__live_v_blocks_metro_the_details_block_details_icon_type',
+--     'enum__live_v_blocks_social_reel_slider_content_type',
+--     'enum__live_v_version_hero_background_color',
+--     'enum__live_v_version_hero_links_link_appearance',
+--     'enum__live_v_version_hero_links_link_type',
+--     'enum__live_v_version_hero_type',
+--     'enum__live_v_version_status',
+--     'enum__visit_v_blocks_innovate_info_section_block_image_position',
+--     'enum__visit_v_blocks_intro_text_block_background_type',
+--     'enum__visit_v_blocks_intro_text_block_marquee_text_size',
+--     'enum__visit_v_blocks_live_intror_section_image_position',
+--     'enum__visit_v_blocks_live_intror_section_marquee_text_size',
+--     'enum__visit_v_blocks_main_page_banner_background_color',
+--     'enum__visit_v_blocks_metro_madras_block_features_icon_type',
+--     'enum__visit_v_blocks_metro_registration_block_status',
+--     'enum__visit_v_blocks_metro_the_details_block_details_icon_type',
+--     'enum__visit_v_blocks_social_reel_slider_content_type',
+--     'enum__visit_v_version_hero_background_color',
+--     'enum__visit_v_version_hero_links_link_appearance',
+--     'enum__visit_v_version_hero_links_link_type',
+--     'enum__visit_v_version_hero_type',
+--     'enum__visit_v_version_status',
+--     'enum__work_v_blocks_innovate_info_section_block_image_position',
+--     'enum__work_v_blocks_intro_text_block_background_type',
+--     'enum__work_v_blocks_intro_text_block_marquee_text_size',
+--     'enum__work_v_blocks_live_intror_section_image_position',
+--     'enum__work_v_blocks_live_intror_section_marquee_text_size',
+--     'enum__work_v_blocks_main_page_banner_background_color',
+--     'enum__work_v_blocks_metro_madras_block_features_icon_type',
+--     'enum__work_v_blocks_metro_registration_block_status',
+--     'enum__work_v_blocks_metro_the_details_block_details_icon_type',
+--     'enum__work_v_blocks_social_reel_slider_content_type',
+--     'enum__work_v_version_hero_background_color',
+--     'enum__work_v_version_hero_links_link_appearance',
+--     'enum__work_v_version_hero_links_link_type',
+--     'enum__work_v_version_hero_type',
+--     'enum__work_v_version_status',
+--     'enum_innovate_status',
+--     'enum_live_blocks_innovate_info_section_block_image_position',
+--     'enum_live_blocks_intro_text_block_background_type',
+--     'enum_live_blocks_intro_text_block_marquee_text_size',
+--     'enum_live_blocks_live_intror_section_image_position',
+--     'enum_live_blocks_live_intror_section_marquee_text_size',
+--     'enum_live_blocks_main_page_banner_background_color',
+--     'enum_live_blocks_metro_madras_block_features_icon_type',
+--     'enum_live_blocks_metro_registration_block_status',
+--     'enum_live_blocks_metro_the_details_block_details_icon_type',
+--     'enum_live_blocks_social_reel_slider_content_type',
+--     'enum_live_hero_background_color',
+--     'enum_live_hero_links_link_appearance',
+--     'enum_live_hero_links_link_type',
+--     'enum_live_hero_type',
+--     'enum_live_status',
+--     'enum_visit_blocks_innovate_info_section_block_image_position',
+--     'enum_visit_blocks_intro_text_block_background_type',
+--     'enum_visit_blocks_intro_text_block_marquee_text_size',
+--     'enum_visit_blocks_live_intror_section_image_position',
+--     'enum_visit_blocks_live_intror_section_marquee_text_size',
+--     'enum_visit_blocks_main_page_banner_background_color',
+--     'enum_visit_blocks_metro_madras_block_features_icon_type',
+--     'enum_visit_blocks_metro_registration_block_status',
+--     'enum_visit_blocks_metro_the_details_block_details_icon_type',
+--     'enum_visit_blocks_social_reel_slider_content_type',
+--     'enum_visit_hero_background_color',
+--     'enum_visit_hero_links_link_appearance',
+--     'enum_visit_hero_links_link_type',
+--     'enum_visit_hero_type',
+--     'enum_visit_status',
+--     'enum_work_blocks_innovate_info_section_block_image_position',
+--     'enum_work_blocks_intro_text_block_background_type',
+--     'enum_work_blocks_intro_text_block_marquee_text_size',
+--     'enum_work_blocks_live_intror_section_image_position',
+--     'enum_work_blocks_live_intror_section_marquee_text_size',
+--     'enum_work_blocks_main_page_banner_background_color',
+--     'enum_work_blocks_metro_madras_block_features_icon_type',
+--     'enum_work_blocks_metro_registration_block_status',
+--     'enum_work_blocks_metro_the_details_block_details_icon_type',
+--     'enum_work_blocks_social_reel_slider_content_type',
+--     'enum_work_hero_background_color',
+--     'enum_work_hero_links_link_appearance',
+--     'enum_work_hero_links_link_type',
+--     'enum_work_hero_type',
+--     'enum_work_status'
+--   ];
+--   e text;
+-- BEGIN
+--   FOREACH e IN ARRAY enum_names LOOP
+--     EXECUTE format('DROP TYPE IF EXISTS public.%I CASCADE;', e); 
+--   END LOOP;
+-- END $$;
+
+
+
+DO $$
+DECLARE
+  r RECORD;
+  s TEXT;
+  slugs TEXT[] := ARRAY['live', 'invest', 'visit', 'work', 'innovate'];
+BEGIN
+  FOREACH s IN ARRAY slugs LOOP
+    FOR r IN
+      SELECT tablename
+      FROM pg_tables
+      WHERE schemaname = 'public'
+        AND (
+          tablename = s
+          OR tablename LIKE s || '\_%' ESCAPE '\'
+          OR tablename LIKE '\_' || s || '\_v%' ESCAPE '\'
+        )
+    LOOP
+      RAISE NOTICE 'Dropping table: %', r.tablename;
+      EXECUTE format('DROP TABLE IF EXISTS public.%I CASCADE;', r.tablename);
+    END LOOP;
+
+    IF to_regclass('public.payload_locked_documents_rels') IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.payload_locked_documents_rels DROP COLUMN IF EXISTS %I;', s || '_id');
+    END IF;
+
+    IF to_regclass('public.payload_locked_documents__rels') IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE public.payload_locked_documents__rels DROP COLUMN IF EXISTS %I;', s || '_id');
+    END IF;
+  END LOOP;
+END $$;
+
+
